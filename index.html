@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 공부방</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="config.js?v=20261205211033"></script>
-<script src="sync.js?v=20261205211033"></script>
+<script src="config.js?v=20261205211522"></script>
+<script src="sync.js?v=20261205211522"></script>
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="hubicon-180.png">
@@ -135,6 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     </div>
     <div id="parent" hidden>
       <div class="wrap">
+        <button class="back" data-go="pick" style="margin-bottom:14px">← 처음으로</button>
         <div class="khead"><h1>👀 공부 기록</h1><button class="swap" id="pRefresh">새로고침</button></div>
         <p class="ksub" id="pSub">최근 14일 · 아이들이 공부방에서 한 일</p>
         <div id="pList"></div>
@@ -221,7 +222,7 @@ function frame(id){
   if(!frames[id]){
     const f=document.createElement('iframe');
     const fp=APPS[id].file.split('#');
-    f.className='frame';f.src=fp[0]+'?v=20261205211033'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
+    f.className='frame';f.src=fp[0]+'?v=20261205211522'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
     f.addEventListener('load',()=>themeTo(f));
     stage.appendChild(f);frames[id]=f;
   }
@@ -234,7 +235,7 @@ let cur=null,lastKidLogged='';
 function appName(id){const a=APPS[id];return a.seg?(a.seg==='한자'?'한자 공부':a.seg==='어휘'?'어휘 미션':a.seg):a.title;}
 function endCur(beacon){
   if(!cur)return;
-  if(cur.paused){cur=null;return;}
+  if(cur.paused||!KNAME[cur.kid]){cur=null;return;}
   const m=Math.round((Date.now()-cur.t0)/6000)/10;
   if(m>=0.3)SY.log({kid:KNAME[cur.kid]||'?',app:appName(cur.id),kind:'공부',minutes:m,text:''},beacon);
   cur=null;
@@ -320,7 +321,7 @@ window.addEventListener('hashchange',render);
 /* 앱 안의 '← 알림판' 버튼은 그 아이 홈으로 */
 window.addEventListener('message',e=>{
   if(e.data==='kids:home')go(kidNow||'pick');
-  else if(e.data&&e.data.type==='kids:result'){const who=cur?cur.kid:kidNow;SY.log({kid:KNAME[who]||'?',app:cur?appName(cur.id):'',kind:'결과',text:String(e.data.text).slice(0,200)});}
+  else if(e.data&&e.data.type==='kids:result'){const who=cur?cur.kid:kidNow;if(!KNAME[who])return;SY.log({kid:KNAME[who]||'?',app:cur?appName(cur.id):'',kind:'결과',text:String(e.data.text).slice(0,200)});}
 });
 new MutationObserver(()=>{for(const k in frames)themeTo(frames[k]);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
