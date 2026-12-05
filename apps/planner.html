@@ -374,6 +374,10 @@
   function pull() {
     if (!SY || !SY.enabled || pushing || pushTimer && synced !== null && dataJSON() !== synced) return;
     SY.get("planner").then(function (v) {
+      var serverCount = v && v.data ? (v.data.first || []).length + (v.data.second || []).length + (v.data.common || []).length : 0;
+      var localCount = state.data.first.length + state.data.second.length + state.data.common.length;
+      if (serverCount === 0 && localCount === 0) { synced = dataJSON(); setSync("☁️ 모든 기기와 같음", "ok"); return; }
+      if (serverCount === 0 && synced === null) { synced = ""; schedulePush(); return; }
       if (v && v.data) {
         var j = dataJSON(v.data);
         if (j !== dataJSON() && !modalOpen()) {
