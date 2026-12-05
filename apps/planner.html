@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body><script src="../config.js?v=20261205211522"></script><script src="../sync.js?v=20261205211522"></script><style>.sync{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1efe8;color:#6b6656}.sync.ok{background:#e3f3ea;color:#1f7a4d}.sync.bad{background:#fbe6e2;color:#b3392f}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body><script src="../config.js?v=20261205214041"></script><script src="../sync.js?v=20261205214041"></script><style>.sync{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1efe8;color:#6b6656}.sync.ok{background:#e3f3ea;color:#1f7a4d}.sync.bad{background:#fbe6e2;color:#b3392f}</style>
 <style>
   :root {
     --bg: #f5f2ea; --panel: #fffdf8; --ink: #2c2a26; --ink-soft: #6f695f;
@@ -298,8 +298,8 @@
 <script>
 (function () {
   "use strict";
-  var DAY_START = 7 * 60, DAY_END = 22 * 60;
-  var HOURS = (DAY_END - DAY_START) / 60;   // 15
+  var DAY_START = 7 * 60, DAY_END = 23 * 60;
+  var HOURS = (DAY_END - DAY_START) / 60;   // 16
   var HOUR_PX = 54, PXPMIN = HOUR_PX / 60, TOTAL_PX = HOURS * HOUR_PX;
   var DAY_KOR = ["일","월","화","수","목","금","토"];
   var KEY = "weeklyPlanner.v3";
@@ -501,7 +501,7 @@
     var text = document.getElementById("text").value.trim();
     if (!sv || !evv || !text) { msg.textContent = "아이·시간·내용을 모두 입력해 주세요."; return; }
     var s = toMin(sv), e = toMin(evv);
-    if (s < DAY_START || e > DAY_END) { msg.textContent = "시간은 07:00~22:00 사이여야 합니다."; return; }
+    if (s < DAY_START || e > DAY_END) { msg.textContent = "시간은 07:00~23:00 사이여야 합니다."; return; }
     if (e <= s) { msg.textContent = "종료 시간이 시작 시간보다 늦어야 합니다."; return; }
     state.data[who].push({ id: uid++, day: day, start: s, end: e, text: text });
     save(); render();
@@ -591,7 +591,7 @@
     var text = document.getElementById("e_text").value.trim();
     if (!sv || !evv || !text) { editMsg.textContent = "시간·내용을 모두 입력해 주세요."; return; }
     var s = toMin(sv), en = toMin(evv);
-    if (s < DAY_START || en > DAY_END) { editMsg.textContent = "시간은 07:00~22:00 사이여야 합니다."; return; }
+    if (s < DAY_START || en > DAY_END) { editMsg.textContent = "시간은 07:00~23:00 사이여야 합니다."; return; }
     if (en <= s) { editMsg.textContent = "종료 시간이 시작 시간보다 늦어야 합니다."; return; }
     var arr = state.data[editing.who], i = arr.findIndex(function (x) { return x.id === editing.id; });
     if (i < 0) { closeEdit(); return; }

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 공부방</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="config.js?v=20261205211522"></script>
-<script src="sync.js?v=20261205211522"></script>
+<script src="config.js?v=20261205214041"></script>
+<script src="sync.js?v=20261205214041"></script>
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="hubicon-180.png">
@@ -169,7 +169,7 @@ const APPS={
 };
 const PLAN_CARD={label:'🗓️ 이번 주 계획',items:[
   {go:'planner',c:'blue',name:'🗓️ 주간 생활계획표',sub:'승찬·승현·공통 일정을 한 표에',big:'이번 주',lbl:'계획!',
-   meta:[['보기','일~토 · 07~22시'],['저장','이미지·공유 코드']],btn:'계획표 열기 →'}]};
+   meta:[['보기','일~토 · 07~23시'],['저장','이미지·공유 코드']],btn:'계획표 열기 →'}]};
 const KIDS={
   seungchan:{name:'박승찬',
     tabs:[['seungchan','🏠','홈'],['planner','🗓️','계획표'],['excel','📊','엑셀'],['sc-english','🔤','영어 단어']],
@@ -222,7 +222,7 @@ function frame(id){
   if(!frames[id]){
     const f=document.createElement('iframe');
     const fp=APPS[id].file.split('#');
-    f.className='frame';f.src=fp[0]+'?v=20261205211522'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
+    f.className='frame';f.src=fp[0]+'?v=20261205214041'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
     f.addEventListener('load',()=>themeTo(f));
     stage.appendChild(f);frames[id]=f;
   }
