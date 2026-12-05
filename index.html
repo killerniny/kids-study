@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 공부방</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="config.js"></script>
-<script src="sync.js"></script>
+<script src="config.js?v=20261205211033"></script>
+<script src="sync.js?v=20261205211033"></script>
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="hubicon-180.png">
@@ -220,7 +220,8 @@ function themeTo(f){try{const t=document.documentElement.getAttribute('data-them
 function frame(id){
   if(!frames[id]){
     const f=document.createElement('iframe');
-    f.className='frame';f.src=APPS[id].file;f.title=APPS[id].title;f.hidden=true;
+    const fp=APPS[id].file.split('#');
+    f.className='frame';f.src=fp[0]+'?v=20261205211033'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
     f.addEventListener('load',()=>themeTo(f));
     stage.appendChild(f);frames[id]=f;
   }
