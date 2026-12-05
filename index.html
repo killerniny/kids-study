@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리집 공부방</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<meta name="theme-color" content="#2f6bff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="hubicon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="hubicon-192.png">
+<style>
+/* VOICE: 아이들이 매일 여는 공부방 — 밝고 담백, 기존 시험 알림판과 같은 파랑 테마
+   IDEA: 현관 게시판(시험 D-day) + 방마다 문(앱) 하나, 링크는 하나
+   PICTURE: 홈 = 시험 카드 보드, 앱 화면 = 위 제목줄 + 아래 탭바 사이에 앱이 꽉 참
+   COLOUR and TYPE: 기존 허브 변수 그대로(파랑/빨강/초록/보라), 시스템 한글 글꼴
+   LAYOUT: 모바일 우선 한 칼럼, 760px 이상 카드 2열 */
+:root{--bg:#eef2f8;--card:#fff;--ink:#16203a;--ink-soft:#5f6f8c;--line:#dde5f0;
+  --blue:#2f6bff;--blue-soft:#e6eeff;--red:#c8352b;--red-soft:#fbe6e2;--green:#16a06a;--green-soft:#dcf5ea;
+  --purple:#8b4dd6;--purple-soft:#efe6fb;--shadow:0 8px 26px rgba(30,55,100,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--card:#172236;--ink:#eef3fb;--ink-soft:#9db0cc;--line:#2a3a56;
+  --blue:#6a9bff;--blue-soft:#1e2c48;--red:#f0685c;--red-soft:#3a201d;--green:#3ddc8f;--green-soft:#143026;
+  --purple:#b58be8;--purple-soft:#2a1e44;--shadow:0 8px 26px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1626;--card:#172236;--ink:#eef3fb;--ink-soft:#9db0cc;--line:#2a3a56;
+  --blue:#6a9bff;--blue-soft:#1e2c48;--red:#f0685c;--red-soft:#3a201d;--green:#3ddc8f;--green-soft:#143026;
+  --purple:#b58be8;--purple-soft:#2a1e44;--shadow:0 8px 26px rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;overflow:hidden;
+  font-family:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{position:fixed;inset:0;display:flex;flex-direction:column}
+.stage{flex:1;position:relative;overflow:hidden}
+/* 홈 */
+#home{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:480px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 16px 28px}
+.head{text-align:center;margin-bottom:8px}
+.head h1{font-size:28px;font-weight:900;margin:0 0 4px;letter-spacing:-.8px;line-height:1.1}
+.head p{font-size:14px;color:var(--ink-soft);margin:0}
+.glabel{font-size:13px;font-weight:800;color:var(--ink-soft);margin:22px 4px 10px}
+.cards{display:flex;flex-direction:column;gap:14px}
+.kid{display:block;width:100%;text-align:left;background:var(--card);border-radius:22px;box-shadow:var(--shadow);
+  padding:18px 18px 18px 24px;position:relative;overflow:hidden;border:2px solid transparent;transition:transform .12s}
+.kid:active{transform:scale(.985)}
+.kid:focus-visible,.tab:focus-visible,.seg button:focus-visible,.back:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.kid .stripe{position:absolute;left:0;top:0;bottom:0;width:8px}
+.kid .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kid .name{font-size:19px;font-weight:900;letter-spacing:-.5px}
+.kid .subject{font-size:13px;color:var(--ink-soft);font-weight:700;margin-top:2px}
+.pill{flex-shrink:0;text-align:center;border-radius:14px;padding:8px 12px;min-width:74px;font-variant-numeric:tabular-nums}
+.pill .big{font-size:22px;font-weight:900;line-height:1;white-space:nowrap}.pill .lbl{font-size:11px;font-weight:700;margin-top:3px;white-space:nowrap}
+.meta{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
+.meta .mk{font-size:11px;color:var(--ink-soft);font-weight:700}.meta .mv{font-size:15px;font-weight:800}
+.go{margin-top:14px;text-align:center;font-size:15px;font-weight:800;padding:11px;border-radius:13px;color:#fff}
+.c-blue{border-color:var(--blue)}.c-blue .stripe,.c-blue .go{background:var(--blue)}.c-blue .pill{background:var(--blue-soft);color:var(--blue)}
+.c-red{border-color:var(--red)}.c-red .stripe,.c-red .go{background:var(--red)}.c-red .pill{background:var(--red-soft);color:var(--red)}
+.c-green{border-color:var(--green)}.c-green .stripe,.c-green .go{background:var(--green)}.c-green .pill{background:var(--green-soft);color:var(--green)}
+.c-purple{border-color:var(--purple)}.c-purple .stripe,.c-purple .go{background:var(--purple)}.c-purple .pill{background:var(--purple-soft);color:var(--purple)}
+.c-done{border-color:var(--line);opacity:.75}.c-done .stripe,.c-done .go{background:var(--ink-soft)}.c-done .pill{background:var(--line);color:var(--ink-soft)}
+.c-done .go{padding:9px;font-size:14px}
+.footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:26px}
+@media (min-width:760px){.wrap{max-width:760px}.cards{display:grid;grid-template-columns:1fr 1fr}}
+/* 앱 화면 */
+.bar{display:none;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--card);border-bottom:1px solid var(--line);min-height:52px}
+.app.inapp .bar{display:flex}
+.back{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 12px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:15px;flex:none}
+.bar .ttl{font-weight:900;font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:none;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex:none}
+.seg.on{display:inline-flex}
+.seg button{height:36px;padding:0 12px;border-radius:10px;font-weight:800;font-size:14px;color:var(--ink-soft);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.frame[hidden]{display:none}
+/* 아래 탭 */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:58px;font-size:12px;font-weight:800;color:var(--ink-soft)}
+.tab .ic{font-size:20px;line-height:1}
+.tab[aria-current=page]{color:var(--blue)}
+/* 시작: 누구예요? */
+#pick{position:absolute;inset:0;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 18px 24px}
+.pickin{width:100%;max-width:520px;text-align:center}
+.pickin h1{font-size:32px;font-weight:900;margin:0 0 6px;letter-spacing:-1px;line-height:1.1}
+.pickin p{margin:0 0 26px;color:var(--ink-soft);font-size:16px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who button{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:26px 12px 22px;border:3px solid transparent;transition:transform .12s}
+.who button:active{transform:scale(.97)}
+.who button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.who .face{display:block;width:min(120px,30vw);height:auto;aspect-ratio:1;margin:0 auto 14px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 3px currentColor}
+.who .sc{color:var(--green)}.who .sh{color:var(--red)}.who .nm,.who .ds{color:var(--ink)}.who .ds{color:var(--ink-soft)}
+.who .nm{font-size:23px;font-weight:900;letter-spacing:-.6px}
+.who .ds{font-size:13px;color:var(--ink-soft);font-weight:700;margin-top:4px}
+.who .sc{border-color:var(--green)}
+.who .sh{border-color:var(--red)}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.khead h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.8px;line-height:1.15}
+.swap{flex:none;height:40px;padding:0 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:14px}
+.ksub{font-size:14px;color:var(--ink-soft);margin:0}
+#pick[hidden],#home[hidden],#parent[hidden],.tabs[hidden]{display:none}
+.plink{margin-top:26px;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
+#parent{position:absolute;inset:0;overflow-y:auto}
+.day{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;margin-top:14px}
+.day h2{font-size:17px;font-weight:900;margin:0 0 6px}
+.kidrow{border-top:1px solid var(--line);padding:10px 0 4px}
+.kidrow:first-of-type{border-top:0}
+.kidrow .kn{font-weight:900;font-size:16px}
+.kidrow .kt{font-size:13px;color:var(--ink-soft);font-weight:700;margin-left:6px}
+.kidrow ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.kidrow li{margin:2px 0}
+.res{color:var(--blue);font-weight:800}
+.empty{background:var(--card);border-radius:18px;padding:22px;margin-top:14px;color:var(--ink-soft);text-align:center;box-shadow:var(--shadow)}
+@media (max-width:380px){.bar .ttl{display:none}.seg{flex:1;justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.kid{transition:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bar">
+    <button class="back" id="backBtn" aria-label="홈으로">← 홈</button>
+    <div class="ttl" id="ttl"></div>
+    <div class="seg" id="seg" role="group" aria-label="보기 선택"></div>
+  </div>
+  <div class="stage" id="stage">
+    <div id="pick">
+      <div class="pickin">
+        <h1>🏠 우리집 공부방</h1>
+        <p>누가 공부하러 왔나요?</p>
+        <div class="who">
+          <button class="sc" data-go="seungchan"><img class="face" src="img/seungchan.jpg" alt="" width="120" height="120"><div class="nm">박승찬</div><div class="ds">엑셀 · 영어 단어</div></button>
+          <button class="sh" data-go="seunghyun"><img class="face" src="img/seunghyun.jpg" alt="" width="120" height="120"><div class="nm">박승현</div><div class="ds">한자 · 어휘 · 영어 단어</div></button>
+        </div>
+        <button class="plink" data-go="parent">👀 부모님 기록 보기</button>
+      </div>
+    </div>
+    <div id="parent" hidden>
+      <div class="wrap">
+        <div class="khead"><h1>👀 공부 기록</h1><button class="swap" id="pRefresh">새로고침</button></div>
+        <p class="ksub" id="pSub">최근 14일 · 아이들이 공부방에서 한 일</p>
+        <div id="pList"></div>
+      </div>
+    </div>
+    <div id="home" hidden>
+      <div class="wrap">
+        <div class="khead"><h1 id="khTitle"></h1><button class="swap" data-go="pick">사람 바꾸기</button></div>
+        <p class="ksub">오늘도 화이팅! 카드를 누르면 바로 열려요</p>
+        <div id="board"></div>
+        <div class="footer">엄마·아빠가 만든 우리집 공부방 ⭐</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="메뉴" hidden></nav>
+</div>
+
+<script>
+{
+/* 앱: kid=누구 것인지, group이 같고 seg가 있으면 위 전환 버튼으로 묶임 */
+const APPS={
+  hanja:{file:'apps/hanja.html',title:'승현이 한자·어휘',kid:'seunghyun',group:'study',seg:'한자'},
+  vocab:{file:'apps/vocab.html',title:'승현이 한자·어휘',kid:'seunghyun',group:'study',seg:'어휘'},
+  'sh-english':{file:'apps/english.html#sh',title:'승현이 영어 단어',kid:'seunghyun',group:'sh-eng'},
+  'past-hanja-exam':{file:'apps/past-hanja-exam.html',title:'지난 시험 · 한자 5급',kid:'seunghyun',group:'past'},
+  excel:{file:'apps/excel.html',title:'승찬이 ITQ 엑셀',kid:'seungchan',group:'excel'},
+  'sc-english':{file:'apps/english.html#sc',title:'승찬이 영어 단어',kid:'seungchan',group:'sc-eng'},
+  'past-hme':{file:'apps/past-hme.html',title:'지난 시험 · HME 수학',kid:'seungchan',group:'past'},
+  'past-itq-ppt':{file:'apps/past-itq-ppt.html',title:'지난 시험 · ITQ 파워포인트',kid:'seungchan',group:'past'},
+  planner:{file:'apps/planner.html',title:'주간 생활계획표',kid:'both',group:'planner'}
+};
+const PLAN_CARD={label:'🗓️ 이번 주 계획',items:[
+  {go:'planner',c:'blue',name:'🗓️ 주간 생활계획표',sub:'승찬·승현·공통 일정을 한 표에',big:'이번 주',lbl:'계획!',
+   meta:[['보기','일~토 · 07~22시'],['저장','이미지·공유 코드']],btn:'계획표 열기 →'}]};
+const KIDS={
+  seungchan:{name:'박승찬',
+    tabs:[['seungchan','🏠','홈'],['planner','🗓️','계획표'],['excel','📊','엑셀'],['sc-english','🔤','영어 단어']],
+    board:[
+      {label:'🔥 다가오는 시험',items:[
+        {go:'excel',c:'green',name:'📊 ITQ 한글엑셀',sub:'2027 제1회 · 하이미디어 성남',dday:'2027-01-09',lbl:'1/9 (토)',
+         meta:[['수험표 공개','12/30 (수)'],['과목','엑셀 MS2021']],btn:'엑셀 도우미 열기 →'}]},
+      {label:'📚 매일 공부',items:[
+        {go:'sc-english',c:'purple',name:'🔤 영어 단어시험',sub:'This Is Vocabulary 중등 실력',big:'매일',lbl:'단어!',
+         meta:[['방식','영어 보고 뜻 쓰기'],['채점','자동']],btn:'영어 단어 풀러 가기 →'}]},
+      {label:'✅ 지난 시험',done:true,items:[
+        {go:'past-hme',name:'➗ HME 해법수학',sub:'초6 수학경시',dday:'2026-11-14',lbl:'11/14 (토)',btn:'도우미 보기 →'},
+        {go:'past-itq-ppt',name:'🖥️ ITQ 한글파워포인트',sub:'하이미디어 성남',dday:'2026-08-08',lbl:'8/8 (토)',btn:'도우미 보기 →'}]}
+    ]},
+  seunghyun:{name:'박승현',
+    tabs:[['seunghyun','🏠','홈'],['planner','🗓️','계획표'],['hanja','✍️','한자·어휘'],['sh-english','🔤','영어 단어']],
+    board:[
+      {label:'📚 매일 공부',items:[
+        {go:'hanja',c:'red',name:'✍️ 한자 공부',sub:'대한검정회 5급 · 배정한자 250자',big:'매일',lbl:'꾸준히!',
+         meta:[['학습','카드·플래시'],['실전','모의고사']],btn:'한자 공부하러 가기 →'},
+        {go:'vocab',c:'blue',name:'📚 어휘 미션',sub:'교과 단어 79개 · 하루 10문제',big:'매일',lbl:'10문제!',
+         meta:[['문제','뜻·단어·빈칸'],['힌트','한자 훈음']],btn:'오늘의 단어 풀러 가기 →'},
+        {go:'sh-english',c:'purple',name:'🔤 영어 단어시험',sub:'새 책(초록) Day 02 · 48문제',big:'매일',lbl:'단어!',
+         meta:[['문제','영어·한글 쓰기'],['더하기','불규칙·문장']],btn:'영어 단어 풀러 가기 →'}]},
+      {label:'✅ 지난 시험',done:true,items:[
+        {go:'past-hanja-exam',name:'✍️ 한자 5급',sub:'대한검정회 제113회',dday:'2026-11-28',lbl:'11/28 (토)',btn:'도우미 보기 →'}]}
+    ]}
+};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dday(iso){
+  const p=iso.split('-'),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const d=Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/86400000);
+  return d>0?'D-'+d:(d===0?'D-DAY':'끝!');
+}
+function boardHtml(b){
+  return b.map(g=>'<div class="glabel">'+esc(g.label)+'</div><div class="cards">'+g.items.map(it=>
+    '<button class="kid '+(g.done?'c-done':'c-'+it.c)+'" data-go="'+esc(it.go)+'"><span class="stripe"></span>'+
+    '<div class="top"><div><div class="name">'+esc(it.name)+'</div><div class="subject">'+esc(it.sub)+'</div></div>'+
+    '<div class="pill"><div class="big">'+esc(it.dday?dday(it.dday):it.big)+'</div><div class="lbl">'+esc(it.lbl)+'</div></div></div>'+
+    (it.meta?'<div class="meta">'+it.meta.map(m=>'<div><div class="mk">'+esc(m[0])+'</div><div class="mv">'+esc(m[1])+'</div></div>').join('')+'</div>':'')+
+    '<div class="go">'+esc(it.btn)+'</div></button>').join('')+'</div>').join('');
+}
+
+const app=document.getElementById('app'),stage=document.getElementById('stage');
+const pick=document.getElementById('pick'),home=document.getElementById('home'),tabs=document.getElementById('tabs');
+const ttl=document.getElementById('ttl'),seg=document.getElementById('seg');
+const frames={};let kidNow='',lastStudy='hanja';
+function themeTo(f){try{const t=document.documentElement.getAttribute('data-theme');const r=f.contentDocument&&f.contentDocument.documentElement;if(r){t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme')}}catch(e){}}
+function frame(id){
+  if(!frames[id]){
+    const f=document.createElement('iframe');
+    f.className='frame';f.src=APPS[id].file;f.title=APPS[id].title;f.hidden=true;
+    f.addEventListener('load',()=>themeTo(f));
+    stage.appendChild(f);frames[id]=f;
+  }
+  return frames[id];
+}
+/* ---------- 기록: 접속·공부시간·결과 → 구글 시트 ---------- */
+const SY=window.KidsSync||{enabled:false,log(){},logs(){return Promise.reject()}};
+const KNAME={seungchan:'승찬',seunghyun:'승현'};
+let cur=null,lastKidLogged='';
+function appName(id){const a=APPS[id];return a.seg?(a.seg==='한자'?'한자 공부':a.seg==='어휘'?'어휘 미션':a.seg):a.title;}
+function endCur(beacon){
+  if(!cur)return;
+  if(cur.paused){cur=null;return;}
+  const m=Math.round((Date.now()-cur.t0)/6000)/10;
+  if(m>=0.3)SY.log({kid:KNAME[cur.kid]||'?',app:appName(cur.id),kind:'공부',minutes:m,text:''},beacon);
+  cur=null;
+}
+function track(id,kid){
+  if(KIDS[id]&&kid!==lastKidLogged){lastKidLogged=kid;SY.log({kid:KNAME[kid],app:'공부방',kind:'접속',text:''});}
+  if(APPS[id]){ if(!cur||cur.id!==id){endCur();cur={id,kid,t0:Date.now()};} }
+  else endCur();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){const keep=cur&&cur.id;endCur(true);if(keep)cur={id:keep,kid:kidNow,t0:0,paused:true};}
+  else if(cur&&cur.paused){cur.t0=Date.now();cur.paused=false;}
+});
+window.addEventListener('pagehide',()=>{if(cur&&!cur.paused)endCur(true);});
+
+/* ---------- 부모님 기록 화면 ---------- */
+const parentEl=document.getElementById('parent'),pList=document.getElementById('pList');
+function ymd(t){const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function hm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+const WK=['일','월','화','수','목','금','토'];
+function loadParent(){
+  if(!SY.enabled){pList.innerHTML='<div class="empty">아직 구글 시트가 연결되지 않았어요.<br>연결되면 여기에 기록이 보입니다.</div>';return;}
+  pList.innerHTML='<div class="empty">불러오는 중…</div>';
+  SY.logs(14).then(rows=>{
+    if(!rows.length){pList.innerHTML='<div class="empty">최근 14일 기록이 없어요.</div>';return;}
+    const days={};
+    rows.forEach(r=>{const k=ymd(r.t);(days[k]=days[k]||{t:r.t,kids:{}});const kd=days[k].kids[r.kid]=days[k].kids[r.kid]||{first:r.t,last:r.t,apps:{},res:[]};
+      kd.first=Math.min(kd.first,r.t);kd.last=Math.max(kd.last,r.t);
+      if(r.kind==='공부'){kd.apps[r.app]=(kd.apps[r.app]||0)+(Number(r.minutes)||0);}
+      if(r.kind==='결과')kd.res.push([r.t,r.text]);});
+    pList.innerHTML=Object.keys(days).sort((a,b)=>days[b].t-days[a].t).map(k=>{
+      const d=new Date(days[k].t);
+      return '<div class="day"><h2>'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WK[d.getDay()]+')</h2>'+
+        Object.keys(days[k].kids).sort().map(n=>{const kd=days[k].kids[n];
+          const apps=Object.keys(kd.apps).map(a=>'<li>'+esc(a)+' · '+Math.max(1,Math.round(kd.apps[a]))+'분</li>');
+          const res=kd.res.sort((x,y)=>x[0]-y[0]).map(x=>'<li class="res">'+hm(x[0])+' '+esc(x[1])+'</li>');
+          return '<div class="kidrow"><span class="kn">'+esc(n)+'</span><span class="kt">'+hm(kd.first)+' ~ '+hm(kd.last)+'</span><ul>'+(apps.concat(res).join('')||'<li>접속만 함</li>')+'</ul></div>';}).join('')+'</div>';
+    }).join('');
+  }).catch(()=>{pList.innerHTML='<div class="empty">기록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</div>';});
+}
+document.getElementById('pRefresh').addEventListener('click',loadParent);
+
+function render(){
+  let id=(location.hash||'').slice(1);
+  if(!APPS[id]&&!KIDS[id]&&id!=='parent')id='pick';
+  const a=APPS[id],kid=a?(a.kid==='both'?kidNow:a.kid):(KIDS[id]?id:'');
+  parentEl.hidden=id!=='parent';
+  if(id==='parent'){pick.hidden=true;home.hidden=true;tabs.hidden=true;app.classList.remove('inapp');for(const k in frames)frames[k].hidden=true;endCur();loadParent();document.title='공부 기록 · 우리집 공부방';return;}
+  track(id,kid);
+  pick.hidden=id!=='pick';
+  home.hidden=!KIDS[id];
+  tabs.hidden=!kid;
+  app.classList.toggle('inapp',!!a);
+  for(const k in frames)frames[k].hidden=k!==id;
+  if(kid&&kid!==kidNow){
+    kidNow=kid;
+    document.getElementById('khTitle').textContent=KIDS[kid].name+'의 공부방';
+    document.getElementById('board').innerHTML=boardHtml([PLAN_CARD].concat(KIDS[kid].board));
+    tabs.style.gridTemplateColumns='repeat('+KIDS[kid].tabs.length+',minmax(0,1fr))';
+    tabs.innerHTML=KIDS[kid].tabs.map(t=>'<button class="tab" data-go="'+t[0]+'" data-tab="'+t[0]+'"><span class="ic">'+t[1]+'</span>'+esc(t[2])+'</button>').join('');
+  }
+  if(a){
+    if(a.group==='study')lastStudy=id;
+    frame(id).hidden=false;
+    ttl.textContent=a.title;
+    const sibs=Object.keys(APPS).filter(k=>APPS[k].group===a.group&&APPS[k].seg);
+    seg.classList.toggle('on',sibs.length>1);
+    seg.innerHTML=sibs.map(k=>'<button data-go="'+k+'" aria-pressed="'+(k===id)+'">'+esc(APPS[k].seg)+'</button>').join('');
+    document.title=a.title+' · 우리집 공부방';
+  }else{document.title=kid?KIDS[kid].name+'의 공부방':'우리집 공부방';}
+  const tabKey=a?(a.group==='study'?'hanja':(a.group==='past'?kid:id)):kid;
+  tabs.querySelectorAll('.tab').forEach(b=>b.toggleAttribute('aria-current',false));
+  const cur=tabs.querySelector('[data-tab="'+tabKey+'"]');if(cur)cur.setAttribute('aria-current','page');
+}
+function go(id,fromTab){
+  if(fromTab&&id==='hanja')id=lastStudy;
+  if(id==='pick'){ if(location.hash){history.replaceState(null,'',location.pathname+location.search);} render(); }
+  else if(location.hash!=='#'+id){location.hash=id;} else render();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go,!!b.closest('.tab'));}});
+document.getElementById('backBtn').addEventListener('click',()=>go(kidNow||'pick'));
+window.addEventListener('hashchange',render);
+/* 앱 안의 '← 알림판' 버튼은 그 아이 홈으로 */
+window.addEventListener('message',e=>{
+  if(e.data==='kids:home')go(kidNow||'pick');
+  else if(e.data&&e.data.type==='kids:result'){const who=cur?cur.kid:kidNow;SY.log({kid:KNAME[who]||'?',app:cur?appName(cur.id):'',kind:'결과',text:String(e.data.text).slice(0,200)});}
+});
+new MutationObserver(()=>{for(const k in frames)themeTo(frames[k]);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+render();
+}
+</script>
+</body>
+</html>

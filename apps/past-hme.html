@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><style>.in-shell [onclick*="kids:home"]{display:none!important}</style><script>try{if(window.parent!==window)document.documentElement.classList.add("in-shell")}catch(e){}</script></head><body>
+<title>승찬이의 수학경시 미션</title>
+<style>
+  :root {
+    --bg: #eef7f1;
+    --card: #ffffff;
+    --ink: #12261c;
+    --ink-soft: #567065;
+    --line: #d6e7dc;
+    --primary: #16a06a;
+    --primary-soft: #dcf5ea;
+    --accent: #f2860d;
+    --accent-soft: #fdecd6;
+    --go: #16a06a;
+    --go-soft: #dcf5ea;
+    --warn: #e5484d;
+    --warn-soft: #ffe3e3;
+    --shadow: 0 6px 22px rgba(20, 80, 55, 0.10);
+    --radius: 22px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1712; --card: #16241d; --ink: #eaf5ee; --ink-soft: #9bb6a8;
+      --line: #28382f; --primary: #3ddc8f; --primary-soft: #143026;
+      --accent: #f5a53f; --accent-soft: #3a2a14; --go: #3ddc8f; --go-soft: #143026;
+      --warn: #ff6b6f; --warn-soft: #3a1c1e; --shadow: 0 6px 22px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="light"]{--bg:#eef7f1;--card:#fff;--ink:#12261c;--ink-soft:#567065;--line:#d6e7dc;--primary:#16a06a;--primary-soft:#dcf5ea;--accent:#f2860d;--accent-soft:#fdecd6;--go:#16a06a;--go-soft:#dcf5ea;--warn:#e5484d;--warn-soft:#ffe3e3;--shadow:0 6px 22px rgba(20,80,55,0.10);}
+  :root[data-theme="dark"]{--bg:#0d1712;--card:#16241d;--ink:#eaf5ee;--ink-soft:#9bb6a8;--line:#28382f;--primary:#3ddc8f;--primary-soft:#143026;--accent:#f5a53f;--accent-soft:#3a2a14;--go:#3ddc8f;--go-soft:#143026;--warn:#ff6b6f;--warn-soft:#3a1c1e;--shadow:0 6px 22px rgba(0,0,0,0.4);}
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Segoe UI',sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 18px 16px 60px; }
+
+  .back { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-soft); background: var(--card); box-shadow: var(--shadow); font-size: 14px; font-weight: 700; padding: 9px 15px; border-radius: 12px; margin-bottom: 14px; transition: transform 0.1s; }
+  .back:active { transform: scale(0.96); }
+
+  .cheer { margin: 0 0 18px; text-align: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 16px; padding: 16px; border-radius: 18px; }
+
+  .hero { background: linear-gradient(150deg, #1cb377 0%, #0c7a4e 100%); color: #fff; border-radius: 26px; padding: 26px 22px 24px; text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .hero .glyph { position: absolute; right: 4px; bottom: -22px; font-size: 128px; font-weight: 900; line-height: 1; color: rgba(255,255,255,0.14); pointer-events: none; }
+  .hero .who { font-size: 15px; font-weight: 600; opacity: 0.92; position: relative; }
+  .hero .title { font-size: 22px; font-weight: 800; margin: 2px 0 16px; letter-spacing: -0.5px; position: relative; }
+  .dday { font-size: 62px; font-weight: 900; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; position: relative; }
+  .dday-label { font-size: 14px; opacity: 0.9; margin-top: 6px; position: relative; }
+  .clock { margin-top: 16px; display: inline-flex; gap: 8px; background: rgba(255,255,255,0.18); padding: 8px 14px; border-radius: 14px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; position: relative; }
+
+  .sec-label { font-size: 13px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0.5px; margin: 26px 4px 10px; display: flex; align-items: center; gap: 7px; }
+  .sec-label .ico { font-size: 17px; }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fact { background: var(--card); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .fact .k { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+  .fact .v { font-size: 20px; font-weight: 800; margin-top: 3px; letter-spacing: -0.5px; }
+  .fact .sub { font-size: 12px; color: var(--ink-soft); margin-top: 1px; }
+  .fact.full { grid-column: 1 / -1; }
+  .fact.hot { background: var(--primary-soft); border: 2px solid var(--primary); }
+  .fact.hot .v { color: var(--primary); }
+  .fact.soon { background: var(--accent-soft); border: 2px dashed var(--accent); }
+  .fact.soon .v { color: var(--accent); font-size: 16px; }
+
+  .checklist { display: flex; flex-direction: column; gap: 10px; }
+  .item { display: flex; align-items: flex-start; gap: 13px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 15px; cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none; }
+  .item:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .box { flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--ink-soft); display: grid; place-items: center; font-size: 16px; color: #fff; transition: all 0.15s; margin-top: 1px; }
+  .item .txt { font-size: 16px; font-weight: 700; }
+  .item .note { font-size: 13px; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+  .item.done { border-color: var(--go); background: var(--go-soft); }
+  .item.done .box { background: var(--go); border-color: var(--go); }
+  .item.done .txt { text-decoration: line-through; color: var(--ink-soft); }
+  .item .box::after { content: "✓"; opacity: 0; }
+  .item.done .box::after { opacity: 1; }
+
+  .progress-msg { text-align: center; font-size: 14px; font-weight: 700; color: var(--go); margin-top: 4px; min-height: 20px; }
+
+  .warn-card { background: var(--warn-soft); border-radius: var(--radius); padding: 16px 18px; border: 2px solid var(--warn); }
+  .warn-card ul { margin: 0; padding-left: 4px; list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .warn-card li { font-size: 15px; font-weight: 600; display: flex; gap: 9px; align-items: flex-start; }
+  .warn-card li .b { color: var(--warn); font-weight: 800; }
+
+  .place .name { font-size: 18px; font-weight: 800; }
+  .place .addr { font-size: 15px; color: var(--ink-soft); margin-top: 6px; line-height: 1.55; }
+
+  .info-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .k { color: var(--ink-soft); font-weight: 600; }
+  .info-row .v { font-weight: 800; text-align: right; }
+
+  .footer { text-align: center; color: var(--ink-soft); font-size: 12px; margin-top: 30px; line-height: 1.7; }
+</style>
+
+<div class="wrap">
+
+  <a class="back" href="#" onclick="try{parent.postMessage('kids:home','*')}catch(e){}return false;">← 공부방 홈으로</a>
+
+  <div class="cheer">승찬아, 네가 선택한 도전이야! 아는 것부터 차분히, 끝까지 파이팅 ➗</div>
+
+  <div class="hero">
+    <div class="glyph">÷</div>
+    <div class="who">➗ 박승찬 · HME 해법수학 (초6 수학)</div>
+    <div class="title">수학경시 미션 D-day</div>
+    <div class="dday" id="dday">D-?</div>
+    <div class="dday-label" id="ddayLabel">11월 14일 토요일 시험</div>
+    <div class="clock" id="clock">⏳ 계산 중...</div>
+  </div>
+
+  <div class="sec-label"><span class="ico">📌</span>가장 중요한 시간</div>
+  <div class="facts">
+    <div class="fact hot full">
+      <div class="k">⏰ 도착 (시험 20분 전까지 여유있게!)</div>
+      <div class="v">오전 11:10 까지</div>
+      <div class="sub">수학 시험 11:30~12:30 (60분) · 정확한 시간은 수험표 확인</div>
+    </div>
+    <div class="fact">
+      <div class="k">시험 날짜</div>
+      <div class="v">11/14 (토)</div>
+      <div class="sub">2026년</div>
+    </div>
+    <div class="fact">
+      <div class="k">과목</div>
+      <div class="v">수학</div>
+      <div class="sub">초6 · 25문항</div>
+    </div>
+    <div class="fact soon full">
+      <div class="k">📍 고사장 (수험표에 표기)</div>
+      <div class="v">수험표 확인</div>
+      <div class="sub">접수처에서 수험표 출력하면 고사장·시간이 나와요</div>
+    </div>
+  </div>
+
+  <div class="sec-label"><span class="ico">🎒</span>가방에 챙길 준비물 (탭해서 체크!)</div>
+  <div class="checklist" id="checklist">
+    <div class="item" tabindex="0" data-id="ticket">
+      <div class="box"></div>
+      <div>
+        <div class="txt">수험표 (프린트한 종이)</div>
+        <div class="note">✏️ 접수처에서 출력한 수험표를 꼭 챙기기</div>
+      </div>
+    </div>
+    <div class="item" tabindex="0" data-id="pen">
+      <div class="box"></div>
+      <div>
+        <div class="txt">컴퓨터용 사인펜</div>
+        <div class="note">OMR 답안 작성용 (검정)</div>
+      </div>
+    </div>
+    <div class="item" tabindex="0" data-id="tape">
+      <div class="box"></div>
+      <div>
+        <div class="txt">수정테이프</div>
+        <div class="note">답 고칠 때 필요해요</div>
+      </div>
+    </div>
+    <div class="item" tabindex="0" data-id="pencil">
+      <div class="box"></div>
+      <div>
+        <div class="txt">연필 · 지우개</div>
+        <div class="note">문제 풀이·계산 연습용</div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-msg" id="progressMsg"></div>
+
+  <div class="sec-label"><span class="ico">🚨</span>이건 꼭 지켜요</div>
+  <div class="warn-card">
+    <ul>
+      <li><span class="b">1.</span><span>시험 시작 <b>20분 전(11:10쯤)</b>까지 여유있게 도착해요.</span></li>
+      <li><span class="b">2.</span><span>수험표는 <b>종이로 출력</b>해서 지참 — 접수처에서 미리 뽑아두기.</span></li>
+      <li><span class="b">3.</span><span>답은 <b>컴퓨터용 사인펜</b>으로. 필기구 외 다른 도구(계산기 등)는 못 써요.</span></li>
+      <li><span class="b">4.</span><span>고사장 위치·정확한 시간은 <b>수험표에서 최종 확인</b>해요.</span></li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><span class="ico">📍</span>시험 보는 곳</div>
+  <div class="card place">
+    <div class="name">수험표 출력 후 업데이트 예정</div>
+    <div class="addr">접수처에서 수험표를 출력하면 고사장 주소·약도가 표기됩니다.<br>수험표 받으면 여기에 지도·전화 버튼을 넣어드릴게요.</div>
+  </div>
+
+  <div class="sec-label"><span class="ico">📝</span>시험 정보</div>
+  <div class="card">
+    <div class="info-row"><span class="k">주최</span><span class="v">천재교육</span></div>
+    <div class="info-row"><span class="k">평가명</span><span class="v">2026 하반기 HME</span></div>
+    <div class="info-row"><span class="k">응시 과목</span><span class="v">수학 (초6)</span></div>
+    <div class="info-row"><span class="k">문항 / 시간</span><span class="v">25문항 / 60분</span></div>
+    <div class="info-row"><span class="k">온라인학습 쿠폰</span><span class="v">HME26B95UC3F</span></div>
+  </div>
+
+  <div class="footer">
+    엄마·아빠가 만든 승찬이 수학경시 도우미<br>
+    체크한 준비물은 자동으로 저장돼요 ✅
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var examStart = new Date(2026, 10, 14, 11, 10, 0); // 2026-11-14 11:10 도착 권장
+  var ddayEl = document.getElementById('dday');
+  var clockEl = document.getElementById('clock');
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function tick() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var examDay = new Date(2026, 10, 14);
+    var diffDays = Math.round((examDay - today) / 86400000);
+
+    if (diffDays > 0) ddayEl.textContent = 'D-' + diffDays;
+    else if (diffDays === 0) ddayEl.textContent = 'D-DAY';
+    else ddayEl.textContent = '수고했어!';
+
+    var ms = examStart - now;
+    if (ms > 0) {
+      var s = Math.floor(ms / 1000);
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60);
+      clockEl.textContent = '⏳ 도착까지 ' + (d > 0 ? d + '일 ' : '') + pad(h) + '시간 ' + pad(m) + '분';
+    } else {
+      clockEl.textContent = '⏰ 시험 시작! 아는 것부터 침착하게!';
+    }
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  var KEY = 'seungchan-hme-checklist';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var msgEl = document.getElementById('progressMsg');
+
+  function render() {
+    var done = 0;
+    items.forEach(function (it) {
+      var id = it.getAttribute('data-id');
+      if (saved[id]) { it.classList.add('done'); done++; }
+      else { it.classList.remove('done'); }
+    });
+    var total = items.length;
+    if (done === 0) msgEl.textContent = '';
+    else if (done < total) msgEl.textContent = done + ' / ' + total + '개 챙겼어요!';
+    else msgEl.textContent = '🎉 준비물 완벽! 이제 실력만 보여주면 돼!';
+  }
+
+  function toggle(it) {
+    var id = it.getAttribute('data-id');
+    saved[id] = !saved[id];
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    render();
+  }
+
+  items.forEach(function (it) {
+    it.addEventListener('click', function () { toggle(it); });
+    it.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(it); }
+    });
+  });
+  render();
+})();
+</script>
+
+</body></html>

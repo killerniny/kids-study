@@ -1,0 +1,399 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>승현이 어휘 미션</title>
+<style>
+  :root{--bg:#eef3fb;--card:#fff;--ink:#16203a;--ink-soft:#5f6f8c;--line:#dde5f0;
+    --blue:#2f6bff;--blue-soft:#e6eeff;--green:#16a06a;--green-soft:#dcf5ea;--red:#d6453a;--red-soft:#fde8e5;
+    --gold:#e0a100;--gold-soft:#fff4d6;--pink:#e0559a;--pink-soft:#fde7f2;--purple:#7d55d6;--purple-soft:#efe8fc;
+    --shadow:0 6px 20px rgba(30,55,100,.10);}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#172236;--ink:#eef3fb;--ink-soft:#9db0cc;--line:#2a3a56;
+    --blue:#6a9bff;--blue-soft:#1e2c48;--green:#3ddc8f;--green-soft:#143026;--red:#f0685c;--red-soft:#3a201d;
+    --gold:#f2c14b;--gold-soft:#3a2f12;--pink:#f07ab4;--pink-soft:#3a1d2c;--purple:#ad8cf0;--purple-soft:#2a1f44;--shadow:0 6px 20px rgba(0,0,0,.4);}}
+  :root[data-theme="dark"]{--bg:#0e1626;--card:#172236;--ink:#eef3fb;--ink-soft:#9db0cc;--line:#2a3a56;
+    --blue:#6a9bff;--blue-soft:#1e2c48;--green:#3ddc8f;--green-soft:#143026;--red:#f0685c;--red-soft:#3a201d;
+    --gold:#f2c14b;--gold-soft:#3a2f12;--pink:#f07ab4;--pink-soft:#3a1d2c;--purple:#ad8cf0;--purple-soft:#2a1f44;--shadow:0 6px 20px rgba(0,0,0,.4);}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:480px;margin:0 auto;padding:18px 16px 60px;}
+  button{font:inherit;color:inherit;cursor:pointer;}
+  .hero{background:linear-gradient(150deg,var(--blue),#6a4dff);color:#fff;border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-36px;top:-36px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.13);}
+  .hero h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.6px;position:relative;}
+  .hero p{margin:4px 0 0;font-size:14px;opacity:.92;position:relative;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+  .stat{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow);}
+  .stat .n{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;} .stat .l{font-size:11px;color:var(--ink-soft);font-weight:700;}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px;}
+  .bar > i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s;}
+  .sec{font-size:13px;font-weight:800;color:var(--ink-soft);margin:22px 4px 10px;}
+  .big-btn{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-size:18px;font-weight:900;color:#fff;background:var(--blue);box-shadow:var(--shadow);}
+  .big-btn:active{transform:scale(.98);} .big-btn.alt{background:var(--red);margin-top:10px;} .big-btn[disabled]{opacity:.45;cursor:default;}
+  .big-btn small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:2px;}
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .cat{border:0;border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);}
+  .cat b{display:block;font-size:16px;} .cat span{font-size:12px;font-weight:700;opacity:.85;}
+  .c-think{background:var(--blue-soft);color:var(--blue);} .c-math{background:var(--green-soft);color:var(--green);}
+  .c-soc{background:var(--gold-soft);color:var(--gold);} .c-sci{background:var(--purple-soft);color:var(--purple);} .c-kor{background:var(--pink-soft);color:var(--pink);}
+  .link-btn{display:block;width:100%;margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:15px;}
+  /* quiz */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .x{border:0;background:var(--card);border-radius:12px;padding:8px 14px;font-weight:800;color:var(--ink-soft);box-shadow:var(--shadow);}
+  .count{font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .qcard{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);text-align:center;}
+  .qtype{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px;background:var(--blue-soft);color:var(--blue);}
+  .qmain{font-size:30px;font-weight:900;margin:12px 0 4px;letter-spacing:-.5px;word-break:keep-all;}
+  .qmain.sm{font-size:19px;font-weight:800;line-height:1.5;}
+  .blank{display:inline-block;min-width:64px;border-bottom:3px solid var(--blue);}
+  .hint-btn{margin-top:10px;border:2px dashed var(--line);background:none;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--ink-soft);}
+  .hint{margin-top:8px;font-size:15px;font-weight:700;color:var(--purple);}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .opt{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;text-align:left;font-size:16px;font-weight:700;word-break:keep-all;}
+  .opt:active{transform:scale(.99);}
+  .opt.ok{border-color:var(--green);background:var(--green-soft);} .opt.no{border-color:var(--red);background:var(--red-soft);}
+  .opt[disabled]{cursor:default;}
+  .fb{margin-top:14px;border-radius:18px;padding:16px;}
+  .fb.ok{background:var(--green-soft);} .fb.no{background:var(--red-soft);}
+  .fb .h{font-size:18px;font-weight:900;} .fb.ok .h{color:var(--green);} .fb.no .h{color:var(--red);}
+  .fb .w{font-size:20px;font-weight:900;margin-top:6px;} .fb .hj{font-size:14px;color:var(--purple);font-weight:800;}
+  .fb .m{font-size:15px;margin-top:4px;} .fb .ex{font-size:14px;color:var(--ink-soft);margin-top:6px;}
+  .ex mark{background:var(--gold-soft);color:inherit;font-weight:800;padding:0 2px;border-radius:4px;}
+  .next{margin-top:12px;}
+  /* result */
+  .result{text-align:center;background:var(--card);border-radius:24px;padding:26px 18px;box-shadow:var(--shadow);}
+  .result .emo{font-size:54px;} .result .sc{font-size:40px;font-weight:900;color:var(--blue);} .result .msg{font-size:17px;font-weight:800;margin-top:6px;}
+  .wrong-list{text-align:left;margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+  .wl{background:var(--red-soft);border-radius:12px;padding:10px 12px;font-size:14px;} .wl b{font-size:16px;}
+  /* list */
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+  .chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800;}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .wcard{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px;}
+  .wcard .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .wcard .t b{font-size:19px;} .wcard .star{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap;}
+  .wcard .hj{font-size:13px;color:var(--purple);font-weight:800;} .wcard .m{font-size:15px;margin-top:3px;} .wcard .ex{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  .note{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:24px;line-height:1.7;}
+  [hidden]{display:none!important;}
+</style>
+
+<div class="wrap">
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <h1>📚 승현이 어휘 미션</h1>
+      <p id="cheer">하루 10문제면 충분해! 승현이 화이팅 💪</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="sKnown">0</div><div class="l">아는 단어</div></div>
+      <div class="stat"><div class="n" id="sStreak">0</div><div class="l">연속 출석(일)</div></div>
+      <div class="stat"><div class="n" id="sToday">0</div><div class="l">오늘 푼 문제</div></div>
+    </div>
+    <div class="bar"><i id="pbar" style="width:0%"></i></div>
+    <div class="note" id="ptext" style="margin-top:6px"></div>
+
+    <div class="sec">🎯 오늘의 미션</div>
+    <button class="big-btn" id="goMix">오늘의 10문제 시작!<small>쉬운 문제부터 차근차근</small></button>
+    <button class="big-btn alt" id="goWrong">틀린 단어 다시 풀기<small id="wrongCnt"></small></button>
+
+    <div class="sec">🗂️ 골라서 풀기</div>
+    <div class="cats" id="cats"></div>
+
+    <button class="link-btn" id="goList">📖 단어장 보기</button>
+
+    <div class="note">맞힌 단어는 두 번 연속 맞히면 ⭐ '아는 단어'가 돼요.<br>기록은 이 기기에 자동 저장돼요.</div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden>
+    <div class="top"><button class="x" id="quit">✕ 그만</button><div class="count" id="qcount"></div></div>
+    <div class="bar" style="margin:0 0 14px"><i id="qbar" style="width:0%"></i></div>
+    <div class="qcard">
+      <span class="qtype" id="qtype"></span>
+      <div class="qmain" id="qmain"></div>
+      <div id="qsub" style="font-size:14px;color:var(--ink-soft);font-weight:700"></div>
+      <button class="hint-btn" id="hintBtn">🈶 한자 힌트 보기</button>
+      <div class="hint" id="hint" hidden></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden>
+    <div class="result">
+      <div class="emo" id="rEmo">🎉</div>
+      <div class="sc" id="rScore"></div>
+      <div class="msg" id="rMsg"></div>
+      <div class="wrong-list" id="rWrong"></div>
+      <button class="big-btn" style="margin-top:18px" id="rHome">처음으로</button>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section id="list" hidden>
+    <div class="top"><button class="x" id="listBack">← 처음으로</button><div class="count" id="listCount"></div></div>
+    <div class="chips" id="chips"></div>
+    <div id="words"></div>
+  </section>
+
+</div>
+
+<script>window.kidsResult=function(t){try{if(window.parent!==window)parent.postMessage({type:"kids:result",text:String(t)},"*")}catch(e){}}</script><script>
+(function(){
+// ---------- 단어 데이터 ----------
+// w 단어, h 한자, k 훈음, m 뜻, e 예문({}=단어 자리; 단어 그대로일 때만 빈칸 문제로 사용), c 분류
+var CATS={think:{n:'생각·공부',s:'설명하고 생각할 때',cls:'c-think'},math:{n:'수학',s:'5학년 수학 말',cls:'c-math'},
+  soc:{n:'사회',s:'나라·사회 말',cls:'c-soc'},sci:{n:'과학',s:'실험·자연 말',cls:'c-sci'},kor:{n:'순우리말',s:'예쁜 우리말',cls:'c-kor'}};
+var W=[
+ {w:'관찰',h:'觀察',k:'볼 관 · 살필 찰',m:'사물을 주의 깊게 자세히 살펴봄',e:'개미가 먹이를 나르는 모습을 {관찰}했다.',c:'think'},
+ {w:'비교',h:'比較',k:'견줄 비 · 견줄 교',m:'둘 이상을 견주어 같은 점과 다른 점을 살핌',e:'사과와 배의 크기를 {비교}해 보았다.',c:'think'},
+ {w:'예상',h:'豫想',k:'미리 예 · 생각 상',m:'앞으로 일어날 일을 미리 짐작함',e:'비가 올 거라는 {예상}이 맞았다.',c:'think'},
+ {w:'결과',h:'結果',k:'맺을 결 · 열매 과',m:'어떤 일 때문에 마지막에 생긴 상태',e:'열심히 연습한 {결과} 시합에서 이겼다.',c:'think'},
+ {w:'원인',h:'原因',k:'근원 원 · 인할 인',m:'어떤 일이 일어나게 된 까닭',e:'배탈이 난 {원인}은 상한 우유였다.',c:'think'},
+ {w:'공통점',h:'共通點',k:'함께 공 · 통할 통 · 점 점',m:'둘 이상이 서로 같은 점',e:'고래와 사람의 {공통점}은 새끼를 낳는다는 것이다.',c:'think'},
+ {w:'차이점',h:'差異點',k:'다를 차 · 다를 이 · 점 점',m:'둘 이상이 서로 다른 점',e:'개구리와 두꺼비의 {차이점}을 찾아보자.',c:'think'},
+ {w:'특징',h:'特徵',k:'특별할 특 · 부를 징',m:'다른 것과 비교해 특별히 눈에 띄는 점',e:'기린의 {특징}은 긴 목이다.',c:'think'},
+ {w:'상상',h:'想像',k:'생각 상 · 모양 상',m:'실제로 없는 것을 마음속으로 그려 봄',e:'하늘을 나는 자동차를 {상상}해 보았다.',c:'think'},
+ {w:'경험',h:'經驗',k:'지날 경 · 시험 험',m:'자기가 직접 해 보거나 겪어 봄',e:'캠핑은 처음 해 보는 {경험}이었다.',c:'think'},
+ {w:'의견',h:'意見',k:'뜻 의 · 볼 견',m:'어떤 일에 대해 가지는 생각',e:'회의에서 내 {의견}을 말했다.',c:'think'},
+ {w:'주장',h:'主張',k:'주인 주 · 베풀 장',m:'자기의 생각을 굳게 내세움',e:'친구는 급식에 피자가 나와야 한다고 {주장}했다.',c:'think'},
+ {w:'근거',h:'根據',k:'뿌리 근 · 근거 거',m:'의견이나 주장을 뒷받침하는 까닭',e:'주장을 할 때는 {근거}를 함께 말해야 한다.',c:'think'},
+ {w:'중심',h:'中心',k:'가운데 중 · 마음 심',m:'가장 가운데이거나 가장 중요한 부분',e:'이 글의 {중심} 생각을 찾아보자.',c:'think'},
+ {w:'요약',h:'要約',k:'요긴할 요 · 맺을 약',m:'중요한 내용만 골라 짧게 간추림',e:'책 내용을 세 줄로 {요약}했다.',c:'think'},
+ {w:'인물',h:'人物',k:'사람 인 · 물건 물',m:'이야기나 역사 속에 나오는 사람',e:'이 이야기에서 가장 용감한 {인물}은 누구일까?',c:'think'},
+ {w:'배경',h:'背景',k:'등 배 · 볕 경',m:'이야기가 일어나는 때와 곳',e:'이 이야기의 {배경}은 옛날 어느 바닷가 마을이다.',c:'think'},
+ {w:'사건',h:'事件',k:'일 사 · 물건 건',m:'이야기 속에서 일어나는 일',e:'주인공이 보물 지도를 줍는 {사건}이 일어났다.',c:'think'},
+ {w:'감정',h:'感情',k:'느낄 감 · 뜻 정',m:'기쁨, 슬픔, 화남처럼 마음에 일어나는 느낌',e:'주인공의 {감정}이 어떻게 변했는지 살펴보자.',c:'think'},
+ {w:'표현',h:'表現',k:'겉 표 · 나타날 현',m:'생각이나 느낌을 말, 글, 그림 등으로 나타냄',e:'고마운 마음을 편지로 {표현}했다.',c:'think'},
+ {w:'존중',h:'尊重',k:'높을 존 · 무거울 중',m:'높이어 귀하게 대함',e:'친구의 생각도 {존중}해야 한다.',c:'think'},
+ {w:'배려',h:'配慮',k:'나눌 배 · 생각할 려',m:'남을 도와주거나 보살피려고 마음을 씀',e:'동생을 위해 자리를 양보하는 것도 {배려}다.',c:'think'},
+ {w:'협동',h:'協同',k:'화할 협 · 한가지 동',m:'서로 마음과 힘을 하나로 합함',e:'모둠 친구들과 {협동}해서 탑을 쌓았다.',c:'think'},
+ {w:'책임',h:'責任',k:'꾸짖을 책 · 맡길 임',m:'맡아서 꼭 해야 할 일',e:'반려동물을 키우려면 {책임}이 필요하다.',c:'think'},
+ {w:'습관',h:'習慣',k:'익힐 습 · 익숙할 관',m:'여러 번 되풀이해서 저절로 몸에 익은 행동',e:'자기 전에 이를 닦는 {습관}을 들이자.',c:'think'},
+ {w:'목표',h:'目標',k:'눈 목 · 표할 표',m:'이루거나 도달하려고 정한 것',e:'이번 방학 {목표}는 책 열 권 읽기다.',c:'think'},
+ {w:'계획',h:'計劃',k:'셀 계 · 그을 획',m:'앞으로 할 일을 미리 생각해서 정함',e:'여행 {계획}을 가족과 함께 세웠다.',c:'think'},
+ {w:'확인',h:'確認',k:'굳을 확 · 알 인',m:'틀림없이 그런지 알아보거나 인정함',e:'시험지를 내기 전에 답을 다시 {확인}했다.',c:'think'},
+
+ {w:'약수',h:'約數',k:'맺을 약 · 셈 수',m:'어떤 수를 나누어떨어지게 하는 수',e:'6의 {약수}는 1, 2, 3, 6이다.',c:'math'},
+ {w:'배수',h:'倍數',k:'곱 배 · 셈 수',m:'어떤 수를 1배, 2배, 3배…한 수',e:'3의 {배수}는 3, 6, 9, 12…이다.',c:'math'},
+ {w:'공약수',h:'公約數',k:'공평할 공 · 맺을 약 · 셈 수',m:'두 수 이상에 공통인 약수',e:'8과 12의 {공약수}는 1, 2, 4이다.',c:'math'},
+ {w:'공배수',h:'公倍數',k:'공평할 공 · 곱 배 · 셈 수',m:'두 수 이상에 공통인 배수',e:'2와 3의 {공배수}는 6, 12, 18…이다.',c:'math'},
+ {w:'약분',h:'約分',k:'맺을 약 · 나눌 분',m:'분모와 분자를 공약수로 나누어 간단한 분수로 만듦',e:'4/8을 {약분}하면 1/2이 된다.',c:'math'},
+ {w:'통분',h:'通分',k:'통할 통 · 나눌 분',m:'분모가 다른 분수들의 분모를 같게 만듦',e:'1/2과 1/3을 {통분}하면 3/6과 2/6이 된다.',c:'math'},
+ {w:'분모',h:'分母',k:'나눌 분 · 어미 모',m:'분수에서 가로선 아래에 있는 수',e:'3/4에서 {분모}는 4이다.',c:'math'},
+ {w:'분자',h:'分子',k:'나눌 분 · 아들 자',m:'분수에서 가로선 위에 있는 수',e:'3/4에서 {분자}는 3이다.',c:'math'},
+ {w:'기약분수',h:'旣約分數',k:'이미 기 · 맺을 약 · 나눌 분 · 셈 수',m:'더 이상 약분할 수 없는 분수',e:'2/3처럼 더 약분되지 않는 분수를 {기약분수}라고 한다.',c:'math'},
+ {w:'대응',h:'對應',k:'대할 대 · 응할 응',m:'한쪽이 변하면 다른 쪽도 짝을 이루어 함께 변함',e:'자전거 수와 바퀴 수는 서로 {대응}한다.',c:'math'},
+ {w:'평행',h:'平行',k:'평평할 평 · 다닐 행',m:'두 직선을 아무리 길게 늘여도 서로 만나지 않음',e:'기찻길의 두 철로는 {평행}하다.',c:'math'},
+ {w:'수직',h:'垂直',k:'드리울 수 · 곧을 직',m:'두 직선이 만나서 직각을 이룸',e:'가로선과 세로선이 {수직}으로 만난다.',c:'math'},
+ {w:'직각',h:'直角',k:'곧을 직 · 뿔 각',m:'크기가 90도인 각',e:'공책의 모서리는 {직각}이다.',c:'math'},
+ {w:'다각형',h:'多角形',k:'많을 다 · 뿔 각 · 모양 형',m:'선분으로만 둘러싸인 도형',e:'삼각형, 사각형, 오각형은 모두 {다각형}이다.',c:'math'},
+ {w:'대각선',h:'對角線',k:'대할 대 · 뿔 각 · 줄 선',m:'다각형에서 서로 이웃하지 않는 두 꼭짓점을 이은 선분',e:'사각형에는 {대각선}이 2개 있다.',c:'math'},
+ {w:'둘레',h:'',k:'',m:'도형이나 물건의 바깥 테두리, 또는 그 길이',e:'운동장 {둘레}를 한 바퀴 뛰었다.',c:'math'},
+ {w:'어림',h:'',k:'',m:'정확하지 않게 대강 짐작으로 헤아림',e:'교실 길이를 걸음으로 {어림}해 보았다.',c:'math'},
+
+ {w:'국토',h:'國土',k:'나라 국 · 흙 토',m:'한 나라의 땅',e:'우리나라 {국토}는 산이 많다.',c:'soc'},
+ {w:'지형',h:'地形',k:'땅 지 · 모양 형',m:'산, 들, 강처럼 땅이 생긴 모양',e:'우리나라의 {지형}은 동쪽이 높고 서쪽이 낮다.',c:'soc'},
+ {w:'기후',h:'氣候',k:'기운 기 · 기후 후',m:'한 지역에서 오랫동안 나타나는 평균적인 날씨',e:'사막은 {기후}가 덥고 건조하다.',c:'soc'},
+ {w:'인구',h:'人口',k:'사람 인 · 입 구',m:'한 지역에 사는 사람의 수',e:'서울은 {인구}가 많은 도시다.',c:'soc'},
+ {w:'촌락',h:'村落',k:'마을 촌 · 떨어질 락',m:'시골에서 사람들이 모여 사는 마을',e:'{촌락}에서는 농사를 짓는 사람이 많다.',c:'soc'},
+ {w:'인권',h:'人權',k:'사람 인 · 권세 권',m:'사람이라면 누구나 누려야 할 기본적인 권리',e:'모든 사람의 {인권}은 소중하다.',c:'soc'},
+ {w:'헌법',h:'憲法',k:'법 헌 · 법 법',m:'나라를 다스리는 가장 기본이 되는 법',e:'{헌법}에는 국민의 권리와 의무가 적혀 있다.',c:'soc'},
+ {w:'권리',h:'權利',k:'권세 권 · 이로울 리',m:'어떤 일을 하거나 요구할 수 있는 자격',e:'어린이도 놀 {권리}가 있다.',c:'soc'},
+ {w:'의무',h:'義務',k:'옳을 의 · 힘쓸 무',m:'마땅히 해야 하는 일',e:'교육을 받게 하는 것은 국민의 {의무}다.',c:'soc'},
+ {w:'역사',h:'歷史',k:'지날 력 · 사기 사',m:'사람들이 지나온 과정, 또는 그 기록',e:'박물관에서 우리나라 {역사}를 배웠다.',c:'soc'},
+ {w:'문화유산',h:'文化遺産',k:'글월 문 · 될 화 · 남길 유 · 낳을 산',m:'조상이 남겨 준 가치 있는 문화',e:'경주 불국사는 소중한 {문화유산}이다.',c:'soc'},
+ {w:'왕조',h:'王朝',k:'임금 왕 · 아침 조',m:'같은 집안의 왕들이 이어서 나라를 다스린 시대',e:'조선 {왕조}는 500년 넘게 이어졌다.',c:'soc'},
+ {w:'경제',h:'經濟',k:'지날 경 · 건널 제',m:'물건을 만들고, 나누고, 쓰는 모든 활동',e:'시장에서 물건을 사고파는 것도 {경제} 활동이다.',c:'soc'},
+
+ {w:'실험',h:'實驗',k:'열매 실 · 시험 험',m:'생각이 맞는지 실제로 해 보며 확인함',e:'소금이 물에 녹는지 {실험}해 보았다.',c:'sci'},
+ {w:'온도',h:'溫度',k:'따뜻할 온 · 법도 도',m:'따뜻하고 차가운 정도',e:'물의 {온도}를 온도계로 재었다.',c:'sci'},
+ {w:'용해',h:'溶解',k:'녹을 용 · 풀 해',m:'어떤 물질이 물 같은 액체에 녹아 고르게 섞이는 일',e:'설탕이 물에 녹는 것을 {용해}라고 한다.',c:'sci'},
+ {w:'용액',h:'溶液',k:'녹을 용 · 진 액',m:'어떤 물질이 녹아 고르게 섞여 있는 액체',e:'소금물은 소금이 녹아 있는 {용액}이다.',c:'sci'},
+ {w:'증발',h:'蒸發',k:'찔 증 · 필 발',m:'액체가 표면에서 기체로 변해 날아감',e:'빨래가 마르는 것은 물이 {증발}하기 때문이다.',c:'sci'},
+ {w:'습도',h:'濕度',k:'젖을 습 · 법도 도',m:'공기 중에 수증기가 들어 있는 정도',e:'장마철에는 {습도}가 높아 끈적끈적하다.',c:'sci'},
+ {w:'생물',h:'生物',k:'날 생 · 물건 물',m:'살아 있는 것',e:'연못에는 여러 가지 {생물}이 산다.',c:'sci'},
+ {w:'환경',h:'環境',k:'고리 환 · 지경 경',m:'생물을 둘러싸고 있는 주변의 조건',e:'쓰레기를 줄이면 {환경}을 지킬 수 있다.',c:'sci'},
+ {w:'태양계',h:'太陽系',k:'클 태 · 볕 양 · 맬 계',m:'태양과, 그 주위를 도는 행성 등을 모두 합한 것',e:'지구는 {태양계}의 세 번째 행성이다.',c:'sci'},
+ {w:'행성',h:'行星',k:'다닐 행 · 별 성',m:'태양 같은 별의 주위를 도는 큰 천체',e:'화성은 붉게 보이는 {행성}이다.',c:'sci'},
+ {w:'변화',h:'變化',k:'변할 변 · 될 화',m:'모양이나 성질이 바뀌어 달라짐',e:'계절에 따라 나뭇잎 색깔에 {변화}가 생긴다.',c:'sci'},
+
+ {w:'헤아리다',h:'',k:'',m:'수를 세다, 또는 남의 마음을 짐작하다',e:'엄마의 마음을 헤아려 보았다.',c:'kor'},
+ {w:'간추리다',h:'',k:'',m:'중요한 것만 골라 간단하게 정리하다',e:'중요한 내용만 간추려 발표했다.',c:'kor'},
+ {w:'머뭇거리다',h:'',k:'',m:'말이나 행동을 망설이며 자꾸 주저하다',e:'대답을 못 하고 머뭇거렸다.',c:'kor'},
+ {w:'뿌듯하다',h:'',k:'',m:'기쁨이나 자랑스러움이 마음에 가득하다',e:'숙제를 다 끝내니 마음이 뿌듯했다.',c:'kor'},
+ {w:'서운하다',h:'',k:'',m:'마음에 모자라 아쉽고 섭섭하다',e:'친구가 약속을 잊어서 서운했다.',c:'kor'},
+ {w:'북돋우다',h:'',k:'',m:'기운이나 용기를 더 높여 주다',e:'응원이 선수들의 용기를 북돋웠다.',c:'kor'},
+ {w:'실랑이',h:'',k:'',m:'서로 자기가 옳다며 옥신각신하는 일',e:'동생과 리모컨을 두고 {실랑이}를 벌였다.',c:'kor'},
+ {w:'엄두',h:'',k:'',m:'무엇을 감히 해 보려는 마음',e:'숙제가 너무 많아서 {엄두}가 나지 않았다.',c:'kor'},
+ {w:'곰곰이',h:'',k:'',m:'여러모로 깊이 생각하는 모양',e:'문제를 {곰곰이} 생각해 보았다.',c:'kor'},
+ {w:'차근차근',h:'',k:'',m:'말이나 행동을 순서에 따라 찬찬히 하는 모양',e:'어려운 문제도 {차근차근} 풀면 된다.',c:'kor'}
+];
+
+// ---------- 저장 ----------
+var KEY='seunghyun-vocab-v1';
+var S={w:{},days:[],today:{d:'',n:0}};
+try{var raw=localStorage.getItem(KEY); if(raw){var p=JSON.parse(raw); if(p&&p.w)S=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function st(w){return S.w[w]||(S.w[w]={r:0,seen:0,wrong:0});}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function known(w){return (S.w[w]&&S.w[w].r>=2);}
+
+// ---------- 유틸 ----------
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function exHtml(x){return x.e.indexOf('{')>=0?esc(x.e).replace(/\{(.+?)\}/g,'<mark>$1</mark>'):esc(x.e);}
+function fillable(x){var m=x.e.match(/\{(.+?)\}/);return m&&m[1]===x.w;}
+function show(id){['home','quiz','result','list'].forEach(function(s){$(s).hidden=(s!==id);});window.scrollTo(0,0);}
+
+// ---------- 홈 ----------
+var CHEERS=['하루 10문제면 충분해! 승현이 화이팅 💪','오늘도 단어 하나씩 내 것으로! ⭐','어휘왕 승현이, 출발! 🚀','어제보다 한 단어 더! 🌱'];
+function renderHome(){
+  var k=W.filter(function(x){return known(x.w);}).length;
+  $('sKnown').textContent=k;
+  $('sToday').textContent=(S.today.d===todayStr()?S.today.n:0);
+  $('sStreak').textContent=streak();
+  $('pbar').style.width=Math.round(k/W.length*100)+'%';
+  $('ptext').textContent='전체 '+W.length+'개 중 '+k+'개 정복!';
+  var wr=wrongWords().length;
+  $('goWrong').disabled=wr===0;
+  $('wrongCnt').textContent=wr?('복습할 단어 '+wr+'개'):'아직 틀린 단어가 없어요';
+  $('cheer').textContent=CHEERS[new Date().getDate()%CHEERS.length];
+  var h='';Object.keys(CATS).forEach(function(c){
+    var all=W.filter(function(x){return x.c===c;}), kk=all.filter(function(x){return known(x.w);}).length;
+    h+='<button class="cat '+CATS[c].cls+'" data-c="'+c+'"><b>'+CATS[c].n+'</b><span>'+kk+' / '+all.length+' · '+CATS[c].s+'</span></button>';
+  });
+  $('cats').innerHTML=h;
+  [].forEach.call($('cats').querySelectorAll('.cat'),function(b){b.onclick=function(){start(pick(b.dataset.c));};});
+}
+function streak(){
+  var set={};S.days.forEach(function(d){set[d]=1;});
+  var n=0,d=new Date();
+  if(!set[todayStr()])d.setDate(d.getDate()-1);
+  while(true){var s=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(set[s]){n++;d.setDate(d.getDate()-1);}else break;}
+  return n;
+}
+function wrongWords(){return W.filter(function(x){var s=S.w[x.w];return s&&s.wrong>0&&s.r<2;});}
+
+// ---------- 문제 고르기 ----------
+function pick(cat){
+  var pool=cat?W.filter(function(x){return x.c===cat;}):W;
+  var wrong=shuffle(pool.filter(function(x){var s=S.w[x.w];return s&&s.wrong>0&&s.r<2;}));
+  var fresh=pool.filter(function(x){return !S.w[x.w]||S.w[x.w].seen===0;});
+  if(!cat){ // 처음엔 생각·공부 → 수학 → 순서대로 (쉬운 것부터)
+    var order=['think','math','kor','soc','sci'];
+    fresh.sort(function(a,b){return order.indexOf(a.c)-order.indexOf(b.c);});
+  } else fresh=shuffle(fresh);
+  var learning=shuffle(pool.filter(function(x){var s=S.w[x.w];return s&&s.seen>0&&s.r<2&&!(s.wrong>0);}));
+  var rest=shuffle(pool.filter(function(x){return known(x.w);}));
+  var out=[],seen={};
+  [wrong.slice(0,4),fresh.slice(0,5),learning,fresh.slice(5),rest].forEach(function(arr){arr.forEach(function(x){if(out.length<10&&!seen[x.w]){seen[x.w]=1;out.push(x);}});});
+  return out;
+}
+
+// ---------- 퀴즈 ----------
+var Q=null;
+function start(list){
+  if(!list.length)return;
+  Q={list:list,i:0,ok:0,wrong:[]};
+  show('quiz');ask();
+}
+function ask(){
+  var x=Q.list[Q.i], s=st(x.w);
+  var types=['mean'];
+  if(s.seen>0){types.push('word');if(fillable(x))types.push('fill');}
+  var t=types[Math.floor(Math.random()*types.length)];
+  Q.t=t;Q.x=x;Q.done=false;
+  $('qcount').textContent=(Q.i+1)+' / '+Q.list.length;
+  $('qbar').style.width=Math.round(Q.i/Q.list.length*100)+'%';
+  $('hint').hidden=true;$('fb').innerHTML='';
+  $('hintBtn').hidden=!x.h;
+  $('hint').textContent=x.h?(x.h+' — '+x.k):'';
+  var same=shuffle(W.filter(function(y){return y.w!==x.w&&y.c===x.c;}));
+  var other=shuffle(W.filter(function(y){return y.w!==x.w&&y.c!==x.c;}));
+  var distract=same.concat(other).slice(0,3);
+  var opts=shuffle([x].concat(distract));
+  var main=$('qmain');main.className='qmain';
+  if(t==='mean'){
+    $('qtype').textContent='이 단어의 뜻은?';main.textContent=x.w;$('qsub').textContent=CATS[x.c].n;
+    renderOpts(opts,function(y){return y.m;});
+  }else if(t==='word'){
+    $('qtype').textContent='이 뜻을 가진 단어는?';main.className='qmain sm';main.textContent=x.m;$('qsub').textContent='';
+    renderOpts(opts,function(y){return y.w;});
+  }else{
+    $('qtype').textContent='빈칸에 들어갈 단어는?';main.className='qmain sm';
+    main.innerHTML=esc(x.e).replace(/\{(.+?)\}/,'<span class="blank">&nbsp;</span>');$('qsub').textContent='';
+    renderOpts(opts,function(y){return y.w;});
+  }
+}
+function renderOpts(opts,label){
+  var box=$('opts');box.innerHTML='';
+  opts.forEach(function(y){
+    var b=document.createElement('button');b.className='opt';b.textContent=label(y);
+    b.onclick=function(){answer(y,b);};b._w=y.w;box.appendChild(b);
+  });
+}
+function answer(y,btn){
+  if(Q.done)return;Q.done=true;
+  var x=Q.x,s=st(x.w),ok=(y.w===x.w);
+  s.seen++;
+  if(ok){s.r++;Q.ok++;}else{s.r=0;s.wrong++;Q.wrong.push(x);}
+  var td=todayStr();
+  if(S.today.d!==td)S.today={d:td,n:0};
+  S.today.n++;
+  if(S.days.indexOf(td)<0)S.days.push(td);
+  if(S.days.length>400)S.days=S.days.slice(-400);
+  save();
+  [].forEach.call($('opts').children,function(b){b.disabled=true;if(b._w===x.w)b.classList.add('ok');});
+  if(!ok)btn.classList.add('no');
+  var praise=['정답! 👏','맞았어! 대단해 ⭐','완벽해! 🎉','좋아, 바로 그거야! 💯'];
+  var fb='<div class="fb '+(ok?'ok':'no')+'"><div class="h">'+(ok?praise[Math.floor(Math.random()*praise.length)]:'아쉽다! 이번에 외우자 💪')+'</div>'+
+    '<div class="w">'+esc(x.w)+(x.h?' <span class="hj">'+esc(x.h)+' · '+esc(x.k)+'</span>':'')+'</div>'+
+    '<div class="m">'+esc(x.m)+'</div><div class="ex">예) '+exHtml(x)+'</div></div>'+
+    '<button class="big-btn next" id="nextBtn">'+(Q.i+1<Q.list.length?'다음 문제 →':'결과 보기')+'</button>';
+  $('fb').innerHTML=fb;
+  $('nextBtn').onclick=next;
+  $('nextBtn').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function next(){Q.i++;if(Q.i<Q.list.length)ask();else finish();}
+function finish(){
+  show('result');
+  var n=Q.list.length,ok=Q.ok,r=ok/n;
+  $('rScore').textContent=ok+' / '+n;
+  if(window.kidsResult)kidsResult('어휘 미션 '+ok+'/'+n+' 정답');
+  $('rEmo').textContent=r===1?'🏆':r>=0.7?'🎉':r>=0.4?'💪':'🌱';
+  $('rMsg').textContent=r===1?'만점! 승현이 어휘왕!':r>=0.7?'정말 잘했어, 승현아!':r>=0.4?'좋아! 틀린 단어만 다시 보면 돼':'오늘 처음 본 단어가 많았지? 내일 또 보면 금방 외워져!';
+  $('rWrong').innerHTML=Q.wrong.length?('<div style="font-weight:800;font-size:14px">📝 다시 볼 단어</div>'+Q.wrong.map(function(x){
+    return '<div class="wl"><b>'+esc(x.w)+'</b>'+(x.h?' <span style="color:var(--purple);font-weight:800">'+esc(x.h)+'</span>':'')+'<br>'+esc(x.m)+'</div>';}).join('')):'';
+}
+
+// ---------- 단어장 ----------
+var LF='all';
+function renderList(){
+  var chips='<button class="chip'+(LF==='all'?' on':'')+'" data-f="all">전체</button>';
+  Object.keys(CATS).forEach(function(c){chips+='<button class="chip'+(LF===c?' on':'')+'" data-f="'+c+'">'+CATS[c].n+'</button>';});
+  $('chips').innerHTML=chips;
+  [].forEach.call($('chips').children,function(b){b.onclick=function(){LF=b.dataset.f;renderList();};});
+  var arr=W.filter(function(x){return LF==='all'||x.c===LF;});
+  $('listCount').textContent=arr.length+'개';
+  $('words').innerHTML=arr.map(function(x){
+    var s=S.w[x.w],star=known(x.w)?'⭐ 아는 단어':(s&&s.seen?'공부 중':'');
+    return '<div class="wcard"><div class="t"><b>'+esc(x.w)+'</b><span class="star">'+star+'</span></div>'+
+      (x.h?'<div class="hj">'+esc(x.h)+' · '+esc(x.k)+'</div>':'')+
+      '<div class="m">'+esc(x.m)+'</div><div class="ex">예) '+exHtml(x)+'</div></div>';
+  }).join('');
+}
+
+// ---------- 이벤트 ----------
+$('goMix').onclick=function(){start(pick(null));};
+$('goWrong').onclick=function(){start(shuffle(wrongWords()).slice(0,10));};
+$('goList').onclick=function(){show('list');renderList();};
+$('listBack').onclick=function(){show('home');renderHome();};
+$('quit').onclick=function(){show('home');renderHome();};
+$('rHome').onclick=function(){show('home');renderHome();};
+$('hintBtn').onclick=function(){$('hint').hidden=false;};
+renderHome();
+})();
+</script>

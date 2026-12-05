@@ -1,0 +1,1179 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.in-shell [onclick*="kids:home"]{display:none!important}</style><script>try{if(window.parent!==window)document.documentElement.classList.add("in-shell")}catch(e){}</script><script>window.kidsResult=function(t){try{if(window.parent!==window)parent.postMessage({type:"kids:result",text:String(t)},"*")}catch(e){}}</script></head><body>
+<title>대한검정회 5급 한자 - 학습 & 실전 문제</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#1f2a44; --muted:#6b7794;
+    --line:#e4e9f2; --shadow:0 6px 20px rgba(31,42,68,.08);
+    --lv8:#2ecc71; --lv7:#3498db; --lv6:#9b59b6; --lv5:#e67e22; --lv5b:#e5397a;
+    --primary:#4361ee; --primary2:#3a56d4;
+    --good:#22a06b; --bad:#e5484d; --goodbg:#e7f7ef; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:880px;margin:0 auto;padding:16px 16px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 16px}
+  header.top h1{font-size:19px;margin:0;font-weight:800}
+  header.top .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .home-btn{background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:8px 12px;font-size:14px;cursor:pointer;font-weight:700;color:var(--ink)}
+  .home-btn:hover{background:#f0f3fa}
+
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+  .menu .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px 18px;cursor:pointer;box-shadow:var(--shadow);transition:.15s;text-align:center}
+  .menu .tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,42,68,.12)}
+  .menu .tile .emo{font-size:40px;line-height:1}
+  .menu .tile .t{font-size:17px;font-weight:800;margin-top:10px}
+  .menu .tile .d{font-size:12.5px;color:var(--muted);margin-top:4px}
+  @media(max-width:560px){.menu{grid-template-columns:1fr}}
+  /* 아이 취향 컬러 포인트 (밝은 톤 유지) */
+  .menu .tile .emo{display:inline-flex;align-items:center;justify-content:center;
+    width:60px;height:60px;border-radius:18px;font-size:32px;margin:0 auto 2px}
+  .menu .tile:nth-child(1){background:#eef3ff;border-color:#d7e2ff}
+  .menu .tile:nth-child(1) .emo{background:#dbe6ff}
+  .menu .tile:nth-child(2){background:#ffeef6;border-color:#ffd7ea}
+  .menu .tile:nth-child(2) .emo{background:#ffd9ec}
+  .menu .tile:nth-child(3){background:#fff6e6;border-color:#ffe6bd}
+  .menu .tile:nth-child(3) .emo{background:#ffe9bf}
+  .menu .tile:nth-child(4){background:#eafaf0;border-color:#cdeed9}
+  .menu .tile:nth-child(4) .emo{background:#c9f0d7}
+  .menu .tile:nth-child(5){background:#f3edff;border-color:#e2d6ff;grid-column:1/-1}
+  .menu .tile:nth-child(5) .emo{background:#e4d8ff}
+  .menu .tile .new{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:#7c4dff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+
+  /* ===== 닮은꼴 한자 ===== */
+  .lk-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:700;margin:4px 0 10px;gap:8px;flex-wrap:wrap}
+  .lk-title{font-size:15px;font-weight:800;color:var(--ink);text-align:center;margin:2px 0 12px}
+  .lk-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .lk-col{display:flex;flex-direction:column;gap:9px}
+  .lk-col .cap{font-size:12px;font-weight:800;color:var(--muted);text-align:center}
+  .lk-han,.lk-hun{border:2px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;transition:.12s;text-align:center;user-select:none}
+  .lk-han{font-family:"Batang","바탕",serif;font-size:42px;line-height:1.1;padding:8px 6px 6px;position:relative}
+  .lk-han .got{display:block;font-family:"Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:700;color:var(--good);min-height:17px}
+  .lk-hun{font-size:16.5px;font-weight:700;padding:14px 8px}
+  .lk-han:hover:not(.done),.lk-hun:hover:not(.done){border-color:var(--primary)}
+  .lk-han.sel,.lk-hun.sel{border-color:var(--primary);background:#eef1fe;box-shadow:0 0 0 3px rgba(67,97,238,.18)}
+  .lk-han.done,.lk-hun.done{border-color:var(--good);background:var(--goodbg);cursor:default}
+  .lk-hun.done{opacity:.55}
+  .lk-han.bad,.lk-hun.bad{border-color:var(--bad);background:var(--badbg);animation:lkShake .35s}
+  @keyframes lkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .lk-tip{margin-top:14px;background:#f7f4ff;border:1px solid #e2d6ff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
+  .lk-tip b{color:#5b2fd6}
+  .lk-group{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;background:#fff}
+  .lk-group .gname{font-size:13.5px;font-weight:800;color:var(--muted)}
+  .lk-group .grid{margin-top:8px}
+  .lk-group .lk-tip{margin-top:10px;font-size:13px}
+  @media(max-width:420px){.lk-han{font-size:36px}.lk-hun{font-size:15px;padding:12px 6px}}
+  /* 승현이 응원 배너 */
+  .hero{display:flex;align-items:center;gap:15px;background:#fff;border:1px solid var(--line);
+    border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);margin-top:4px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    background:linear-gradient(90deg,#ffcc00,#ff5da2,#4361ee,#2ecc71)}
+  .hero .pic{flex:0 0 auto;width:76px;height:76px;border-radius:50%;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;
+    background:linear-gradient(135deg,#4361ee,#8b5cf6);box-shadow:0 0 0 3px #fff,0 0 0 6px #ffcc00}
+  .hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero .msg{min-width:0}
+  .hero .msg .big{font-size:19px;font-weight:900;line-height:1.2}
+  .hero .msg .rot{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:4px}
+  .hero .wave{display:inline-block;animation:wave 1.1s ease-in-out infinite;transform-origin:70% 70%}
+  @keyframes wave{0%,100%{transform:rotate(0)}45%{transform:rotate(18deg)}}
+  @media(prefers-reduced-motion:reduce){.hero .wave{animation:none}}
+
+  .statbar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .stat{flex:1;min-width:110px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;text-align:center}
+  .stat .n{font-size:22px;font-weight:800;color:var(--primary)}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px;box-shadow:var(--shadow);margin-top:14px}
+  .panel h2{margin:0 0 4px;font-size:16px}
+  .panel .phint{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 15px;font-size:14px;cursor:pointer;font-weight:700;color:var(--muted)}
+  .chip.on{border-color:var(--primary);background:var(--primary);color:#fff}
+  .lbl{font-size:13px;font-weight:800;color:var(--muted);margin:14px 0 7px}
+
+  .lv-tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;
+    border-radius:6px;padding:2px 7px;vertical-align:middle}
+  .lv8{background:var(--lv8)} .lv7{background:var(--lv7)}
+  .lv6{background:var(--lv6)} .lv5{background:var(--lv5)} .lv5b{background:var(--lv5b)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+  .hcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 6px 10px;text-align:center;cursor:pointer;transition:.12s}
+  .hcard:hover{border-color:var(--primary);transform:translateY(-2px)}
+  .hcard .han{font-size:38px;font-weight:700;font-family:"Batang","바탕",serif;line-height:1.1}
+  .hcard .mn{font-size:12.5px;color:var(--muted);margin-top:5px;font-weight:600}
+  .hcard .st{font-size:10.5px;color:#aab3c5;margin-top:2px}
+  .hcard .dot{position:absolute;top:7px;left:7px;width:8px;height:8px;border-radius:50%}
+  .hcard .star{position:absolute;top:5px;right:7px;font-size:14px;opacity:.25}
+  .hcard.known .star{opacity:1}
+
+  .flash-stage{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:6px}
+  .flash{width:100%;max-width:360px;height:300px;perspective:1200px;cursor:pointer}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flash.flip .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;padding:16px}
+  .face .han{font-size:118px;font-family:"Batang","바탕",serif;line-height:1}
+  .face.back{transform:rotateY(180deg);background:#fbfcff}
+  .face.back .mean{font-size:34px;font-weight:800}
+  .face.back .sound{font-size:20px;color:var(--muted);margin-top:6px}
+  .face.back .strk{font-size:14px;color:#aab3c5;margin-top:10px}
+  .face .hint{position:absolute;bottom:14px;font-size:12.5px;color:var(--muted)}
+  .flash-nav{display:flex;align-items:center;gap:12px}
+  .counter{font-size:14px;color:var(--muted);min-width:74px;text-align:center;font-weight:700}
+
+  .q-progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .q-progress i{display:block;height:100%;background:var(--primary);transition:width .3s}
+  .q-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .q-type{font-size:11.5px;font-weight:800;color:var(--primary);background:#eef1fe;border-radius:6px;padding:3px 9px}
+  .q-ask{font-size:15px;font-weight:700;padding:6px 2px 0;text-align:center}
+  .q-ask .fill{color:var(--primary)}
+  .q-stem{text-align:center;padding:8px 4px 14px}
+  .q-stem .big{font-size:82px;font-family:"Batang","바탕",serif;line-height:1.1}
+  .q-stem .bigtxt{font-size:34px;font-weight:800}
+  .q-stem .word{font-size:52px;font-family:"Batang","바탕",serif;letter-spacing:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .opts.single{grid-template-columns:1fr}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+  .opt{position:relative;border:2px solid var(--line);background:#fff;border-radius:14px;padding:15px;
+    font-size:20px;font-weight:700;cursor:pointer;text-align:center;transition:.12s}
+  .opt.han{font-family:"Batang","바탕",serif;font-size:26px}
+  .opt.long{text-align:left;font-size:15.5px;font-weight:600;line-height:1.45}
+  .opt .num{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;
+    background:#eef1f7;color:var(--muted);font-size:12px;font-weight:800;margin-right:8px;text-align:center}
+  .opt.long .num{vertical-align:top}
+  .opt:hover:not(.locked){border-color:var(--primary)}
+  .opt.correct{border-color:var(--good);background:var(--goodbg)}
+  .opt.correct .num{background:var(--good);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .num{background:var(--bad);color:#fff}
+  .opt.locked{cursor:default}
+  .feedback{margin-top:15px;text-align:center;font-weight:700;font-size:15px;min-height:22px}
+  .feedback.ok{color:var(--good)} .feedback.no{color:var(--bad)}
+  .feedback .ex{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:4px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--primary);color:#fff;border:none;border-radius:12px;
+    padding:13px 22px;font-size:15px;font-weight:800;cursor:pointer;transition:.12s}
+  .btn:hover{background:var(--primary2)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{background:#f0f3fa}
+  .btn.round{width:52px;height:52px;padding:0;border-radius:50%;font-size:22px}
+  .center{text-align:center;margin-top:18px}
+
+  .result{text-align:center;padding:10px 6px}
+  .result .score{font-size:56px;font-weight:900;margin:6px 0}
+  .result .badge{display:inline-block;font-size:15px;font-weight:800;border-radius:99px;padding:8px 20px;margin-top:4px}
+  .badge.pass{background:var(--goodbg);color:var(--good)}
+  .badge.fail{background:var(--badbg);color:var(--bad)}
+  .wrong-list{margin-top:20px;text-align:left}
+  .wrong-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:#fff}
+  .wrong-item .wh{font-size:32px;font-family:"Batang","바탕",serif}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+  .hide{display:none!important}
+  .row-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#1f2a44;color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;font-weight:700;
+    opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>🀄 5급 한자 학습기</h1>
+      <div class="sub">대한검정회 5급 · 배정한자 250자 · 실전 기출 유형</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="home-btn" href="#" onclick="try{parent.postMessage('kids:home','*')}catch(e){}return false;" title="공부방 홈으로" style="text-decoration:none;display:inline-flex;align-items:center">← 홈</a>
+      <button class="home-btn" id="sndBtn" onclick="toggleSound()" title="효과음 켜기/끄기">🔊</button>
+      <button class="home-btn hide" id="homeBtn" onclick="go('home')">🏠 처음으로</button>
+    </div>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <section id="view-home">
+    <div class="hero">
+      <div class="pic" id="kidPic"><span>승현</span></div>
+      <div class="msg">
+        <div class="big">승현이 화이팅! <span class="wave">💪</span></div>
+        <div class="rot" id="heroMsg">오늘도 한 자 한 자 정복!</div>
+      </div>
+    </div>
+    <div class="menu">
+      <div class="tile" onclick="go('learn')">
+        <div class="emo">📖</div><div class="t">한자 학습</div>
+        <div class="d">급수별로 한자를 보고 외워요</div>
+      </div>
+      <div class="tile" onclick="go('quiz-setup')">
+        <div class="emo">🎯</div><div class="t">유형별 연습</div>
+        <div class="d">원하는 문제 유형만 골라 풀어요</div>
+      </div>
+      <div class="tile" onclick="startMock()">
+        <div class="emo">📝</div><div class="t">실전 모의고사</div>
+        <div class="d">5급 유형 50문항 · 100점</div>
+      </div>
+      <div class="tile" onclick="go('learn-words')">
+        <div class="emo">📚</div><div class="t">한자어 사전</div>
+        <div class="d">시험에 나오는 낱말을 익혀요</div>
+      </div>
+      <div class="tile" onclick="go('look')">
+        <div class="emo">🔍</div><div class="t">닮은꼴 한자<span class="new">NEW</span></div>
+        <div class="d">생김새가 비슷한 한자를 묶어서 훈음과 짝 맞추기</div>
+      </div>
+    </div>
+    <div class="statbar">
+      <div class="stat"><div class="n">250</div><div class="l">전체 한자</div></div>
+      <div class="stat"><div class="n" id="stKnown">0</div><div class="l">외운 한자</div></div>
+      <div class="stat"><div class="n" id="stBest">-</div><div class="l">모의고사 최고점</div></div>
+      <div class="stat"><div class="n" id="stWrong">0</div><div class="l">오답노트</div></div>
+    </div>
+    <div class="panel">
+      <h2>📕 오답노트</h2>
+      <p class="phint">문제에서 틀린 한자가 여기 모여요. 눌러서 다시 외울 수 있어요.</p>
+      <div id="wrongNoteBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= LEARN (한자) ================= -->
+  <section id="view-learn" class="hide">
+    <div class="panel">
+      <div class="lbl">급수 선택</div>
+      <div class="chips" id="learnChips"></div>
+      <div class="lbl">보기 방식</div>
+      <div class="chips">
+        <div class="chip on" data-mode="grid" onclick="setLearnMode('grid',this)">📋 모아보기</div>
+        <div class="chip" data-mode="flash" onclick="setLearnMode('flash',this)">🃏 카드넘기기</div>
+      </div>
+    </div>
+    <div id="learnGrid" class="grid"></div>
+    <div id="learnFlash" class="panel hide">
+      <div class="flash-stage">
+        <div class="flash" id="flashCard" onclick="flipFlash()">
+          <div class="flash-inner">
+            <div class="face front">
+              <div class="lv-tag" id="fLv" style="position:absolute;top:16px;left:16px"></div>
+              <div class="han" id="fHan">車</div>
+              <div class="hint">👆 눌러서 뜻·음 확인</div>
+            </div>
+            <div class="face back">
+              <div class="mean" id="fMean">수레</div>
+              <div class="sound" id="fSound">거</div>
+              <div class="strk" id="fStrk">총 7획</div>
+              <div class="hint">👆 눌러서 한자 확인</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-nav">
+          <button class="btn round ghost" onclick="moveFlash(-1)">‹</button>
+          <div class="counter" id="fCount">1 / 30</div>
+          <button class="btn round ghost" onclick="moveFlash(1)">›</button>
+        </div>
+        <div class="row-actions" style="margin-top:6px">
+          <button class="btn ghost" onclick="shuffleFlash()">🔀 섞기</button>
+          <button class="btn" id="fKnownBtn" onclick="toggleKnown()">⭐ 외웠어요</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEARN (한자어) ================= -->
+  <section id="view-learn-words" class="hide">
+    <div class="panel">
+      <h2>📚 한자어 사전</h2>
+      <p class="phint">준5급·5급 시험에 자주 나오는 두 글자 한자어예요. 독음과 뜻을 함께 외우면 어휘 문제가 쉬워져요.</p>
+      <div id="wordList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 닮은꼴 한자 ================= -->
+  <section id="view-look" class="hide">
+    <div class="panel">
+      <h2>🔍 닮은꼴 한자</h2>
+      <p class="phint">생김새가 비슷한 한자끼리 묶었어요. 한자를 누르고 → 알맞은 훈음을 눌러 짝을 맞춰요. (훈음을 먼저 눌러도 돼요)</p>
+      <div class="lbl">하는 방법</div>
+      <div class="chips">
+        <div class="chip on" onclick="setLookMode('play',this)">🔗 짝 맞추기</div>
+        <div class="chip" onclick="setLookMode('study',this)">📖 묶음 보기</div>
+      </div>
+      <div class="lbl">범위</div>
+      <div class="chips">
+        <div class="chip on" onclick="setLookRange('all',this)">전체 묶음</div>
+        <div class="chip" onclick="setLookRange('5',this)">5급 한자 들어간 묶음만</div>
+      </div>
+    </div>
+    <div class="panel" id="lookPlay">
+      <div class="lk-head"><span id="lkCount">1 / 10 묶음</span><span id="lkScore">한 번에 맞힘 0</span></div>
+      <div class="q-progress"><i id="lkBar" style="width:0%"></i></div>
+      <div class="lk-title" id="lkTitle"></div>
+      <div class="lk-board">
+        <div class="lk-col"><div class="cap">한자</div><div id="lkHan" class="lk-col"></div></div>
+        <div class="lk-col"><div class="cap">훈음 (보기가 더 많아요!)</div><div id="lkHun" class="lk-col"></div></div>
+      </div>
+      <div id="lkTip" class="lk-tip hide"></div>
+      <div class="center hide" id="lkNextWrap"><button class="btn" id="lkNextBtn" onclick="lookNext()">다음 묶음 →</button></div>
+      <div id="lkResult" class="hide"></div>
+    </div>
+    <div id="lookStudy" class="hide"></div>
+  </section>
+
+  <!-- ================= QUIZ SETUP ================= -->
+  <section id="view-quiz-setup" class="hide">
+    <div class="panel">
+      <h2>🎯 유형별 연습</h2>
+      <p class="phint">실제 시험에 나오는 유형을 하나 골라 집중 연습해요.</p>
+      <div class="lbl">문제 유형</div>
+      <div class="chips" id="quizTypeChips"></div>
+      <div class="lbl">급수 범위 <span style="font-weight:600;color:#aab3c5">(한자 관련 유형에만 적용)</span></div>
+      <div class="chips" id="quizRangeChips"></div>
+      <div class="lbl">문제 수</div>
+      <div class="chips" id="quizCountChips">
+        <div class="chip on" data-count="10" onclick="pickCount(10,this)">10문제</div>
+        <div class="chip" data-count="20" onclick="pickCount(20,this)">20문제</div>
+        <div class="chip" data-count="30" onclick="pickCount(30,this)">30문제</div>
+      </div>
+      <div class="center">
+        <button class="btn" style="padding:15px 40px;font-size:17px" onclick="startPractice()">🚀 시작하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ PLAY ================= -->
+  <section id="view-quiz" class="hide">
+    <div class="panel">
+      <div class="q-progress"><i id="qBar" style="width:0%"></i></div>
+      <div class="q-head">
+        <span id="qCount">1 / 10</span>
+        <span class="q-type" id="qType">훈음</span>
+        <span id="qScore">0점</span>
+      </div>
+      <div class="q-ask" id="qAsk"></div>
+      <div class="q-stem" id="qStem"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="feedback" id="qFeed"></div>
+      <div class="center hide" id="qNextWrap">
+        <button class="btn" id="qNextBtn" onclick="nextQuestion()">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="view-result" class="hide">
+    <div class="panel">
+      <div class="result">
+        <div id="rEmoji" style="font-size:52px">🎉</div>
+        <div class="score" id="rScore">0점</div>
+        <div class="badge" id="rBadge">합격</div>
+        <div style="color:var(--muted);font-size:14px;margin-top:10px" id="rDetail"></div>
+        <div class="wrong-list" id="rWrongList"></div>
+        <div class="row-actions">
+          <button class="btn ghost" onclick="go('home')">🏠 처음으로</button>
+          <button class="btn" id="rAgainBtn">🔁 한 번 더</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   대한검정회 준5급 배정한자 100자  (c한자 m훈 s음 lv급수 st획수)
+   출처: 사단법인 대한검정회 급수별 배정한자(누적 100자)
+   ========================================================= */
+const DATA=[
+ // 8급 (30)
+ {c:'九',m:'아홉',s:'구',lv:'8급',st:2},{c:'金',m:'쇠',s:'금',lv:'8급',st:8},
+ {c:'南',m:'남녘',s:'남',lv:'8급',st:9},{c:'男',m:'사내',s:'남',lv:'8급',st:7},
+ {c:'女',m:'여자',s:'녀',lv:'8급',st:3},{c:'東',m:'동녘',s:'동',lv:'8급',st:8},
+ {c:'六',m:'여섯',s:'륙',lv:'8급',st:4},{c:'母',m:'어머니',s:'모',lv:'8급',st:5},
+ {c:'木',m:'나무',s:'목',lv:'8급',st:4},{c:'門',m:'문',s:'문',lv:'8급',st:8},
+ {c:'父',m:'아버지',s:'부',lv:'8급',st:4},{c:'北',m:'북녘',s:'북',lv:'8급',st:5},
+ {c:'四',m:'넉',s:'사',lv:'8급',st:5},{c:'三',m:'석',s:'삼',lv:'8급',st:3},
+ {c:'西',m:'서녘',s:'서',lv:'8급',st:6},{c:'水',m:'물',s:'수',lv:'8급',st:4},
+ {c:'十',m:'열',s:'십',lv:'8급',st:2},{c:'五',m:'다섯',s:'오',lv:'8급',st:4},
+ {c:'月',m:'달',s:'월',lv:'8급',st:4},{c:'二',m:'두',s:'이',lv:'8급',st:2},
+ {c:'人',m:'사람',s:'인',lv:'8급',st:2},{c:'日',m:'날',s:'일',lv:'8급',st:4},
+ {c:'一',m:'한',s:'일',lv:'8급',st:1},{c:'子',m:'아들',s:'자',lv:'8급',st:3},
+ {c:'弟',m:'아우',s:'제',lv:'8급',st:7},{c:'七',m:'일곱',s:'칠',lv:'8급',st:2},
+ {c:'土',m:'흙',s:'토',lv:'8급',st:3},{c:'八',m:'여덟',s:'팔',lv:'8급',st:2},
+ {c:'兄',m:'맏',s:'형',lv:'8급',st:5},{c:'火',m:'불',s:'화',lv:'8급',st:4},
+ // 7급 (20)
+ {c:'江',m:'강',s:'강',lv:'7급',st:6},{c:'口',m:'입',s:'구',lv:'7급',st:3},
+ {c:'內',m:'안',s:'내',lv:'7급',st:4},{c:'年',m:'해',s:'년',lv:'7급',st:6},
+ {c:'大',m:'큰',s:'대',lv:'7급',st:3},{c:'目',m:'눈',s:'목',lv:'7급',st:5},
+ {c:'白',m:'흰',s:'백',lv:'7급',st:5},{c:'山',m:'메',s:'산',lv:'7급',st:3},
+ {c:'上',m:'위',s:'상',lv:'7급',st:3},{c:'小',m:'작을',s:'소',lv:'7급',st:3},
+ {c:'手',m:'손',s:'수',lv:'7급',st:4},{c:'外',m:'바깥',s:'외',lv:'7급',st:5},
+ {c:'右',m:'오른',s:'우',lv:'7급',st:5},{c:'入',m:'들',s:'입',lv:'7급',st:2},
+ {c:'足',m:'발',s:'족',lv:'7급',st:7},{c:'左',m:'왼',s:'좌',lv:'7급',st:5},
+ {c:'中',m:'가운데',s:'중',lv:'7급',st:4},{c:'靑',m:'푸를',s:'청',lv:'7급',st:8},
+ {c:'出',m:'날',s:'출',lv:'7급',st:5},{c:'下',m:'아래',s:'하',lv:'7급',st:3},
+ // 6급 (20)
+ {c:'犬',m:'개',s:'견',lv:'6급',st:4},{c:'己',m:'몸',s:'기',lv:'6급',st:3},
+ {c:'林',m:'수풀',s:'림',lv:'6급',st:8},{c:'馬',m:'말',s:'마',lv:'6급',st:10},
+ {c:'名',m:'이름',s:'명',lv:'6급',st:6},{c:'百',m:'일백',s:'백',lv:'6급',st:6},
+ {c:'生',m:'날',s:'생',lv:'6급',st:5},{c:'石',m:'돌',s:'석',lv:'6급',st:5},
+ {c:'先',m:'먼저',s:'선',lv:'6급',st:6},{c:'姓',m:'성씨',s:'성',lv:'6급',st:8},
+ {c:'心',m:'마음',s:'심',lv:'6급',st:4},{c:'羊',m:'양',s:'양',lv:'6급',st:6},
+ {c:'魚',m:'물고기',s:'어',lv:'6급',st:11},{c:'玉',m:'구슬',s:'옥',lv:'6급',st:5},
+ {c:'牛',m:'소',s:'우',lv:'6급',st:4},{c:'耳',m:'귀',s:'이',lv:'6급',st:6},
+ {c:'地',m:'땅',s:'지',lv:'6급',st:6},{c:'川',m:'내',s:'천',lv:'6급',st:3},
+ {c:'千',m:'일천',s:'천',lv:'6급',st:3},{c:'天',m:'하늘',s:'천',lv:'6급',st:4},
+ // 준5급 (30)
+ {c:'車',m:'수레',s:'거',lv:'준5급',st:7},{c:'巾',m:'수건',s:'건',lv:'준5급',st:3},
+ {c:'古',m:'예',s:'고',lv:'준5급',st:5},{c:'工',m:'장인',s:'공',lv:'준5급',st:3},
+ {c:'今',m:'이제',s:'금',lv:'준5급',st:4},{c:'同',m:'한가지',s:'동',lv:'준5급',st:6},
+ {c:'力',m:'힘',s:'력',lv:'준5급',st:2},{c:'立',m:'설',s:'립',lv:'준5급',st:5},
+ {c:'末',m:'끝',s:'말',lv:'준5급',st:5},{c:'文',m:'글월',s:'문',lv:'준5급',st:4},
+ {c:'方',m:'모',s:'방',lv:'준5급',st:4},{c:'本',m:'근본',s:'본',lv:'준5급',st:5},
+ {c:'夫',m:'지아비',s:'부',lv:'준5급',st:4},{c:'不',m:'아니',s:'불',lv:'준5급',st:4},
+ {c:'士',m:'선비',s:'사',lv:'준5급',st:3},{c:'夕',m:'저녁',s:'석',lv:'준5급',st:3},
+ {c:'世',m:'세상',s:'세',lv:'준5급',st:5},{c:'少',m:'적을',s:'소',lv:'준5급',st:4},
+ {c:'食',m:'먹을',s:'식',lv:'준5급',st:9},{c:'央',m:'가운데',s:'앙',lv:'준5급',st:5},
+ {c:'王',m:'임금',s:'왕',lv:'준5급',st:4},{c:'位',m:'자리',s:'위',lv:'준5급',st:7},
+ {c:'衣',m:'옷',s:'의',lv:'준5급',st:6},{c:'字',m:'글자',s:'자',lv:'준5급',st:6},
+ {c:'自',m:'스스로',s:'자',lv:'준5급',st:6},{c:'正',m:'바를',s:'정',lv:'준5급',st:5},
+ {c:'主',m:'주인',s:'주',lv:'준5급',st:5},{c:'寸',m:'마디',s:'촌',lv:'준5급',st:3},
+ {c:'向',m:'향할',s:'향',lv:'준5급',st:6},{c:'休',m:'쉴',s:'휴',lv:'준5급',st:6},
+ // 5급 (신출 150)
+ {c:'歌',m:'노래',s:'가',lv:'5급',st:14},{c:'家',m:'집',s:'가',lv:'5급',st:10},
+ {c:'各',m:'각각',s:'각',lv:'5급',st:6},{c:'間',m:'사이',s:'간',lv:'5급',st:12},
+ {c:'强',m:'강할',s:'강',lv:'5급',st:11},{c:'開',m:'열',s:'개',lv:'5급',st:12},
+ {c:'去',m:'갈',s:'거',lv:'5급',st:5},{c:'見',m:'볼',s:'견',lv:'5급',st:7},
+ {c:'京',m:'서울',s:'경',lv:'5급',st:8},{c:'計',m:'셀',s:'계',lv:'5급',st:9},
+ {c:'高',m:'높을',s:'고',lv:'5급',st:10},{c:'功',m:'공',s:'공',lv:'5급',st:5},
+ {c:'空',m:'빌',s:'공',lv:'5급',st:8},{c:'共',m:'함께',s:'공',lv:'5급',st:6},
+ {c:'科',m:'과목',s:'과',lv:'5급',st:9},{c:'光',m:'빛',s:'광',lv:'5급',st:6},
+ {c:'敎',m:'가르칠',s:'교',lv:'5급',st:11},{c:'交',m:'사귈',s:'교',lv:'5급',st:6},
+ {c:'校',m:'학교',s:'교',lv:'5급',st:10},{c:'區',m:'나눌',s:'구',lv:'5급',st:11},
+ {c:'國',m:'나라',s:'국',lv:'5급',st:11},{c:'軍',m:'군사',s:'군',lv:'5급',st:9},
+ {c:'近',m:'가까울',s:'근',lv:'5급',st:8},{c:'急',m:'급할',s:'급',lv:'5급',st:9},
+ {c:'旗',m:'기',s:'기',lv:'5급',st:14},{c:'記',m:'기록할',s:'기',lv:'5급',st:10},
+ {c:'氣',m:'기운',s:'기',lv:'5급',st:10},{c:'農',m:'농사',s:'농',lv:'5급',st:13},
+ {c:'多',m:'많을',s:'다',lv:'5급',st:6},{c:'短',m:'짧을',s:'단',lv:'5급',st:12},
+ {c:'答',m:'대답',s:'답',lv:'5급',st:12},{c:'當',m:'마땅할',s:'당',lv:'5급',st:13},
+ {c:'對',m:'대답할',s:'대',lv:'5급',st:14},{c:'代',m:'대신할',s:'대',lv:'5급',st:5},
+ {c:'道',m:'길',s:'도',lv:'5급',st:13},{c:'刀',m:'칼',s:'도',lv:'5급',st:2},
+ {c:'讀',m:'읽을',s:'독',lv:'5급',st:22},{c:'冬',m:'겨울',s:'동',lv:'5급',st:5},
+ {c:'洞',m:'고을',s:'동',lv:'5급',st:9},{c:'頭',m:'머리',s:'두',lv:'5급',st:16},
+ {c:'等',m:'무리',s:'등',lv:'5급',st:12},{c:'登',m:'오를',s:'등',lv:'5급',st:12},
+ {c:'樂',m:'즐거울',s:'락',lv:'5급',st:15},{c:'來',m:'올',s:'래',lv:'5급',st:8},
+ {c:'老',m:'늙을',s:'로',lv:'5급',st:6},{c:'理',m:'다스릴',s:'리',lv:'5급',st:11},
+ {c:'里',m:'마을',s:'리',lv:'5급',st:7},{c:'利',m:'이로울',s:'리',lv:'5급',st:7},
+ {c:'萬',m:'일만',s:'만',lv:'5급',st:13},{c:'每',m:'매양',s:'매',lv:'5급',st:7},
+ {c:'面',m:'낯',s:'면',lv:'5급',st:9},{c:'命',m:'목숨',s:'명',lv:'5급',st:8},
+ {c:'明',m:'밝을',s:'명',lv:'5급',st:8},{c:'毛',m:'털',s:'모',lv:'5급',st:4},
+ {c:'無',m:'없을',s:'무',lv:'5급',st:12},{c:'聞',m:'들을',s:'문',lv:'5급',st:14},
+ {c:'問',m:'물을',s:'문',lv:'5급',st:11},{c:'物',m:'물건',s:'물',lv:'5급',st:8},
+ {c:'米',m:'쌀',s:'미',lv:'5급',st:6},{c:'民',m:'백성',s:'민',lv:'5급',st:5},
+ {c:'班',m:'나눌',s:'반',lv:'5급',st:10},{c:'半',m:'절반',s:'반',lv:'5급',st:5},
+ {c:'放',m:'놓을',s:'방',lv:'5급',st:8},{c:'番',m:'차례',s:'번',lv:'5급',st:12},
+ {c:'別',m:'다를',s:'별',lv:'5급',st:7},{c:'步',m:'걸음',s:'보',lv:'5급',st:7},
+ {c:'部',m:'거느릴',s:'부',lv:'5급',st:11},{c:'分',m:'나눌',s:'분',lv:'5급',st:4},
+ {c:'社',m:'모일',s:'사',lv:'5급',st:8},{c:'事',m:'일',s:'사',lv:'5급',st:8},
+ {c:'死',m:'죽을',s:'사',lv:'5급',st:6},{c:'色',m:'빛',s:'색',lv:'5급',st:6},
+ {c:'書',m:'글',s:'서',lv:'5급',st:10},{c:'線',m:'줄',s:'선',lv:'5급',st:15},
+ {c:'性',m:'성품',s:'성',lv:'5급',st:8},{c:'成',m:'이룰',s:'성',lv:'5급',st:7},
+ {c:'所',m:'바',s:'소',lv:'5급',st:8},{c:'首',m:'머리',s:'수',lv:'5급',st:9},
+ {c:'詩',m:'글',s:'시',lv:'5급',st:13},{c:'時',m:'때',s:'시',lv:'5급',st:10},
+ {c:'示',m:'보일',s:'시',lv:'5급',st:5},{c:'市',m:'저자',s:'시',lv:'5급',st:5},
+ {c:'植',m:'심을',s:'식',lv:'5급',st:12},{c:'神',m:'귀신',s:'신',lv:'5급',st:10},
+ {c:'身',m:'몸',s:'신',lv:'5급',st:7},{c:'信',m:'믿을',s:'신',lv:'5급',st:9},
+ {c:'新',m:'새로울',s:'신',lv:'5급',st:13},{c:'室',m:'집',s:'실',lv:'5급',st:9},
+ {c:'安',m:'편안할',s:'안',lv:'5급',st:6},{c:'夜',m:'밤',s:'야',lv:'5급',st:8},
+ {c:'弱',m:'약할',s:'약',lv:'5급',st:10},{c:'語',m:'말씀',s:'어',lv:'5급',st:14},
+ {c:'言',m:'말씀',s:'언',lv:'5급',st:7},{c:'永',m:'길',s:'영',lv:'5급',st:5},
+ {c:'英',m:'꽃부리',s:'영',lv:'5급',st:9},{c:'午',m:'낮',s:'오',lv:'5급',st:4},
+ {c:'用',m:'쓸',s:'용',lv:'5급',st:5},{c:'友',m:'벗',s:'우',lv:'5급',st:4},
+ {c:'遠',m:'멀',s:'원',lv:'5급',st:14},{c:'原',m:'언덕',s:'원',lv:'5급',st:10},
+ {c:'元',m:'으뜸',s:'원',lv:'5급',st:4},{c:'有',m:'있을',s:'유',lv:'5급',st:6},
+ {c:'肉',m:'고기',s:'육',lv:'5급',st:6},{c:'育',m:'기를',s:'육',lv:'5급',st:8},
+ {c:'銀',m:'은',s:'은',lv:'5급',st:14},{c:'音',m:'소리',s:'음',lv:'5급',st:9},
+ {c:'邑',m:'고을',s:'읍',lv:'5급',st:7},{c:'意',m:'뜻',s:'의',lv:'5급',st:13},
+ {c:'作',m:'지을',s:'작',lv:'5급',st:7},{c:'長',m:'긴',s:'장',lv:'5급',st:8},
+ {c:'場',m:'마당',s:'장',lv:'5급',st:12},{c:'才',m:'재주',s:'재',lv:'5급',st:3},
+ {c:'田',m:'밭',s:'전',lv:'5급',st:5},{c:'電',m:'번개',s:'전',lv:'5급',st:13},
+ {c:'前',m:'앞',s:'전',lv:'5급',st:9},{c:'全',m:'온전할',s:'전',lv:'5급',st:6},
+ {c:'朝',m:'아침',s:'조',lv:'5급',st:12},{c:'祖',m:'할아비',s:'조',lv:'5급',st:10},
+ {c:'晝',m:'낮',s:'주',lv:'5급',st:11},{c:'住',m:'살',s:'주',lv:'5급',st:7},
+ {c:'竹',m:'대',s:'죽',lv:'5급',st:6},{c:'重',m:'무거울',s:'중',lv:'5급',st:9},
+ {c:'直',m:'곧을',s:'직',lv:'5급',st:8},{c:'草',m:'풀',s:'초',lv:'5급',st:10},
+ {c:'村',m:'마을',s:'촌',lv:'5급',st:7},{c:'秋',m:'가을',s:'추',lv:'5급',st:9},
+ {c:'春',m:'봄',s:'춘',lv:'5급',st:9},{c:'親',m:'친할',s:'친',lv:'5급',st:16},
+ {c:'太',m:'클',s:'태',lv:'5급',st:4},{c:'通',m:'통할',s:'통',lv:'5급',st:11},
+ {c:'貝',m:'조개',s:'패',lv:'5급',st:7},{c:'便',m:'편할',s:'편',lv:'5급',st:9},
+ {c:'平',m:'평평할',s:'평',lv:'5급',st:5},{c:'夏',m:'여름',s:'하',lv:'5급',st:10},
+ {c:'學',m:'배울',s:'학',lv:'5급',st:16},{c:'韓',m:'나라이름',s:'한',lv:'5급',st:17},
+ {c:'漢',m:'한수',s:'한',lv:'5급',st:14},{c:'合',m:'합할',s:'합',lv:'5급',st:6},
+ {c:'海',m:'바다',s:'해',lv:'5급',st:10},{c:'行',m:'다닐',s:'행',lv:'5급',st:6},
+ {c:'血',m:'피',s:'혈',lv:'5급',st:6},{c:'形',m:'모양',s:'형',lv:'5급',st:7},
+ {c:'花',m:'꽃',s:'화',lv:'5급',st:8},{c:'話',m:'말씀',s:'화',lv:'5급',st:13},
+ {c:'和',m:'화할',s:'화',lv:'5급',st:8},{c:'活',m:'살',s:'활',lv:'5급',st:9},
+ {c:'黃',m:'누를',s:'황',lv:'5급',st:12},{c:'會',m:'모일',s:'회',lv:'5급',st:13},
+ {c:'孝',m:'효도',s:'효',lv:'5급',st:7},{c:'後',m:'뒤',s:'후',lv:'5급',st:9},
+];
+const LEVELS=['8급','7급','6급','준5급','5급'];
+const LV_CLASS={'8급':'lv8','7급':'lv7','6급':'lv6','준5급':'lv5','5급':'lv5b'};
+const CMAP={}; DATA.forEach(d=>CMAP[d.c]=d);
+
+/* ---------- 한자어 (w한자어 r독음 m뜻 s예문) ---------- */
+const WORDS=[
+ {w:'父母',r:'부모',m:'아버지와 어머니'},{w:'兄弟',r:'형제',m:'형과 아우'},
+ {w:'子女',r:'자녀',m:'아들과 딸'},{w:'男女',r:'남녀',m:'남자와 여자'},
+ {w:'母女',r:'모녀',m:'어머니와 딸'},{w:'父子',r:'부자',m:'아버지와 아들'},
+ {w:'少女',r:'소녀',m:'나이 어린 여자아이'},{w:'少年',r:'소년',m:'나이 어린 사내아이'},
+ {w:'生日',r:'생일',m:'세상에 태어난 날'},{w:'生年',r:'생년',m:'태어난 해'},
+ {w:'東西',r:'동서',m:'동쪽과 서쪽'},{w:'南北',r:'남북',m:'남쪽과 북쪽'},
+ {w:'上下',r:'상하',m:'위와 아래'},{w:'左右',r:'좌우',m:'왼쪽과 오른쪽'},
+ {w:'大小',r:'대소',m:'크고 작음'},{w:'山川',r:'산천',m:'산과 내, 곧 자연'},
+ {w:'山水',r:'산수',m:'산과 물, 자연의 경치'},{w:'火山',r:'화산',m:'용암이 뿜어져 나와 이루어진 산'},
+ {w:'天地',r:'천지',m:'하늘과 땅',s:'눈이 온 天地를 하얗게 뒤덮었다.'},
+ {w:'日月',r:'일월',m:'해와 달'},{w:'中心',r:'중심',m:'사물의 한가운데'},
+ {w:'中央',r:'중앙',m:'사방의 한가운데'},{w:'人口',r:'인구',m:'일정한 지역에 사는 사람의 수'},
+ {w:'出口',r:'출구',m:'밖으로 나가는 통로'},{w:'入口',r:'입구',m:'안으로 들어가는 통로'},
+ {w:'出入',r:'출입',m:'나가고 들어옴'},{w:'入金',r:'입금',m:'돈을 계좌 등에 넣음'},
+ {w:'出土',r:'출토',m:'땅속에 묻힌 것이 밖으로 나옴'},
+ {w:'工夫',r:'공부',m:'학문이나 기술을 배우고 익힘'},
+ {w:'木手',r:'목수',m:'나무로 물건을 만드는 사람'},
+ {w:'石工',r:'석공',m:'돌을 다루어 물건을 만드는 사람'},
+ {w:'手工',r:'수공',m:'손으로 만드는 공예'},
+ {w:'名犬',r:'명견',m:'혈통이 좋은 훌륭한 개'},{w:'犬馬',r:'견마',m:'개와 말'},
+ {w:'白馬',r:'백마',m:'털빛이 흰 말'},{w:'木馬',r:'목마',m:'나무로 만든 말'},
+ {w:'牛羊',r:'우양',m:'소와 양'},
+ {w:'大魚',r:'대어',m:'큰 물고기',s:'그는 바다에 나가 大魚를 낚았다.'},
+ {w:'靑魚',r:'청어',m:'등이 푸른 바닷물고기',s:'靑魚는 가을부터 봄까지 잡힌다.'},
+ {w:'耳目',r:'이목',m:'귀와 눈, 곧 주위의 관심',s:'사람들의 耳目이 나에게 집중되었다.'},
+ {w:'士林',r:'사림',m:'유학을 공부하던 선비의 무리'},
+ {w:'名文',r:'명문',m:'뛰어나게 잘 지은 글'},{w:'名門',r:'명문',m:'이름난 집안이나 학교'},
+ {w:'正門',r:'정문',m:'건물 정면에 있는 주된 문'},
+ {w:'入門',r:'입문',m:'어떤 분야에 처음 들어섬',s:'그는 일찍이 판소리에 入門하였다.'},
+ {w:'正字',r:'정자',m:'또박또박 바르게 쓴 글자',s:'이름을 正字로 또박또박 써 보았다.'},
+ {w:'上衣',r:'상의',m:'윗옷',s:'한복의 上衣를 저고리라 한다.'},
+ {w:'下衣',r:'하의',m:'아래에 입는 옷'},{w:'天衣',r:'천의',m:'선녀나 천인의 옷'},
+ {w:'先生',r:'선생',m:'학생을 가르치는 사람',s:'先生은 학생을 가르치는 사람이다.'},
+ {w:'弟子',r:'제자',m:'스승에게서 배우는 사람'},{w:'王子',r:'왕자',m:'임금의 아들'},
+ {w:'主人',r:'주인',m:'물건이나 집의 임자'},
+ {w:'本土',r:'본토',m:'본래의 국토나 고향',s:'그는 本土로 돌아가기를 원했다.'},
+ {w:'內心',r:'내심',m:'겉으로 드러나지 않은 속마음',s:'친구들의 칭찬에 內心 많이 기뻤다.'},
+ {w:'手下',r:'수하',m:'손아래, 또는 부하',s:'그는 많은 手下를 거느리고 있다.'},
+ {w:'東向',r:'동향',m:'동쪽을 향함',s:'창문이 東向이라 아침 해가 가득 든다.'},
+ {w:'千金',r:'천금',m:'매우 많은 돈이나 값어치'},{w:'千古',r:'천고',m:'아주 오랜 세월'},
+ {w:'同一',r:'동일',m:'다른 데가 없이 똑같음'},{w:'月末',r:'월말',m:'그달의 끝 무렵'},
+ {w:'四方',r:'사방',m:'동·서·남·북 네 방위'},{w:'白土',r:'백토',m:'빛깔이 희고 부드러운 흙'},
+ {w:'六月',r:'유월',m:'한 해의 여섯째 달'},{w:'十月',r:'시월',m:'한 해의 열째 달'},
+ {w:'自己',r:'자기',m:'그 사람 자신'},{w:'年上',r:'연상',m:'자기보다 나이가 많음'},
+ {w:'年下',r:'연하',m:'자기보다 나이가 적음'},{w:'大人',r:'대인',m:'어른'},
+ {w:'小人',r:'소인',m:'나이 어린 사람, 또는 도량이 좁은 사람'},
+ {w:'江山',r:'강산',m:'강과 산, 곧 자연이나 나라'},
+ {w:'江口',r:'강구',m:'강물이 바다로 흘러드는 어귀'},
+ {w:'小食',r:'소식',m:'음식을 적게 먹음'},{w:'生母',r:'생모',m:'자기를 낳은 어머니'},
+ {w:'火木',r:'화목',m:'땔감으로 쓰는 나무'},
+ // 5급 어휘
+ {w:'夜食',r:'야식',m:'밤에 먹는 음식'},{w:'遠近',r:'원근',m:'멀고 가까움'},
+ {w:'每事',r:'매사',m:'하나하나의 모든 일'},{w:'敎育',r:'교육',m:'지식·기술을 가르치며 인격을 길러 줌'},
+ {w:'成年',r:'성년',m:'어른이 되는 나이'},{w:'見本',r:'견본',m:'본보기가 되는 물건'},
+ {w:'區別',r:'구별',m:'성질·종류에 따라 갈라놓음'},{w:'去來',r:'거래',m:'물건을 사고파는 일'},
+ {w:'心身',r:'심신',m:'마음과 몸'},{w:'書面',r:'서면',m:'글씨를 쓴 지면'},
+ {w:'時間',r:'시간',m:'어떤 때에서 어떤 때까지의 사이',s:'그 친구는 약속 時間을 잘 지킨다.'},
+ {w:'住民',r:'주민',m:'일정한 지역에 사는 사람',s:'님비 현상으로 住民들의 반대가 심하다.'},
+ {w:'平和',r:'평화',m:'평온하고 화목함',s:'한반도에 平和가 깃들길 소망한다.'},
+ {w:'先祖',r:'선조',m:'먼 윗대의 조상',s:'先祖들의 뜻을 받들다.'},
+ {w:'見聞',r:'견문',m:'보고 들어서 얻은 지식'},{w:'學校',r:'학교',m:'학생을 가르치는 교육 기관'},
+ {w:'本來',r:'본래',m:'처음부터, 바탕부터'},{w:'元來',r:'원래',m:'처음부터(본래)'},
+ {w:'室內',r:'실내',m:'방이나 건물의 안'},{w:'室外',r:'실외',m:'방이나 건물의 밖'},
+ {w:'竹馬',r:'죽마',m:'대나무로 만든 말(장난감)'},{w:'朝夕',r:'조석',m:'아침과 저녁'},
+ {w:'洞里',r:'동리',m:'마을'},{w:'放出',r:'방출',m:'한꺼번에 밖으로 내보냄'},
+ {w:'作別',r:'작별',m:'서로 헤어짐'},{w:'班長',r:'반장',m:'반을 대표하여 이끄는 사람'},
+ {w:'所見',r:'소견',m:'어떤 일을 보고 가지는 생각'},{w:'無心',r:'무심',m:'아무런 생각·감정이 없음'},
+ {w:'開市',r:'개시',m:'처음으로 장사를 시작함'},{w:'水銀',r:'수은',m:'상온에서 액체인 은백색 금속'},
+ {w:'英語',r:'영어',m:'영국·미국 등에서 쓰는 말'},{w:'通讀',r:'통독',m:'처음부터 끝까지 내리 읽음'},
+ {w:'會心',r:'회심',m:'마음에 흐뭇하게 들어맞음'},{w:'口頭',r:'구두',m:'마주 대하여 입으로 하는 말'},
+ {w:'正面',r:'정면',m:'똑바로 마주 보이는 면'},{w:'外部',r:'외부',m:'바깥 부분'},
+ {w:'利用',r:'이용',m:'필요에 따라 이롭게 씀'},{w:'白旗',r:'백기',m:'항복을 뜻하는 흰 기',s:'白旗는 항복을 의미하기도 한다.'},
+ {w:'近海',r:'근해',m:'육지에 가까운 바다',s:'近海 어업이 점차 쇠퇴하고 있다.'},
+ {w:'力學',r:'역학',m:'힘과 운동의 관계를 다루는 학문'},{w:'銀魚',r:'은어',m:'은빛이 나는 민물고기',s:'銀魚가 강 상류를 거슬러 올라간다.'},
+ {w:'音色',r:'음색',m:'소리의 특색',s:'그는 부드러운 音色을 가졌다.'},{w:'所信',r:'소신',m:'굳게 믿는 바'},
+ {w:'高手',r:'고수',m:'솜씨가 뛰어난 사람'},{w:'上手',r:'상수',m:'남보다 나은 솜씨나 그런 사람'},
+ {w:'長身',r:'장신',m:'키가 큰 몸'},{w:'短身',r:'단신',m:'키가 작은 몸'},
+ {w:'古今',r:'고금',m:'옛날과 지금'},{w:'高空',r:'고공',m:'높은 하늘',s:'원자재 가격이 高空 행진을 거듭한다.'},
+ {w:'登科',r:'등과',m:'과거에 급제하던 일'},{w:'太學',r:'태학',m:'고려·조선의 최고 교육 기관'},
+ {w:'平生',r:'평생',m:'태어나 죽을 때까지의 동안'},{w:'一生',r:'일생',m:'태어나서 죽을 때까지의 동안'},
+ {w:'農夫',r:'농부',m:'농사짓는 사람'},{w:'工場',r:'공장',m:'물건을 만들어 내는 곳'},
+ {w:'花草',r:'화초',m:'꽃과 풀'},{w:'食事',r:'식사',m:'끼니로 음식을 먹음'},
+ {w:'安全',r:'안전',m:'위험이 없이 편안함'},{w:'國民',r:'국민',m:'한 나라를 이루는 사람'},
+ {w:'軍人',r:'군인',m:'군대에서 복무하는 사람'},{w:'秋夕',r:'추석',m:'우리나라 명절인 한가위'},
+];
+const WORDS_S=WORDS.filter(w=>w.s);
+
+/* ---------- 반의자 / 반의어 / 완성형 / 유래 / 필순 / 예절 ---------- */
+const ANTI=[['上','下'],['大','小'],['男','女'],['父','母'],['兄','弟'],['東','西'],
+ ['南','北'],['左','右'],['天','地'],['山','川'],['水','火'],['本','末'],['古','今'],
+ ['手','足'],['內','外'],['出','入'],['日','月'],
+ ['强','弱'],['晝','夜'],['長','短'],['多','少'],['遠','近'],['前','後'],
+ ['問','答'],['去','來'],['春','秋'],['夏','冬'],['新','古']];
+const ANTI_W=[['年上','年下'],['上衣','下衣'],['入口','出口'],['大人','小人'],
+ ['室內','室外'],['長身','短身']];
+// 유의자 (뜻이 비슷한 한자 쌍)
+const SYN=[['言','語'],['語','話'],['言','話'],['家','室'],['里','村'],['頭','首'],
+ ['分','別'],['午','晝'],['心','意'],['永','長'],['光','明'],['本','元'],['生','活']];
+// 유의어 (뜻이 비슷한 어휘 쌍)
+const SYN_W=[['本來','元來'],['高手','上手'],['平生','一生']];
+// 사자성어 (w성어 r독음 m뜻)
+const IDIOM=[
+ {w:'白面書生',r:'백면서생',m:'글만 읽어 세상일에 경험이 없는 사람'},
+ {w:'一長一短',r:'일장일단',m:'장점도 있고 단점도 있음'},
+ {w:'東問西答',r:'동문서답',m:'묻는 말에 엉뚱하게 대답함'},
+ {w:'男女老少',r:'남녀노소',m:'남자와 여자, 늙은이와 젊은이. 곧 모든 사람'},
+ {w:'東西南北',r:'동서남북',m:'동·서·남·북. 곧 사방'},
+ {w:'九死一生',r:'구사일생',m:'여러 죽을 고비를 넘겨 겨우 살아남'},
+ {w:'靑天白日',r:'청천백일',m:'맑게 갠 하늘. 또는 결백함'},
+ {w:'十中八九',r:'십중팔구',m:'열 가운데 여덟이나 아홉. 거의 대부분'},
+ {w:'生年月日',r:'생년월일',m:'태어난 해와 달과 날'},
+ {w:'三三五五',r:'삼삼오오',m:'서너 명, 대여섯 명씩 무리 지은 모양'},
+];
+// 문맥 훈음 (다음자·문맥에 따른 훈음)
+const CTXHUN=[
+ {ctx:'洞里(동리)',char:'洞',ans:'고을 동',opts:['고을 동','밝을 통','골 곡','한가지 동']},
+ {ctx:'不老草(불로초)',char:'不',ans:'아닐 불',opts:['아닐 불','아닐 부','클 비','일 사']},
+ {ctx:'音樂(음악)',char:'樂',ans:'노래 악',opts:['노래 악','즐길 락','좋아할 요','흴 백']},
+ {ctx:'樂天(낙천)',char:'樂',ans:'즐길 락',opts:['즐길 락','노래 악','좋아할 요','설 립']},
+ {ctx:'讀書(독서)',char:'讀',ans:'읽을 독',opts:['읽을 독','구절 두','팔 매','이을 속']},
+ {ctx:'金(성씨로 쓸 때)',char:'金',ans:'성 김',opts:['성 김','쇠 금','이제 금','으뜸 원']},
+ {ctx:'電車(전차)',char:'車',ans:'수레 차',opts:['수레 차','수레 거','무거울 중','군사 군']},
+ {ctx:'人力車(인력거)',char:'車',ans:'수레 거',opts:['수레 거','수레 차','힘 력','붉을 주']},
+ {ctx:'便安(편안)',char:'便',ans:'편할 편',opts:['편할 편','똥오줌 변','다시 갱','아우를 병']},
+ {ctx:'通行(통행)',char:'行',ans:'다닐 행',opts:['다닐 행','항렬 항','줄 항','저자 시']},
+ {ctx:'見學(견학)',char:'見',ans:'볼 견',opts:['볼 견','뵈올 현','나타날 현','볼 관']},
+];
+// 제부수(글자 자체가 부수) / 제부수가 아닌 한자
+const JEBUSU='一二人入八力十口土士夕大女子寸小山川工己巾心手日月木水火父牛犬玉田白目石示立竹米羊耳肉自血行衣見言貝足身車里金長門靑面音首馬魚黃刀方文毛高生用老'.split('');
+const NONJEB='江林校明時語記話計問名同和家室安字秋科花草英銀海活漢放敎國信便休位住作'.split('');
+// 어휘 짜임 (t: 상대/유사/수식/술목)
+const STRUCT=[
+ {w:'上下',r:'상하',t:'상대'},{w:'大小',r:'대소',t:'상대'},{w:'男女',r:'남녀',t:'상대'},
+ {w:'東西',r:'동서',t:'상대'},{w:'南北',r:'남북',t:'상대'},{w:'天地',r:'천지',t:'상대'},
+ {w:'古今',r:'고금',t:'상대'},{w:'朝夕',r:'조석',t:'상대'},{w:'遠近',r:'원근',t:'상대'},
+ {w:'出入',r:'출입',t:'상대'},{w:'兄弟',r:'형제',t:'상대'},
+ {w:'洞里',r:'동리',t:'유사'},{w:'山川',r:'산천',t:'유사'},{w:'言語',r:'언어',t:'유사'},
+ {w:'土地',r:'토지',t:'유사'},{w:'生活',r:'생활',t:'유사'},{w:'永遠',r:'영원',t:'유사'},
+ {w:'明白',r:'명백',t:'유사'},
+ {w:'竹馬',r:'죽마',t:'수식'},{w:'白馬',r:'백마',t:'수식'},{w:'名犬',r:'명견',t:'수식'},
+ {w:'靑魚',r:'청어',t:'수식'},{w:'大魚',r:'대어',t:'수식'},{w:'少年',r:'소년',t:'수식'},
+ {w:'新聞',r:'신문',t:'수식'},{w:'老人',r:'노인',t:'수식'},{w:'高山',r:'고산',t:'수식'},
+ {w:'讀書',r:'독서',t:'술목'},{w:'登山',r:'등산',t:'술목'},{w:'入學',r:'입학',t:'술목'},
+ {w:'成功',r:'성공',t:'술목'},{w:'作文',r:'작문',t:'술목'},{w:'下山',r:'하산',t:'술목'},
+];
+const STRUCT_LABEL={상대:'서로 반대·상대되는 뜻(대립)',유사:'비슷한 뜻이 나란한(병렬)',수식:'앞 글자가 뒤 글자를 꾸미는(수식)',술목:'앞이 서술어·뒤가 대상인(술목)'};
+const COMPLETE=[
+ {ask:"‘화산 활동이 잠시 멈춘 산’을 <b>□火山</b>이라 한다.",ans:'休',opts:['兄','休','十','口'],word:'休火山(휴화산)'},
+ {ask:"‘서울 남쪽에 있는 큰 문(숭례문)’을 <b>□大門</b>이라 한다.",ans:'南',opts:['西','南','東','北'],word:'南大門(남대문)'},
+ {ask:"‘동·서·남·북 네 방위’를 <b>□方</b>이라 한다.",ans:'四',opts:['四','三','五','二'],word:'四方(사방)'},
+ {ask:"‘학문이나 기술을 배우고 익히는 것’을 <b>工□</b>라 한다.",ans:'夫',opts:['夫','士','父','不'],word:'工夫(공부)'},
+ {ask:"‘그달의 끝 무렵’을 <b>月□</b>이라 한다.",ans:'末',opts:['本','末','土','王'],word:'月末(월말)'},
+ {ask:"‘어떤 분야에 처음 들어섬’을 <b>入□</b>이라 한다.",ans:'門',opts:['門','目','口','名'],word:'入門(입문)'},
+ {ask:"‘많이 듣고 많이 읽으며 재주가 많음’ — <b>□聞·□讀·□才</b>",ans:'多',opts:['目','多','每','上'],word:'多聞·多讀·多才'},
+ {ask:"‘강가 마을·농사짓는 마을·마을 사내’ — <b>江□·農□·□夫</b>",ans:'村',opts:['八','月','村','犬'],word:'江村·農村·村夫'},
+];
+const URAE=[
+ {ask:"‘밭(田)에 나가 힘(力)써 일한다’는 데서 나온, ‘사내’를 뜻하는 한자는?",ans:'男',opts:['江','男','兄','南']},
+ {ask:"코의 모양을 본떠, 자기 코를 가리켜 ‘스스로’를 뜻하게 된 한자는?",ans:'自',opts:['自','六','休','木']},
+ {ask:"사람(亻)이 나무(木)에 기대어 ‘쉰다’는 뜻을 나타낸 한자는?",ans:'休',opts:['林','休','本','木']},
+ {ask:"나무(木)가 둘 나란히 있어 ‘수풀’을 뜻하는 한자는?",ans:'林',opts:['木','林','本','土']},
+];
+const FILSUN=[
+ {stmts:["‘三’은 위에서 아래로 쓴다.","‘十’은 가로획을 먼저 쓴다.","‘川’은 왼쪽에서 오른쪽으로 쓴다.","‘小’는 가운데 획을 가장 나중에 쓴다."],wrongIdx:3,note:"‘小’는 가운데 획을 가장 먼저 쓴다."},
+ {stmts:["‘二’는 위 가로획을 먼저 쓴다.","‘木’은 가로획을 먼저, 세로획을 나중에 쓴다.","‘水’는 가운데 획을 먼저 쓴다.","‘子’의 가로로 꿰뚫는 획을 가장 먼저 쓴다."],wrongIdx:3,note:"‘子’의 가로로 꿰뚫는 획은 가장 나중에 쓴다."},
+];
+const MANNERS=[
+ {q:"어른께 인사드리는 태도로 <b>바르지 않은</b> 것은?",opts:["그냥 대충 고개만 까딱 숙여 인사한다.","얼굴에 미소를 띠면서 인사한다.","고개를 바르고 정중하게 숙여 인사한다.","손과 발을 가지런히 모으고 인사한다."],ansIdx:0},
+ {q:"버스를 기다릴 때의 <b>바른</b> 자세는?",opts:["친구들과 큰 소리로 떠들며 서 있는다.","다리를 떨며 서 있는다.","휴지를 아무 데나 버린다.","차도로 나가거나 손을 흔들지 않고 줄을 선다."],ansIdx:3},
+ {q:"도서관에서의 <b>바른</b> 행동은?",opts:["큰 소리로 친구를 부른다.","뛰어다니며 책을 찾는다.","조용히 걸으며 작은 목소리로 말한다.","다 본 책을 아무 데나 둔다."],ansIdx:2},
+ {q:"웃어른께 물건을 드릴 때 <b>바른</b> 태도는?",opts:["한 손으로 대충 건넨다.","두 손으로 공손히 드린다.","던지듯이 건넨다.","등을 돌린 채 드린다."],ansIdx:1},
+];
+
+/* ---------- persistence ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('junior5')||'{}')}catch(e){return{}}},
+  set(o){localStorage.setItem('junior5',JSON.stringify(o))}};
+let state=Object.assign({known:{},best:null,wrong:{},soundOn:true},store.get());
+function save(){store.set(state);refreshHome();}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function rand(a){return a[Math.random()*a.length|0];}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1500);}
+function poolFor(lv){return lv==='전체'?DATA:DATA.filter(d=>d.lv===lv);}
+function hunEum(d){return d.m+' '+d.s;}
+// distinct options including correct
+function opts4(correct,distractors,n){n=n||4;const set=new Set([correct]),out=[correct];
+  for(const d of shuffle(distractors)){if(out.length>=n)break;if(!set.has(d)){set.add(d);out.push(d);}}
+  return shuffle(out);}
+function rev2(w){return w.length===2?w[1]+w[0]:w;}
+
+/* ================= 효과음 (Web Audio, 자체 합성 — 음원 파일 불필요) ================= */
+let actx=null;
+function ensureAudio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(actx.state==='suspended')actx.resume();return actx;}
+function tone(freq,start,dur,type,vol){const a=ensureAudio();if(!a)return;const t0=a.currentTime+start;
+  const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=freq;
+  o.connect(g);g.connect(a.destination);
+  g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol||0.12,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.start(t0);o.stop(t0+dur+0.03);}
+function sfx(name){if(!state.soundOn)return;
+  if(name==='click'){tone(520,0,0.06,'triangle',0.08);}
+  else if(name==='flip'){tone(330,0,0.08,'sine',0.07);tone(660,0.04,0.08,'sine',0.05);}
+  else if(name==='correct'){tone(660,0,0.12,'sine',0.13);tone(990,0.10,0.16,'sine',0.13);}
+  else if(name==='wrong'){tone(300,0,0.13,'sine',0.10);tone(225,0.11,0.18,'sine',0.10);}
+  else if(name==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,i*0.11,0.20,'triangle',0.13));}
+}
+function toggleSound(){state.soundOn=!state.soundOn;save();$('sndBtn').textContent=state.soundOn?'🔊':'🔇';if(state.soundOn){ensureAudio();sfx('click');}toast(state.soundOn?'효과음 켜짐 🔊':'효과음 꺼짐 🔇');}
+document.addEventListener('click',function(e){const el=e.target.closest('.tile,.chip,.btn,.home-btn');if(el&&el.id!=='sndBtn')sfx('click');},true);
+
+/* ================= 닮은꼴 한자 (생김새가 비슷한 한자 묶음) ================= */
+const LOOKALIKE=[
+ {cs:'日目白百自',tip:'<b>日</b>은 안에 가로획 1개, <b>目</b>은 2개 · <b>白</b>은 日 위에 삐침 · <b>百</b>은 白 위에 一 · <b>自</b>는 目 위에 삐침'},
+ {cs:'人入八',tip:'<b>人</b>은 왼쪽 획이 위에서 시작 · <b>入</b>은 오른쪽 획이 위로 올라가요 · <b>八</b>은 두 획이 서로 떨어져 있어요'},
+ {cs:'大犬太天夫',tip:'<b>犬</b>은 오른쪽 위에 점 · <b>太</b>는 아래에 점 · <b>天</b>은 위에 가로획이 하나 더 · <b>夫</b>는 세로획이 위로 뚫고 나와요'},
+ {cs:'土士工王玉主',tip:'<b>土</b>는 아래 가로가 길고 · <b>士</b>는 위 가로가 길어요 · <b>王</b>은 가로가 셋 · <b>玉</b>은 王에 점 · <b>主</b>는 王 위에 점'},
+ {cs:'千午牛年',tip:'<b>千</b>은 위가 삐침(3획) · <b>午</b>는 세로가 위로 안 나와요 · <b>牛</b>는 세로가 위로 뚫고 나와요 · <b>年</b>은 획이 더 많아요(6획)'},
+ {cs:'木本末米休',tip:'<b>本</b>은 아래쪽에 짧은 가로 · <b>末</b>은 위 가로가 더 길어요 · <b>米</b>는 위아래에 점 · <b>休</b>는 사람(亻)이 나무(木)에 기대 쉬어요'},
+ {cs:'口田四西',tip:'<b>田</b>은 네모 안에 十 · <b>四</b>는 안에 儿 모양 · <b>西</b>는 위로 획이 튀어나와요'},
+ {cs:'門問聞開間',tip:'門 안에 <b>口</b>(입)=問 물을 · <b>耳</b>(귀)=聞 들을 · <b>日</b>=間 사이 · 안에 빗장 모양이면 <b>開</b> 열'},
+ {cs:'水永小少火',tip:'<b>永</b>은 水 위에 점 · <b>少</b>는 小 아래에 삐침 하나 더 · <b>火</b>는 양쪽 점이 위쪽에 붙어요'},
+ {cs:'今金合命',tip:'모두 위에 人 모양 지붕 · 아래가 フ면 <b>今</b> · 흙과 점이면 <b>金</b> · 口면 <b>合</b> · 口와 卩이면 <b>命</b>'},
+ {cs:'右左石古',tip:'<b>右</b>는 안에 口 · <b>左</b>는 안에 工 · <b>石</b>은 가로획이 위를 덮고 아래 口 · <b>古</b>는 十 아래 口'},
+ {cs:'夕名多外夜',tip:'<b>名</b>은 夕+口 · <b>多</b>는 夕이 두 개 · <b>外</b>는 夕+卜 · <b>夜</b>는 위에 亠 지붕'},
+ {cs:'言語話記計詩',tip:'모두 言(말씀) 부수! 오른쪽으로 구별: 吾=<b>語</b> · 舌=<b>話</b> · 己=<b>記</b> · 十=<b>計</b> · 寺=<b>詩</b>'},
+ {cs:'交校文父六',tip:'<b>交</b>는 아래가 X자 · <b>校</b>는 木+交 · <b>文</b>은 亠 아래 X · <b>父</b>는 위에 八 · <b>六</b>은 亠 아래 八'},
+ {cs:'刀力九方',tip:'<b>刀</b>는 삐침이 안쪽 · <b>力</b>은 삐침이 위로 뚫고 나와요 · <b>九</b>는 끝이 위로 휘어요 · <b>方</b>은 위에 점'},
+ {cs:'生先姓性',tip:'<b>姓</b>=女+生 · <b>性</b>=忄(마음)+生 · <b>先</b>은 아래가 儿'},
+ {cs:'東車重里',tip:'<b>東</b>은 木 가운데 日 · <b>車</b>는 가운데 田 모양, 위아래 가로 · <b>重</b>은 맨 위에 삐침 · <b>里</b>는 田+土'},
+ {cs:'住位作休信便',tip:'모두 亻(사람) 부수! 오른쪽으로 구별: 主=<b>住</b> · 立=<b>位</b> · 乍=<b>作</b> · 木=<b>休</b> · 言=<b>信</b> · 更=<b>便</b>'},
+ {cs:'江活海洞漢',tip:'모두 氵(물) 부수! 오른쪽으로 구별: 工=<b>江</b> · 舌=<b>活</b> · 每=<b>海</b> · 同=<b>洞</b>'},
+ {cs:'月明朝有',tip:'<b>明</b>=日+月 · <b>朝</b>는 왼쪽에 十日十 · <b>有</b>는 위에 ナ, 아래 月'},
+ {cs:'見貝目首面',tip:'<b>見</b>은 目 아래 儿 · <b>貝</b>는 目 아래 八 · <b>首</b>는 위에 丷 · <b>面</b>은 테두리 안에 目'},
+ {cs:'草花英萬',tip:'모두 艹(풀) 머리! 아래로 구별: 早=<b>草</b> · 化=<b>花</b> · 央=<b>英</b> · 禺=<b>萬</b>'},
+ {cs:'示祖神社',tip:'示가 왼쪽에 오면 礻 모양! 오른쪽으로 구별: 且=<b>祖</b> · 申=<b>神</b> · 土=<b>社</b>'},
+ {cs:'半平羊手',tip:'<b>半</b>은 위에 丷, 가로 2개 · <b>平</b>은 가로 2개 사이에 丷 · <b>羊</b>은 가로가 3개 · <b>手</b>는 아래가 갈고리(亅)'},
+ {cs:'兄先元光',tip:'모두 아래가 儿! 위로 구별: 口=<b>兄</b> · 二=<b>元</b> · ⺌ 모양=<b>光</b>'},
+ {cs:'中央內',tip:'<b>中</b>은 口를 세로로 뚫음 · <b>央</b>은 大가 가운데를 뚫음 · <b>內</b>는 冂 안에 入'},
+ {cs:'弱强弟',tip:'모두 弓(활)이 들어가요 · <b>弱</b>은 弓이 두 개 · <b>强</b>은 弓 오른쪽에 厶와 虫 · <b>弟</b>는 弓이 가운데'},
+ {cs:'書晝事',tip:'<b>書</b>는 아래가 曰 · <b>晝</b>는 아래가 旦(日+一) · <b>事</b>는 가운데 口, 세로가 끝까지'},
+].map(g=>Object.assign({},g,{list:g.cs.split('').map(c=>CMAP[c]).filter(Boolean)})).filter(g=>g.list.length>=3);
+
+let lookMode='play',lookRange='all',lk=null;
+function lookGroups(){return lookRange==='5'?LOOKALIKE.filter(g=>g.list.some(d=>d.lv==='5급')):LOOKALIKE;}
+function setLookMode(m,el){lookMode=m;onChip(el);initLook();}
+function setLookRange(r,el){lookRange=r;onChip(el);initLook();}
+function initLook(){
+  $('lookPlay').classList.toggle('hide',lookMode!=='play');
+  $('lookStudy').classList.toggle('hide',lookMode!=='study');
+  if(lookMode==='study'){renderLookStudy();return;}
+  const gs=shuffle(lookGroups());
+  lk={groups:gs.slice(0,Math.min(10,gs.length)),idx:0,clean:0,miss:0};
+  $('lkResult').classList.add('hide');showLookRound();
+}
+function renderLookStudy(){
+  $('lookStudy').innerHTML=lookGroups().map((g,i)=>`<div class="lk-group">
+    <div class="gname">묶음 ${i+1} · ${g.list.map(d=>d.c).join(' ')}</div>
+    <div class="grid">${g.list.map(d=>cardHTML(d)).join('')}</div>
+    <div class="lk-tip">💡 ${g.tip}</div></div>`).join('');
+}
+function lookDistractors(g){
+  // 같은 음·같은 훈을 가진 다른 한자를 먼저 섞어 헷갈리게
+  const inG=new Set(g.list.map(d=>d.c)),have=new Set(g.list.map(hunEum));
+  const near=DATA.filter(d=>!inG.has(d.c)&&!have.has(hunEum(d))&&g.list.some(x=>x.s===d.s||x.m===d.m));
+  const rest=DATA.filter(d=>!inG.has(d.c)&&!have.has(hunEum(d)));
+  const out=[],seen=new Set();
+  for(const d of shuffle(near).concat(shuffle(rest))){const h=hunEum(d);if(out.length>=2)break;if(!seen.has(h)){seen.add(h);out.push(h);}}
+  return out;
+}
+function showLookRound(){
+  const g=lk.groups[lk.idx];lk.sel=null;lk.left=g.list.length;lk.roundMiss=0;
+  $('lkCount').textContent=`${lk.idx+1} / ${lk.groups.length} 묶음`;
+  $('lkScore').textContent=`한 번에 맞힘 ${lk.clean}`;
+  $('lkBar').style.width=(lk.idx/lk.groups.length*100)+'%';
+  lookResetTitle();
+  $('lkTitle').textContent='생김새가 비슷한 한자 '+g.list.length+'개! 훈음과 짝을 맞춰요';
+  $('lkHan').innerHTML=shuffle(g.list).map(d=>`<div class="lk-han" data-c="${d.c}" onclick="lookPick(this)">${d.c}<span class="got"></span></div>`).join('');
+  const hs=shuffle(g.list.map(hunEum).concat(lookDistractors(g)));
+  $('lkHun').innerHTML=hs.map(h=>`<div class="lk-hun" data-h="${h}" onclick="lookPick(this)">${h}</div>`).join('');
+  $('lkTip').classList.add('hide');$('lkNextWrap').classList.add('hide');
+}
+function lookPick(el){
+  if(el.classList.contains('done'))return;
+  const isHan=el.classList.contains('lk-han');
+  const same=isHan?'#lkHan .lk-han':'#lkHun .lk-hun';
+  document.querySelectorAll(same).forEach(x=>{if(x!==el)x.classList.remove('sel');});
+  el.classList.toggle('sel');
+  const a=document.querySelector('#lkHan .lk-han.sel'),b=document.querySelector('#lkHun .lk-hun.sel');
+  if(!a||!b)return;
+  const d=CMAP[a.dataset.c];
+  a.classList.remove('sel');b.classList.remove('sel');
+  if(hunEum(d)===b.dataset.h){
+    a.classList.add('done');b.classList.add('done');a.querySelector('.got').textContent=hunEum(d);
+    sfx('correct');lk.left--;
+    if(lk.left===0)lookRoundDone();
+  }else{
+    lk.roundMiss++;lk.miss++;state.wrong[d.c]=(state.wrong[d.c]||0)+1;save();sfx('wrong');
+    [a,b].forEach(x=>{x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),450);});
+  }
+}
+function lookRoundDone(){
+  const g=lk.groups[lk.idx];
+  if(lk.roundMiss===0){lk.clean++;toast('한 번에 다 맞혔어요! 🎉');}
+  $('lkScore').textContent=`한 번에 맞힘 ${lk.clean}`;
+  $('lkTip').innerHTML='💡 <b>구별 포인트</b><br>'+g.tip;$('lkTip').classList.remove('hide');
+  $('lkNextBtn').textContent=lk.idx+1<lk.groups.length?'다음 묶음 →':'결과 보기 🏁';
+  $('lkNextWrap').classList.remove('hide');
+}
+function lookNext(){
+  lk.idx++;
+  if(lk.idx<lk.groups.length){showLookRound();window.scrollTo(0,0);return;}
+  $('lkBar').style.width='100%';
+  const n=lk.groups.length,pct=Math.round(lk.clean/n*100);
+  sfx(pct>=70?'win':'click');
+  ['lkTitle','lkTip','lkNextWrap'].forEach(id=>$(id).classList.add('hide'));
+  $('lkHan').innerHTML='';$('lkHun').innerHTML='';
+  $('lkResult').innerHTML=`<div class="result"><div style="font-size:52px">${pct>=80?'🏆':pct>=50?'👍':'💪'}</div>
+    <div class="score">${lk.clean} / ${n}</div>
+    <div class="badge ${pct>=70?'pass':'fail'}">한 번에 다 맞힌 묶음</div>
+    <div style="color:var(--muted);font-size:14px;margin-top:10px">헷갈린 횟수 ${lk.miss}번 · 틀린 한자는 오답노트에 모였어요</div>
+    <div class="row-actions"><button class="btn ghost" onclick="setLookModeStudy()">📖 묶음 보기</button>
+    <button class="btn" onclick="initLook()">🔁 새 묶음으로 다시</button></div></div>`;
+  $('lkResult').classList.remove('hide');
+}
+function setLookModeStudy(){const c=document.querySelectorAll('#view-look .chips')[0].children;setLookMode('study',c[1]);}
+function lookResetTitle(){$('lkTitle').classList.remove('hide');}
+
+/* ================= navigation ================= */
+const VIEWS=['home','learn','learn-words','quiz-setup','quiz','result','look'];
+function go(v){
+  VIEWS.forEach(x=>$('view-'+x).classList.toggle('hide',x!==v));
+  $('homeBtn').classList.toggle('hide',v==='home');
+  window.scrollTo(0,0);
+  if(v==='home')refreshHome();
+  if(v==='learn')initLearn();
+  if(v==='learn-words')renderWordList();
+  if(v==='quiz-setup')initQuizSetup();
+  if(v==='look')initLook();
+}
+
+/* ================= HOME ================= */
+function refreshHome(){
+  $('stKnown').textContent=Object.keys(state.known).filter(k=>state.known[k]).length;
+  $('stBest').textContent=state.best!=null?state.best+'점':'-';
+  const wk=Object.keys(state.wrong).filter(k=>state.wrong[k]>0);
+  $('stWrong').textContent=wk.length;
+  const body=$('wrongNoteBody');
+  if(!wk.length){body.innerHTML='<div class="empty">아직 오답이 없어요. 문제를 풀면 틀린 한자가 모여요 👍</div>';return;}
+  const items=wk.map(c=>CMAP[c]).filter(Boolean).sort((a,b)=>state.wrong[b.c]-state.wrong[a.c]);
+  body.innerHTML='<div class="grid">'+items.map(d=>cardHTML(d)).join('')+
+    '</div><div class="center"><button class="btn ghost" onclick="clearWrong()">🧹 오답노트 비우기</button></div>';
+}
+function clearWrong(){state.wrong={};save();toast('오답노트를 비웠어요');}
+
+/* ================= LEARN (한자) ================= */
+let learnLv='전체',learnMode='grid',flashList=[],flashIdx=0;
+let pendingFlash=null;
+function initLearn(){
+  const box=$('learnChips');
+  if(!box.dataset.built){box.innerHTML=['전체',...LEVELS].map(lv=>
+    `<div class="chip${lv==='전체'?' on':''}" data-lv="${lv}" onclick="pickLearnLv('${lv}',this)">${lv}</div>`).join('');
+    box.dataset.built='1';}
+  if(pendingFlash){const c=pendingFlash;pendingFlash=null;doFlash(c);}
+  else renderLearn();
+}
+function pickLearnLv(lv,el){learnLv=lv;onChip(el);renderLearn();}
+function setLearnMode(m,el){learnMode=m;onChip(el);renderLearn();}
+function onChip(el){el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function cardHTML(d){
+  const known=state.known[d.c]?' known':'';const lc=LV_CLASS[d.lv];
+  return `<div class="hcard${known}" onclick="openFlashFor('${d.c}')">
+    <span class="dot" style="background:var(--${lc})"></span><span class="star">⭐</span>
+    <div class="han">${d.c}</div><div class="mn">${d.m} ${d.s}</div><div class="st">${d.st}획</div></div>`;
+}
+function renderLearn(){
+  const pool=poolFor(learnLv),grid=$('learnGrid'),flash=$('learnFlash');
+  if(learnMode==='grid'){flash.classList.add('hide');grid.classList.remove('hide');
+    grid.innerHTML=pool.map(d=>cardHTML(d)).join('');}
+  else{grid.classList.add('hide');flash.classList.remove('hide');
+    flashList=pool.slice();flashIdx=0;showFlash();}
+}
+function openFlashFor(c){pendingFlash=c;go('learn');}
+function doFlash(c){
+  learnMode='flash';
+  document.querySelectorAll('#view-learn .chip[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode==='flash'));
+  let pool=poolFor(learnLv);
+  if(!pool.some(x=>x.c===c)){learnLv='전체';$('learnChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.lv==='전체'));pool=DATA;}
+  $('learnGrid').classList.add('hide');$('learnFlash').classList.remove('hide');
+  flashList=pool.slice();flashIdx=Math.max(0,flashList.findIndex(x=>x.c===c));showFlash();
+}
+function showFlash(){
+  const d=flashList[flashIdx];if(!d)return;
+  $('flashCard').classList.remove('flip');
+  $('fHan').textContent=d.c;$('fMean').textContent=d.m;$('fSound').textContent=d.s;
+  $('fStrk').textContent='총 '+d.st+'획';
+  const lv=$('fLv');lv.textContent=d.lv;lv.className='lv-tag '+LV_CLASS[d.lv];
+  lv.style.position='absolute';lv.style.top='16px';lv.style.left='16px';
+  $('fCount').textContent=(flashIdx+1)+' / '+flashList.length;
+  const known=state.known[d.c];
+  $('fKnownBtn').textContent=known?'✅ 외운 한자':'⭐ 외웠어요';
+  $('fKnownBtn').classList.toggle('ghost',!!known);
+}
+function flipFlash(){$('flashCard').classList.toggle('flip');sfx('flip');}
+function moveFlash(dir){flashIdx=(flashIdx+dir+flashList.length)%flashList.length;showFlash();}
+function shuffleFlash(){flashList=shuffle(flashList);flashIdx=0;showFlash();toast('카드를 섞었어요 🔀');}
+function toggleKnown(){const d=flashList[flashIdx];state.known[d.c]=!state.known[d.c];save();showFlash();
+  toast(state.known[d.c]?'외운 한자로 표시 ⭐':'표시를 해제했어요');}
+
+/* ================= LEARN (한자어) ================= */
+function renderWordList(){
+  const rows=WORDS.slice().sort((a,b)=>a.r.localeCompare(b.r,'ko')).map(w=>
+    `<div class="wrong-item"><div class="wh">${w.w}</div>
+      <div><b style="font-size:15px">${w.r}</b> &nbsp;<span style="color:var(--muted);font-size:13.5px">${w.m}</span></div></div>`).join('');
+  $('wordList').innerHTML=`<p class="phint">총 ${WORDS.length}개</p>`+rows;
+}
+
+/* ================= 문제 생성기 ================= */
+// 각 생성기는 {type,ask,stem,opts,optKind,ans,explain,wrong[]} 반환
+function gHun(pool){const d=rand(pool);const ans=hunEum(d);
+  return {type:'훈음 고르기',ask:'다음 한자의 <span class="fill">훈음(뜻과 소리)</span>은?',
+    stem:{k:'big',v:d.c},opts:opts4(ans,DATA.map(hunEum)),optKind:'text',ans,
+    explain:`${d.c} : ${d.m} ${d.s} · ${d.lv}`,wrong:[d.c]};}
+function gToHan(pool){const d=rand(pool);
+  return {type:'훈음→한자',ask:'다음 <span class="fill">훈음에 맞는 한자</span>는?',
+    stem:{k:'bigtxt',v:d.m+' '+d.s},opts:opts4(d.c,DATA.map(x=>x.c)),optKind:'han',ans:d.c,
+    explain:`${d.m} ${d.s} → ${d.c} · ${d.lv}`,wrong:[d.c]};}
+function gRead(){const w=rand(WORDS);
+  return {type:'어휘 독음',ask:'다음 <span class="fill">한자어의 독음(소리)</span>은?',
+    stem:{k:'word',v:w.w},opts:opts4(w.r,WORDS.map(x=>x.r)),optKind:'text',ans:w.r,
+    explain:`${w.w} : ${w.r} — ${w.m}`,wrong:wchars(w.w)};}
+function gMean(){const w=rand(WORDS);
+  return {type:'어휘 뜻',ask:'다음 <span class="fill">한자어의 뜻</span>으로 알맞은 것은?',
+    stem:{k:'word',v:w.w},opts:opts4(w.m,WORDS.map(x=>x.m)),optKind:'long',ans:w.m,
+    explain:`${w.w}(${w.r}) : ${w.m}`,wrong:wchars(w.w)};}
+function gWrite(){const w=rand(WORDS);
+  const dis=[rev2(w.w),...shuffle(WORDS.filter(x=>x.w!==w.w).map(x=>x.w))];
+  return {type:'낱말→한자',ask:'다음 <span class="fill">낱말을 한자로 바르게 쓴 것</span>은?',
+    stem:{k:'bigtxt',v:w.r+' : '+w.m},opts:opts4(w.w,dis),optKind:'han',ans:w.w,
+    explain:`${w.r} → ${w.w}`,wrong:wchars(w.w)};}
+function gSentence(){const w=rand(WORDS_S);
+  const sent=w.s.replace(w.w,`<u style="text-decoration-thickness:2px">${w.w}</u>`);
+  return {type:'문장 속 독음',ask:'밑줄 친 어휘의 <span class="fill">독음</span>은?<br><span style="font-weight:600;color:var(--ink)">'+sent+'</span>',
+    stem:null,opts:opts4(w.r,WORDS.map(x=>x.r)),optKind:'text',ans:w.r,
+    explain:`${w.w} : ${w.r} — ${w.m}`,wrong:wchars(w.w)};}
+function gAntiC(){const p=rand(ANTI);const dir=Math.random()<.5?0:1;const a=p[dir],b=p[1-dir];
+  return {type:'반의자',ask:`‘<b style="font-family:Batang,serif">${a}</b>’와(과) 뜻이 <span class="fill">반대되는 한자</span>는?`,
+    stem:{k:'big',v:a},opts:opts4(b,DATA.map(x=>x.c).filter(c=>c!==a)),optKind:'han',ans:b,
+    explain:`${a}(${CMAP[a].m}) ↔ ${b}(${CMAP[b].m})`,wrong:[a,b]};}
+function gAntiW(){const p=rand(ANTI_W);const dir=Math.random()<.5?0:1;const a=p[dir],b=p[1-dir];
+  return {type:'반의어',ask:`‘<b style="font-family:Batang,serif">${a}</b>’와(과) 뜻이 <span class="fill">반대되는 어휘</span>는?`,
+    stem:{k:'bigtxt',v:wr(a)},opts:opts4(b,shuffle(WORDS.map(x=>x.w)).concat([rev2(a)])),optKind:'han',ans:b,
+    explain:`${a}(${wr(a)}) ↔ ${b}(${wr(b)})`,wrong:wchars(a).concat(wchars(b))};}
+function gStroke(){const four=shuffle(DATA).slice(0,4);const wi=Math.random()*4|0;
+  const stmts=four.map((d,i)=>{let n=d.st;if(i===wi){n=d.st+(Math.random()<.5?1:-1);if(n<1)n=d.st+1;}return `${d.c} — 총 ${n}획`;});
+  const ans=stmts[wi];
+  return {type:'총획수',ask:'한자의 <span class="fill">총획이 바르지 않은 것</span>은?',
+    stem:null,opts:shuffle(stmts),optKind:'long',ans,
+    explain:'바른 획수 — '+four.map(d=>`${d.c} ${d.st}획`).join(', '),wrong:[four[wi].c]};}
+function gComplete(){const it=rand(COMPLETE);
+  return {type:'완성형',ask:it.ask+'<br>□ 안에 알맞은 한자는?',stem:null,
+    opts:shuffle(it.opts.slice()),optKind:'han',ans:it.ans,
+    explain:it.word,wrong:[it.ans]};}
+function gUrae(){const it=rand(URAE);
+  return {type:'한자 유래',ask:it.ask,stem:null,opts:shuffle(it.opts.slice()),optKind:'han',ans:it.ans,
+    explain:`${it.ans} : ${CMAP[it.ans]?CMAP[it.ans].m+' '+CMAP[it.ans].s:''}`,wrong:[it.ans]};}
+function gWrongChar(){const four=shuffle(DATA).slice(0,4);const wi=Math.random()*4|0;
+  let bad=rand(DATA);while(bad.c===four[wi].c)bad=rand(DATA);
+  const rows=four.map((d,i)=>`${d.m} ${d.s} : ${i===wi?bad.c:d.c}`);const ans=rows[wi];
+  return {type:'한자 표기',ask:'뜻(훈음)에 맞는 <span class="fill">한자가 바르지 않은 것</span>은?',
+    stem:null,opts:shuffle(rows),optKind:'long',ans,
+    explain:`‘${four[wi].m} ${four[wi].s}’의 바른 한자는 ${four[wi].c}`,wrong:[four[wi].c]};}
+function gFilsun(){const it=rand(FILSUN);const ans=it.stmts[it.wrongIdx];
+  return {type:'필순',ask:'한자의 <span class="fill">필순(쓰는 순서)이 바르지 않은 것</span>은?',
+    stem:null,opts:shuffle(it.stmts.slice()),optKind:'long',ans,explain:it.note,wrong:[]};}
+function gManners(){const it=rand(MANNERS);const ans=it.opts[it.ansIdx];
+  return {type:'예절',ask:it.q,stem:null,opts:shuffle(it.opts.slice()),optKind:'long',ans,explain:'',wrong:[]};}
+function gSynC(){const p=rand(SYN);const dir=Math.random()<.5?0:1;const a=p[dir],b=p[1-dir];
+  return {type:'유의자',ask:`‘<b style="font-family:Batang,serif">${a}</b>’와(과) 뜻이 <span class="fill">비슷한 한자</span>는?`,
+    stem:{k:'big',v:a},opts:opts4(b,DATA.map(x=>x.c).filter(c=>c!==a)),optKind:'han',ans:b,
+    explain:`${a}(${CMAP[a].m}) ≒ ${b}(${CMAP[b].m})`,wrong:[a,b]};}
+function gSynW(){const p=rand(SYN_W);const dir=Math.random()<.5?0:1;const a=p[dir],b=p[1-dir];
+  return {type:'유의어',ask:`‘<b style="font-family:Batang,serif">${a}</b>’와(과) 뜻이 <span class="fill">비슷한 어휘</span>는?`,
+    stem:{k:'bigtxt',v:wr(a)},opts:opts4(b,shuffle(WORDS.map(x=>x.w)).concat([rev2(a)])),optKind:'han',ans:b,
+    explain:`${a}(${wr(a)}) ≒ ${b}(${wr(b)})`,wrong:wchars(a).concat(wchars(b))};}
+function gIdiom(){const it=rand(IDIOM);
+  return {type:'사자성어',ask:'다음 <span class="fill">사자성어의 뜻</span>으로 알맞은 것은?',
+    stem:{k:'word',v:it.w},opts:opts4(it.m,IDIOM.map(x=>x.m)),optKind:'long',ans:it.m,
+    explain:`${it.w}(${it.r}) : ${it.m}`,wrong:wchars(it.w)};}
+function gContext(){const it=rand(CTXHUN);
+  return {type:'문맥 훈음',ask:`‘<b>${it.ctx}</b>’에서 <b style="font-family:Batang,serif">${it.char}</b>의 <span class="fill">훈음</span>은?`,
+    stem:null,opts:shuffle(it.opts.slice()),optKind:'long',ans:it.ans,
+    explain:`${it.ctx} — ${it.char} : ${it.ans}`,wrong:[it.char]};}
+function gRadical(){const notMode=Math.random()<.5;let opts,ans,ask;
+  if(notMode){const j=shuffle(JEBUSU).slice(0,3);ans=rand(NONJEB);opts=shuffle(j.concat([ans]));
+    ask='다음 중 <span class="fill">제부수 한자가 아닌 것</span>은? <span style="font-weight:600;color:var(--muted)">(제부수=글자 자체가 부수)</span>';}
+  else{const n=shuffle(NONJEB).slice(0,3);ans=rand(JEBUSU);opts=shuffle(n.concat([ans]));
+    ask='다음 중 <span class="fill">제부수 한자(글자 자체가 부수)</span>인 것은?';}
+  return {type:'제부수',ask,stem:null,opts,optKind:'han',ans,
+    explain:notMode?`제부수가 아닌 한자는 ${ans}`:`제부수 한자는 ${ans}`,wrong:[ans]};}
+function gStruct(){const types=['상대','유사','수식','술목'];const T=rand(types);
+  const pool=STRUCT.filter(s=>s.t===T),others=STRUCT.filter(s=>s.t!==T);
+  const ansW=rand(pool);const dis=shuffle(others).slice(0,3).map(s=>s.w);
+  return {type:'어휘 짜임',ask:`다음 중 <span class="fill">‘${STRUCT_LABEL[T]}’</span> 짜임인 어휘는?`,
+    stem:null,opts:shuffle([ansW.w,...dis]),optKind:'han',ans:ansW.w,
+    explain:`${ansW.w}(${ansW.r}) — ${STRUCT_LABEL[T]}`,wrong:wchars(ansW.w)};}
+
+function wr(word){const f=WORDS.find(x=>x.w===word);return f?f.r:'';}
+function wchars(word){return word.split('').filter(c=>CMAP[c]);}
+
+/* 유형별 연습 dispatch */
+const PTYPES=[
+ {k:'hun',label:'훈음 고르기',fn:r=>gHun(r)},
+ {k:'toHan',label:'훈음→한자',fn:r=>gToHan(r)},
+ {k:'read',label:'어휘 독음',fn:r=>gRead()},
+ {k:'mean',label:'어휘 뜻',fn:r=>gMean()},
+ {k:'write',label:'낱말→한자',fn:r=>gWrite()},
+ {k:'sentence',label:'문장 속 독음',fn:r=>gSentence()},
+ {k:'antiC',label:'반의자',fn:r=>gAntiC()},
+ {k:'stroke',label:'총획수',fn:r=>gStroke()},
+ {k:'complete',label:'완성형',fn:r=>gComplete()},
+ {k:'syn',label:'유의자',fn:r=>gSynC()},
+ {k:'synW',label:'유의어',fn:r=>gSynW()},
+ {k:'antiW',label:'반의어',fn:r=>gAntiW()},
+ {k:'idiom',label:'사자성어',fn:r=>gIdiom()},
+ {k:'context',label:'문맥훈음',fn:r=>gContext()},
+ {k:'radical',label:'제부수',fn:r=>gRadical()},
+ {k:'struct',label:'어휘짜임',fn:r=>gStruct()},
+ {k:'mix',label:'🎲 섞어서',fn:r=>rand(MIXGEN)(r)},
+];
+const MIXGEN=[gHun,gToHan,gRead,gMean,gWrite,gSentence,gAntiC,gAntiW,gStroke,gComplete,gWrongChar,gSynC,gSynW,gIdiom,gContext,gRadical,gStruct];
+
+/* ================= QUIZ SETUP ================= */
+let qType='hun',qRange='전체',qCount=10;
+function initQuizSetup(){
+  const tb=$('quizTypeChips');
+  if(!tb.dataset.built){tb.innerHTML=PTYPES.map((t,i)=>
+    `<div class="chip${i===0?' on':''}" data-type="${t.k}" onclick="pickType('${t.k}',this)">${t.label}</div>`).join('');
+    tb.dataset.built='1';}
+  const rb=$('quizRangeChips');
+  if(!rb.dataset.built){rb.innerHTML=['전체',...LEVELS].map(lv=>
+    `<div class="chip${lv==='전체'?' on':''}" data-range="${lv}" onclick="pickRange('${lv}',this)">${lv}</div>`).join('');
+    rb.dataset.built='1';}
+}
+function pickType(t,el){qType=t;onChip(el);}
+function pickRange(lv,el){qRange=lv;onChip(el);}
+function pickCount(n,el){qCount=n;onChip(el);}
+
+/* ================= QUIZ ENGINE ================= */
+let quiz=[],qi=0,qScoreN=0,qWrongItems=[],quizMode='practice';
+function startPractice(){
+  const t=PTYPES.find(x=>x.k===qType);const pool=poolFor(qRange);
+  quiz=[];for(let i=0;i<qCount;i++)quiz.push(t.fn(pool));
+  quizMode='practice';$('rAgainBtn').onclick=startPractice;
+  beginQuiz();
+}
+function startMock(){
+  const all=DATA;const seq=[];
+  const push=(fn,n,arg)=>{for(let i=0;i<n;i++)seq.push(fn(arg));};
+  push(gHun,8,all); push(gToHan,7,all);                                             // 15
+  seq.push(gUrae()); seq.push(gContext()); seq.push(gContext());                     // 18
+  seq.push(gRadical()); seq.push(gSynC()); seq.push(gAntiC()); seq.push(gComplete());// 22
+  push(gRead,9);                                                                     // 31
+  push(gMean,3);                                                                     // 34
+  push(gWrite,3);                                                                    // 37
+  push(gSentence,4);                                                                 // 41
+  push(gWrite,2);                                                                    // 43
+  seq.push(gWrongChar()); seq.push(gStruct());                                       // 45
+  seq.push(gSynW()); seq.push(gAntiW()); seq.push(gIdiom());                         // 48
+  seq.push(gManners()); seq.push(gSynC());                                           // 50
+  quiz=seq;quizMode='mock';$('rAgainBtn').onclick=startMock;
+  beginQuiz();
+}
+function beginQuiz(){qi=0;qScoreN=0;qWrongItems=[];go('quiz');renderQuestion();}
+
+function renderQuestion(){
+  const q=quiz[qi];
+  $('qBar').style.width=(qi/quiz.length*100)+'%';
+  $('qCount').textContent=(qi+1)+' / '+quiz.length;
+  $('qType').textContent=q.type;
+  $('qScore').textContent=(quizMode==='mock'?qScoreN*2+'점':qScoreN+'개');
+  $('qAsk').innerHTML=q.ask;
+  const stem=$('qStem');
+  if(q.stem){stem.style.display='';stem.innerHTML=`<span class="${q.stem.k}">${q.stem.v}</span>`;}
+  else stem.style.display='none';
+  const wrap=$('qOpts');wrap.innerHTML='';
+  wrap.className='opts'+(q.optKind==='long'?' single':'');
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('div');
+    b.className='opt '+(q.optKind==='han'?'han':q.optKind==='long'?'long':'');
+    b.innerHTML=`<span class="num">${i+1}</span>${o}`;
+    b.dataset.val=o;
+    b.onclick=()=>answer(b,o,q);
+    wrap.appendChild(b);
+  });
+  $('qFeed').textContent='';$('qFeed').className='feedback';
+  $('qNextWrap').classList.add('hide');
+}
+function answer(el,choice,q){
+  const opts=[...el.parentNode.children];
+  if(opts.some(o=>o.classList.contains('locked')))return;
+  opts.forEach(o=>{o.classList.add('locked');o.onclick=null;
+    if(o.dataset.val===q.ans)o.classList.add('correct');});
+  const ok=choice===q.ans;
+  sfx(ok?'correct':'wrong');
+  if(ok){qScoreN++;$('qFeed').innerHTML='⭕ 정답이에요!'+(q.explain?`<span class="ex">${q.explain}</span>`:'');$('qFeed').className='feedback ok';}
+  else{el.classList.add('wrong');
+    $('qFeed').innerHTML='❌ 정답: <b>'+q.ans+'</b>'+(q.explain?`<span class="ex">${q.explain}</span>`:'');
+    $('qFeed').className='feedback no';
+    (q.wrong||[]).forEach(c=>{if(CMAP[c]){state.wrong[c]=(state.wrong[c]||0)+1;}});
+    qWrongItems.push(q);save();
+  }
+  $('qScore').textContent=(quizMode==='mock'?qScoreN*2+'점':qScoreN+'개');
+  $('qNextBtn').textContent=qi===quiz.length-1?'결과 보기 🏁':'다음 →';
+  $('qNextWrap').classList.remove('hide');
+}
+function nextQuestion(){qi++;if(qi>=quiz.length){showResult();return;}renderQuestion();}
+
+function showResult(){
+  const total=quiz.length,score=Math.round(qScoreN/total*100),pass=score>=70;
+  if(pass)sfx('win');
+  $('rEmoji').textContent=pass?(score===100?'🏆':'🎉'):'💪';
+  $('rScore').textContent=score+'점';
+  const badge=$('rBadge');badge.textContent=pass?'승현이 합격! 🏆':'승현이 화이팅! 💪';
+  badge.className='badge '+(pass?'pass':'fail');
+  $('rDetail').textContent=`전체 ${total}문제 중 ${qScoreN}문제 정답`+(quizMode==='mock'?' · 합격 기준 70점':' · 합격선 70%');
+  if(quizMode==='mock'&&(state.best==null||score>state.best))state.best=score;
+  save();
+  if(window.kidsResult)kidsResult('한자 '+(quizMode==='mock'?'모의고사':'연습')+' '+score+'점 ('+qScoreN+'/'+total+')');
+  const wl=$('rWrongList');
+  const chars=[...new Set(qWrongItems.flatMap(q=>q.wrong||[]).filter(c=>CMAP[c]))].map(c=>CMAP[c]);
+  if(!qWrongItems.length){wl.innerHTML='<div class="empty">틀린 문제가 없어요! 완벽해요 ✨</div>';}
+  else if(!chars.length){wl.innerHTML='<div class="empty">이번엔 다시 볼 한자가 없어요. 좋아요 👍</div>';}
+  else{wl.innerHTML='<div class="lbl" style="margin-top:8px">📕 다시 볼 한자 ('+chars.length+') · 눌러서 복습</div>'+
+    '<div class="grid">'+chars.map(d=>cardHTML(d)).join('')+'</div>';}
+  go('result');
+}
+
+/* ---------- 승현이 응원 + 사진 ---------- */
+const KID_NAME='승현';
+const KID_PHOTO='data:image/jpeg;base64,/9j/4QcORXhpZgAATU0AKgAAAAgAEQEDAAMAAAABAAYAAAIBAAQAAAABAAAGXgICAAQAAAABAAAPqgEBAAMAAAABAhMAAAEPAAIAAAAJAAAA2gESAAMAAAABAAEAAAEyAAIAAAAUAAAA44glAAQAAAABAAAEvYKYAAIAAAEAAAAA9wEbAAUAAAABAAAB9wEaAAUAAAABAAAB/wEAAAMAAAABAZ0AAAEQAAIAAAAQAAACBwExAAIAAAAcAAACFwITAAMAAAABAAIAAIdpAAQAAAABAAACMwEoAAMAAAABAAIAAAAAAABGVUpJRklMTQAyMDIzOjAzOjA4IDE4OjU0OjM5ACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAALcbAAAAnEAAtxsAAACcQRmluZVBpeCBTNVBybyAgAEFkb2JlIFBob3Rvc2hvcCBDUzMgV2luZG93cwAAKZICAAUAAAABAAAEJZAAAAIAAAAFAAAELaMBAAIAAAACPwAAAKQMAAMAAAABAAAAAJIEAAoAAAABAAAEMogiAAMAAAABAAEAAKABAAMAAAABAAEAAJIFAAUAAAABAAAEOqADAAMAAAABAhMAAJIDAAoAAAABAAAEQpADAAIAAAAUAAAESqAAAAIAAAAFAAAEXqQDAAMAAAABAAEAAKAFAAQAAAABAAAEz6QBAAMAAAABAAAAAKQCAAMAAAABAAEAAKIQAAMAAAABAAMAAIKaAAUAAAABAAAEY5AQAAIAAAAHAAAEa6IOAAUAAAABAAAEcpIJAAMAAAABABAAAIKdAAUAAAABAAAEeognAAMAAAABAGQAAJKGAAIAAAABAAAAAKACAAMAAAABAZ0AAKQJAAMAAAABAAAAAJEBAAIAAAAEPz8/AKMAAAIAAAACPwAAAKQFAAMAAAABAEsAAJECAAUAAAABAAAEgqQIAAMAAAABAAAAAKQKAAMAAAABAAIAAJAEAAIAAAAUAAAEipIBAAoAAAABAAAEnpIKAAUAAAABAAAEpqIPAAUAAAABAAAErpIHAAMAAAABAAUAAJARAAIAAAAHAAAEtqQGAAMAAAABAAAAAJIIAAMAAAABAAAAAKIXAAMAAAABAAIAAAAAAAAAAAGxAAAAZDAyMjEAAAAAAAAAAGQAAACmAAAAZAAAACkAAABkMjAyMzowMzowOCAxNjozNDo1NgAwMTAwAAAAAKYAACcQKzA5OjAwAAAAB0UAAAABAACvyAAAJxAAAAAgAAAACjIwMjM6MDM6MDggMTY6MzQ6NTYAAAACWAAAAGQAABOIAAAAZAAAB0UAAAABKzA5OjAwAAABAAAAAQAAAAQCAgAAAAAAAAABAAEAAgAAAARSOTgAAAAAAAAPAQMAAwAAAAEABgAAAgEABAAAAAEAAAZeAgIABAAAAAEAAA+qAQEAAwAAAAECEwAAAQ8AAgAAAAkAAAWbARIAAwAAAAEAAQAAATIAAgAAABQAAAWkgpgAAgAAAQAAAAW4ARsABQAAAAEAAAa4ARoABQAAAAEAAAbAAQAAAwAAAAEBnQAAARAAAgAAABAAAAbIATEAAgAAABwAAAbYAhMAAwAAAAEAAgAAASgAAwAAAAEAAgAAAAAAAEZVSklGSUxNADIwMjM6MDM6MDggMTg6NTQ6MzkAICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAAtxsAAACcQAC3GwAAAJxBGaW5lUGl4IFM1UHJvICAAQWRvYmUgUGhvdG9zaG9wIENTMyBXaW5kb3dzAAABADcAAwAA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/9kAAKELGAAAAFBob3RvRWRpdG9yX1JlX0VkaXRfRGF0YXsib3JpZ2luYWxQYXRoIjoiXC9kYXRhXC9zZWNcL3Bob3RvZWRpdG9yXC8wXC82NGMwNmEyNmRkNjA4NzZlNzllMjM3NzdmMDEwMzNjMDBiYWI3ZWQ0Nzk5NmE3Yjc1NDkyNzg5MjZlOThkODc0XzEzMDQ1OC5qcGciLCJyZXByZXNlbnRhdGl2ZUZyYW1lTG9jIjotMSwic3RhcnRNb3Rpb25WaWRlbyI6LTEsImVuZE1vdGlvblZpZGVvIjotMSwiaXNNb3Rpb25WaWRlb011dGUiOmZhbHNlLCJpc1RyaW1Nb3Rpb25WaWRlbyI6ZmFsc2UsImNsaXBJbmZvVmFsdWUiOiJ7XCJtQ2VudGVyWFwiOjAuNSxcIm1DZW50ZXJZXCI6MC41LFwibVdpZHRoXCI6MSxcIm1IZWlnaHRcIjoxLFwibVJvdGF0aW9uXCI6MCxcIm1Sb3RhdGVcIjowLFwibUhGbGlwXCI6MCxcIm1WRmxpcFwiOjAsXCJtUm90YXRpb25FZmZlY3RcIjowLFwibVJvdGF0ZUVmZmVjdFwiOjAsXCJtSEZsaXBFZmZlY3RcIjowLFwibVZGbGlwRWZmZWN0XCI6MCxcIm1Ib3pQZXJzcGVjdGl2ZVwiOjAsXCJtVmVyUGVyc3BlY3RpdmVcIjowfSIsInRvbmVWYWx1ZSI6IntcImJyaWdodG5lc3NcIjoxMDAsXCJleHBvc3VyZVwiOjEwMCxcImNvbnRyYXN0XCI6MTAwLFwic2F0dXJhdGlvblwiOjEwMCxcImh1ZVwiOjEwMCxcIndiTW9kZVwiOi0xLFwid2JUZW1wZXJhdHVyZVwiOjEwMCxcInRpbnRcIjoxMDAsXCJzaGFkb3dcIjoxMDAsXCJoaWdobGlnaHRcIjoxMDAsXCJsaWdodGJhbGFuY2VcIjoxMDAsXCJzaGFycG5lc3NcIjoxMDAsXCJkZWZpbml0aW9uXCI6MTAwLFwiaXNCcmlnaHRuZXNzSVBFXCI6dHJ1ZSxcImlzRXhwb3N1cmVJUEVcIjp0cnVlLFwiaXNDb250cmFzdElQRVwiOnRydWUsXCJpc1NhdHVyYXRpb25JUEVcIjp0cnVlfSIsImVmZmVjdFZhbHVlIjoie1wiZmlsdGVySW5kaWNhdGlvblwiOjQwOTcsXCJhbHBoYVZhbHVlXCI6MTAwLFwiZmlsdGVyVHlwZVwiOjB9IiwicG9ydHJhaXRFZmZlY3RWYWx1ZSI6IntcImVmZmVjdElkXCI6LTEsXCJlZmZlY3RMZXZlbFwiOi0xLFwiZXhpZlJvdGF0aW9uXCI6MSxcImxpZ2h0TGV2ZWxcIjowLFwidG91Y2hYXCI6MCxcInRvdWNoWVwiOjAsXCJyZWZvY3VzWFwiOi0xLFwicmVmb2N1c1lcIjotMSxcImVmZmVjdElkT3JpZ2luYWxcIjotMSxcImVmZmVjdExldmVsT3JpZ2luYWxcIjotMSxcImxpZ2h0TGV2ZWxPcmlnaW5hbFwiOi0xLFwidG91Y2hYT3JpZ2luYWxcIjowLFwidG91Y2hZT3JpZ2luYWxcIjowLFwicmVmb2N1c1hPcmlnaW5hbFwiOi0xLFwicmVmb2N1c1lPcmlnaW5hbFwiOi0xLFwid2F0ZXJNYXJrUmVtb3ZlZFwiOmZhbHNlLFwid2F0ZXJNYXJrUmVtb3ZlZE9yaWdpbmFsXCI6ZmFsc2V9IiwiaXNCbGVuZGluZyI6dHJ1ZSwiaXNOb3RSZUVkaXQiOnRydWUsInNlcFZlcnNpb24iOiIxNjAwMDAiLCJuZGVWZXJzaW9uIjoxLCJyZVNpemUiOjMsImlzU2NhbGVBSSI6ZmFsc2UsInJvdGF0aW9uIjoxLCJhZGp1c3RtZW50VmFsdWUiOiJ7XCJtQ3JvcFN0YXRlXCI6MTMxMDc2fSIsImlzQXBwbHlTaGFwZUNvcnJlY3Rpb24iOmZhbHNlLCJpc05ld1JlRWRpdE9ubHkiOmZhbHNlLCJpc0RlY29SZUVkaXRPbmx5IjpmYWxzZSwiaXNBSUZpbHRlclJlRWRpdE9ubHkiOnRydWV9AAChCxYAAABPcmlnaW5hbF9QYXRoX0hhc2hfS2V5NzhkNWEyYTM2MDEwYmVhNGY1NWE4YWE4MWI2NTgzZjM0YWYwYTZkZjY0NzlhNzgyZGQzOTRiMmNkYmVlYTJkMC8xMzA0NThTRUZIawAAAAIAAAAAAKELqwYAAEYGAAAAAKELZQAAAGUAAAAkAAAAU0VGVA=='; /* 사진 data URI — 파일 받으면 이 값만 교체 */
+const HERO_MSGS=['오늘도 한 자 한 자 정복! 💪','천 리 길도 한 글자부터! 🀄','어제의 나보다 강해지는 중… ⚡','틀려도 괜찮아, 그래서 느는 거야! 🌟','250자 다 잡으러 출동! 🚀','집중 모드 ON! 🔥','한 문제씩, 브롤처럼 클리어! 🏆'];
+function rotMsg(){const m=$('heroMsg');if(m)m.textContent=HERO_MSGS[Math.random()*HERO_MSGS.length|0];}
+function applyHero(){if(KID_PHOTO){$('kidPic').innerHTML='<img alt="'+KID_NAME+'" src="'+KID_PHOTO+'">';}rotMsg();}
+
+/* ---------- init ---------- */
+applyHero(); setInterval(rotMsg,4500);
+$('sndBtn').textContent=state.soundOn?'🔊':'🔇';
+refreshHome();
+</script>
+
+</body></html>
