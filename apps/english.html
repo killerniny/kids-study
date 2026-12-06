@@ -188,40 +188,40 @@ const SC_WORDS=[
   {u:17,n:33,w:"make a point of ~ing",k:"~을 습관으로 하다"},{u:17,n:34,w:"as it were",k:"즉, 다시 말하면"},
   {u:17,n:35,w:"in relation to",k:"~에 관하여"},
 ];
-// 승현 — 새 책(초록) Day 02
+// 승현 — 새 책(초록) Day 03
 const SH_DAY02=[
-  {n:1,w:"email",pos:"v.",k:"전자 우편을 보내다, 이메일로 보내다"},
-  {n:2,w:"message",pos:"n.",k:"메시지"},
-  {n:3,w:"schedule",pos:"n.",k:"일정, 스케줄"},
-  {n:4,w:"homework",pos:"n.",k:"숙제, 과제"},
-  {n:5,w:"download",pos:"v.",k:"다운로드하다, 내려받다"},
-  {n:6,w:"compose",pos:"v.",k:"쓰다, 작성하다"},
-  {n:7,w:"send",pos:"v.",k:"보내다"},
-  {n:8,w:"attach",pos:"v.",k:"첨부하다"},
-  {n:9,w:"motivated",pos:"adj.",k:"자극받은, 의욕을 가진"},
-  {n:10,w:"independent",pos:"adj.",k:"자립적인, 자립심이 강한"},
-  {n:11,w:"describe",pos:"v.",k:"묘사하다"},
-  {n:12,w:"experimental",pos:"adj.",k:"실험적인, 실험의"},
-  {n:13,w:"criminal",pos:"n.",k:"범죄자, 범인"},
-  {n:14,w:"evidence",pos:"n.",k:"증거"},
-  {n:15,w:"experience",pos:"v.",k:"겪다, 경험하다"},
-  {n:16,w:"including",pos:"prep.",k:"~을 포함하여"},
-  {n:17,w:"language",pos:"n.",k:"언어"},
-  {n:18,w:"roughly",pos:"adv.",k:"대략, 거의"},
-  {n:19,w:"situation",pos:"n.",k:"상황"},
-  {n:20,w:"decision",pos:"n.",k:"결정"},
+  {n:1,w:"homeschool",pos:"v.",k:"자택에서 교육하다, 홈스쿨링하다"},
+  {n:2,w:"online",pos:"adv.",k:"온라인으로"},
+  {n:3,w:"literature",pos:"n.",k:"문학"},
+  {n:4,w:"gym",pos:"n.",k:"체육관, 운동, 체육"},
+  {n:5,w:"pressure",pos:"n.",k:"압박, 압박감, 스트레스"},
+  {n:6,w:"program",pos:"n.",k:"(라디오·텔레비전의) 프로그램"},
+  {n:7,w:"at home",pos:"",k:"집에서"},
+  {n:8,w:"take notes",pos:"",k:"메모하다, 기록하다, 노트하다"},
+  {n:9,w:"learn about",pos:"",k:"~에 대해 배우다"},
+  {n:10,w:"go downstairs",pos:"",k:"아래층에 내려가다"},
+  {n:11,w:"northern",pos:"adj.",k:"북의, 북쪽에 있는, 북부에 있는"},
+  {n:12,w:"industry",pos:"n.",k:"산업"},
+  {n:13,w:"product",pos:"n.",k:"생산물, 상품"},
+  {n:14,w:"failure",pos:"n.",k:"실패"},
+  {n:15,w:"proof",pos:"n.",k:"증거"},
+  {n:16,w:"structure",pos:"n.",k:"구조, 구조물"},
+  {n:17,w:"certain",pos:"adj.",k:"확실한"},
+  {n:18,w:"hardly",pos:"adv.",k:"전혀, 거의 아니다, 거의 없다"},
+  {n:19,w:"attractive",pos:"adj.",k:"매력적인"},
+  {n:20,w:"tuck",pos:"v.",k:"밀어 넣다, 집어 넣다"},
 ];
 const SH_IRREG=[
-  {base:"be (am, is / are)",k:"~이다",past:["was","were","was / were"],pp:["been"]},
-  {base:"bear",k:"낳다, 참다",past:["bore"],pp:["born","borne"]},
-  {base:"bid",k:"값을 매기다",past:["bid"],pp:["bid"]},
-  {base:"bind",k:"묶다",past:["bound"],pp:["bound"]},
-  {base:"bite",k:"씹다",past:["bit"],pp:["bitten"]},
+  {base:"can",k:"~할 수 있다",past:["could"],pp:[]},
+  {base:"catch",k:"잡다",past:["caught"],pp:["caught"]},
+  {base:"come",k:"오다",past:["came"],pp:["come"]},
+  {base:"cost",k:"비용이 들다",past:["cost"],pp:["cost"]},
+  {base:"cut",k:"베다, 자르다",past:["cut"],pp:["cut"]},
 ];
 const SH_SENT=[
-  {w:"email",k:"너는 선생님께 이메일을 보낼 수 있도록 컴퓨터가 필요하다.",en:"You need a computer so you can email the teacher."},
-  {w:"message",k:"좋아, 내가 해냈어! 메시지도 써야겠다.",en:"Ok, I did it! I should write a message, too."},
-  {w:"schedule",k:"네가 스스로의 일정을 짠다.",en:"You make your own schedule."},
+  {w:"homeschool",k:"Stephanie는 자택 교육을 받는다.",en:"Stephanie is homeschooled."},
+  {w:"online",k:"그녀는 온라인으로 공부를 하고 TV에서 하는 학교 프로그램들을 시청한다.",en:"She studies online and watches school programs on TV."},
+  {w:"literature",k:"과학 수업 후에 그녀는 영문학 수업이 있다.",en:"After science, she has English literature."},
 ];
 
 const SH_TOTAL=SH_DAY02.length*2+SH_IRREG.length+SH_SENT.length;
@@ -278,7 +278,7 @@ function renderHome(){
       </button>
       <button class="pick-card sh" data-go="sh">
         <span class="pick-name">승현</span>
-        <span class="pick-desc">새 책(초록) · Day 02 · 총 ${SH_TOTAL}문제<br>영어쓰기·한글쓰기·불규칙동사·문장완성</span>
+        <span class="pick-desc">새 책(초록) · Day 03 · 총 ${SH_TOTAL}문제<br>영어쓰기·한글쓰기·불규칙동사·문장완성</span>
         <span class="pick-cta">시험 보기 →</span>
       </button>
     </div>
@@ -393,9 +393,9 @@ function renderSH(){
   app.innerHTML=`
     <div class="topbar"><button class="back" data-back>← 시험 선택</button></div>
     <header>
-      <p class="eyebrow">승현 · 새 책(초록) Day 02</p>
+      <p class="eyebrow">승현 · 새 책(초록) Day 03</p>
       <h1>승현이 영어 단어시험</h1>
-      <p class="sub">Day 02 단어 · 총 <b>${SH_TOTAL}문제</b>. <b>한글 뜻은 비슷하면 정답</b>, 영어는 철자까지 정확히!</p>
+      <p class="sub">Day 03 단어 · 총 <b>${SH_TOTAL}문제</b>. <b>한글 뜻은 비슷하면 정답</b>, 영어는 철자까지 정확히!</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="순서">
           <button data-order="seq" aria-pressed="true">순서대로</button>
@@ -508,7 +508,7 @@ function renderSH(){
     graded=true;
     const total=per.A.c+per.B.c+per.C.c+per.D.c,pct=Math.round(total/SH_TOTAL*100);
     q(".sN").textContent=total;q(".sPct").textContent=pct+"%";q(".sMsg").textContent=scoreMsg(pct);
-    if(window.kidsResult)kidsResult('영어 단어(Day 02) '+total+'/'+SH_TOTAL+' ('+pct+'%)');
+    if(window.kidsResult)kidsResult('영어 단어(Day 03) '+total+'/'+SH_TOTAL+' ('+pct+'%)');
     const names={A:"영어쓰기",B:"한글쓰기",C:"불규칙",D:"문장완성"};
     q(".sBreak").innerHTML=["A","B","C","D"].filter(s=>per[s].t>0).map(s=>`<span class="chip-b">${names[s]} <b>${per[s].c}/${per[s].t}</b></span>`).join("");
     app.querySelector(".score").classList.add("show");
