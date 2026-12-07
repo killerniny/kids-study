@@ -308,16 +308,19 @@ function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 function tmin(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+/* 공부 관련만: 과목·교재·진도 표현이 있으면 공부. '학원'(가는 일정)은 제외. 맨 앞에 #공부 를 쓰면 무조건 포함 */
+const STUDY_RE=/공부|숙제|학습|문제집|복습|예습|수학|영어|국어|과학|사회|한자|어휘|단어|독서|책|독해|쎈|빠작|오투|문해력|뉴런|식쓰기|계산|연산|받아쓰기|일기|엑셀|ITQ|모의고사|기출|p\.?\s?\d|\d+\s?쪽|단원|day\s?\d/i;
+function isStudy(t){t=String(t||'');if(/#공부/.test(t))return true;if(/학원/.test(t))return false;return STUDY_RE.test(t);}
 function plannerItems(data,kid){
   const dow=new Date().getDay(),who=TODO_WHO[kid];
-  const pick=(arr,w)=>(arr||[]).filter(e=>Number(e.day)===dow).map(e=>({key:w+':'+e.id+':'+e.text,text:e.text,start:+e.start,end:+e.end,common:w==='common'}));
+  const pick=(arr,w)=>(arr||[]).filter(e=>Number(e.day)===dow&&isStudy(e.text)).map(e=>({key:w+':'+e.id+':'+e.text,text:String(e.text).replace(/#공부\s*/g,''),start:+e.start,end:+e.end,common:w==='common'}));
   return pick(data[who],who).concat(pick(data.common,'common')).sort((a,b)=>a.start-b.start||a.end-b.end);
 }
 function renderTodo(syncMsg){
   if(!todoKid)return;
   const d=new Date(),n=todoItems.length,c=todoItems.filter(it=>todoDone[it.key]).length;
   let h='<div class="th"><div><h2>✅ 오늘 할 일</h2><div class="tdate">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WK[d.getDay()]+') · 주간 생활계획표</div></div>'+(n?'<span class="tcount">'+c+' / '+n+'</span>':'')+'</div>';
-  if(!n){h+='<div class="tempty">오늘 계획표에 적힌 일이 없어요.<br><button data-go="planner">🗓️ 계획표 보러 가기</button></div>';}
+  if(!n){h+='<div class="tempty">오늘 계획표에 적힌 공부가 없어요.<br><button data-go="planner">🗓️ 계획표 보러 가기</button></div>';}
   else{
     h+='<div class="tbar"><i style="width:'+Math.round(c/n*100)+'%"></i></div><ul>'+todoItems.map((it,i)=>
       '<li><button class="titem'+(todoDone[it.key]?' done':'')+'" data-ti="'+i+'" aria-pressed="'+!!todoDone[it.key]+'"><span class="box">'+(todoDone[it.key]?'✓':'')+'</span><span><div class="tt">'+esc(it.text)+'</div><div class="tm">'+tmin(it.start)+' ~ '+tmin(it.end)+(it.common?' · 같이':'')+'</div></span></button></li>').join('')+'</ul>'+
