@@ -114,8 +114,6 @@
       <span class="qtype" id="qtype"></span>
       <div class="qmain" id="qmain"></div>
       <div id="qsub" style="font-size:14px;color:var(--ink-soft);font-weight:700"></div>
-      <button class="hint-btn" id="hintBtn">🈶 한자 힌트 보기</button>
-      <div class="hint" id="hint" hidden></div>
     </div>
     <div class="opts" id="opts"></div>
     <div id="fb"></div>
@@ -341,9 +339,7 @@ function ask(){
   Q.t=t;Q.x=x;Q.done=false;
   $('qcount').textContent=(Q.i+1)+' / '+Q.list.length;
   $('qbar').style.width=Math.round(Q.i/Q.list.length*100)+'%';
-  $('hint').hidden=true;$('fb').innerHTML='';
-  $('hintBtn').hidden=!x.h;
-  $('hint').textContent=x.h?(x.h+' — '+x.k):'';
+  $('fb').innerHTML=''; // 12-07: 한자 힌트 제거 — 한자 풀이는 답을 고른 뒤 해설에서만
   // 헷갈리는 보기: 같은 분류 + 글자 수가 같은 단어 우선
   var same=shuffle(W.filter(function(y){return y.w!==x.w&&y.c===x.c;})).sort(function(a,b){return Math.abs(a.w.length-x.w.length)-Math.abs(b.w.length-x.w.length);});
   var other=shuffle(W.filter(function(y){return y.w!==x.w&&y.c!==x.c;}));
@@ -375,7 +371,7 @@ function renderOpts(opts,label){
 var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 function chosung(w){return w.split('').map(function(c){var n=c.charCodeAt(0)-0xAC00;return (n>=0&&n<11172)?CHO[Math.floor(n/588)]:c;}).join(' ');}
 function renderType(x){
-  var box=$('opts');box.innerHTML='<div class="cho">초성 힌트: '+esc(chosung(x.w))+' ('+x.w.length+'글자)</div>'+
+  var box=$('opts');box.innerHTML='<div class="cho">'+x.w.length+'글자</div>'+
     '<div class="tin"><input id="tinp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 단어를 써요"><button id="tok">확인</button></div>';
   var go=function(){var v=$('tinp').value.replace(/\s/g,'');if(!v)return;answer({w:v===x.w?x.w:'__'},null);};
   $('tok').onclick=go;$('tinp').onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)go();};
@@ -397,7 +393,10 @@ function answer(y,btn){
   var praise=['정답! 👏','맞았어! 대단해 ⭐','완벽해! 🎉','좋아, 바로 그거야! 💯'];
   var fb='<div class="fb '+(ok?'ok':'no')+'"><div class="h">'+(ok?praise[Math.floor(Math.random()*praise.length)]:'아쉽다! 이번에 외우자 💪')+'</div>'+
     '<div class="w">'+esc(x.w)+(x.h?' <span class="hj">'+esc(x.h)+' · '+esc(x.k)+'</span>':'')+'</div>'+
-    '<div class="m">'+esc(x.m)+'</div><div class="ex">예) '+exHtml(x)+'</div></div>'+
+    '<div class="m">'+esc(x.m)+'</div><div class="ex">예) '+exHtml(x)+'</div>'+
+    (function(){if(ok)return '';var g=W.filter(function(z){return z.w===y.w;})[0];
+      return g?'<div class="ex" style="margin-top:8px">❌ 고른 답 <b>'+esc(g.w)+'</b>'+(g.h?' ('+esc(g.h)+')':'')+' 은(는) “'+esc(g.m)+'”이라는 뜻이야.</div>':'';})()+
+    '</div>'+
     '<button class="big-btn next" id="nextBtn">'+(Q.i+1<Q.list.length?'다음 문제 →':'결과 보기')+'</button>';
   $('fb').innerHTML=fb;
   $('nextBtn').onclick=next;
@@ -439,7 +438,7 @@ $('goList').onclick=function(){show('list');renderList();};
 $('listBack').onclick=function(){show('home');renderHome();};
 $('quit').onclick=function(){show('home');renderHome();};
 $('rHome').onclick=function(){show('home');renderHome();};
-$('hintBtn').onclick=function(){$('hint').hidden=false;};
+
 renderHome();
 })();
 </script>

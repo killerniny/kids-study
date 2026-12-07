@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 공부방</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="config.js?v=20261207211032"></script>
-<script src="sync.js?v=20261207211032"></script>
+<script src="config.js?v=20261207211506"></script>
+<script src="sync.js?v=20261207211506"></script>
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="hubicon-180.png">
@@ -244,7 +244,7 @@ function frame(id){
   if(!frames[id]){
     const f=document.createElement('iframe');
     const fp=APPS[id].file.split('#');
-    f.className='frame';f.src=fp[0]+'?v=20261207211032'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
+    f.className='frame';f.src=fp[0]+'?v=20261207211506'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
     f.addEventListener('load',()=>themeTo(f));
     stage.appendChild(f);frames[id]=f;
   }
