@@ -309,7 +309,7 @@ function tmin(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 /* 공부 관련만: 과목·교재·진도 표현이 있으면 공부. '학원'(가는 일정)은 제외. 맨 앞에 #공부 를 쓰면 무조건 포함 */
-const STUDY_RE=/공부|숙제|학습|문제집|복습|예습|수학|영어|국어|과학|사회|한자|어휘|단어|독서|책|독해|쎈|빠작|오투|문해력|뉴런|식쓰기|계산|연산|받아쓰기|일기|엑셀|ITQ|모의고사|기출|p\.?\s?\d|\d+\s?쪽|단원|day\s?\d/i;
+const STUDY_RE=/공부|숙제|학습|문제집|복습|예습|수학|영어|국어|과학|사회|한자|어휘|단어|독서|책|독해|쎈|빠작|오투|문해력|뉴런|식쓰기|백점백승|백전백승|계산|연산|받아쓰기|일기|엑셀|ITQ|모의고사|기출|p\.?\s?\d|\d+\s?쪽|단원|day\s?\d/i;
 function isStudy(t){t=String(t||'');if(/#공부/.test(t))return true;if(/학원/.test(t))return false;return STUDY_RE.test(t);}
 function plannerItems(data,kid){
   const dow=new Date().getDay(),who=TODO_WHO[kid];
