@@ -34,9 +34,7 @@
   .cat{border:0;border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);}
   .cat b{display:block;font-size:16px;} .cat span{font-size:12px;font-weight:700;opacity:.85;}
   .c-think{background:var(--blue-soft);color:var(--blue);} .c-math{background:var(--green-soft);color:var(--green);}
-  .c-soc{background:var(--gold-soft);color:var(--gold);} .c-sci{background:var(--purple-soft);color:var(--purple);} .c-kor{background:var(--pink-soft);color:var(--pink);} .c-up{background:var(--red-soft);color:var(--red);}
-  .tin{display:flex;gap:8px;} .tin input{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;}
-  .tin button{border:0;border-radius:16px;padding:0 18px;font-size:16px;font-weight:800;background:var(--blue);color:#fff;} .cho{font-size:13px;color:var(--ink-soft);margin:2px 0 8px;letter-spacing:2px;}
+  .c-soc{background:var(--gold-soft);color:var(--gold);} .c-sci{background:var(--purple-soft);color:var(--purple);} .c-kor{background:var(--pink-soft);color:var(--pink);}
   .link-btn{display:block;width:100%;margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:15px;}
   /* quiz */
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
@@ -95,7 +93,7 @@
     <div class="note" id="ptext" style="margin-top:6px"></div>
 
     <div class="sec">🎯 오늘의 미션</div>
-    <button class="big-btn" id="goMix">오늘의 10문제 시작!<small>도전 단어도 3개씩 섞여 나와요 🔥</small></button>
+    <button class="big-btn" id="goMix">오늘의 10문제 시작!<small>쉬운 문제부터 차근차근</small></button>
     <button class="big-btn alt" id="goWrong">틀린 단어 다시 풀기<small id="wrongCnt"></small></button>
 
     <div class="sec">🗂️ 골라서 풀기</div>
@@ -114,6 +112,8 @@
       <span class="qtype" id="qtype"></span>
       <div class="qmain" id="qmain"></div>
       <div id="qsub" style="font-size:14px;color:var(--ink-soft);font-weight:700"></div>
+      <button class="hint-btn" id="hintBtn">🈶 한자 힌트 보기</button>
+      <div class="hint" id="hint" hidden></div>
     </div>
     <div class="opts" id="opts"></div>
     <div id="fb"></div>
@@ -144,8 +144,7 @@
 // ---------- 단어 데이터 ----------
 // w 단어, h 한자, k 훈음, m 뜻, e 예문({}=단어 자리; 단어 그대로일 때만 빈칸 문제로 사용), c 분류
 var CATS={think:{n:'생각·공부',s:'설명하고 생각할 때',cls:'c-think'},math:{n:'수학',s:'5학년 수학 말',cls:'c-math'},
-  soc:{n:'사회',s:'나라·사회 말',cls:'c-soc'},sci:{n:'과학',s:'실험·자연 말',cls:'c-sci'},kor:{n:'순우리말',s:'예쁜 우리말',cls:'c-kor'},
-  up:{n:'🔥 도전 단어',s:'조금 어려운 말',cls:'c-up'}};
+  soc:{n:'사회',s:'나라·사회 말',cls:'c-soc'},sci:{n:'과학',s:'실험·자연 말',cls:'c-sci'},kor:{n:'순우리말',s:'예쁜 우리말',cls:'c-kor'}};
 var W=[
  {w:'관찰',h:'觀察',k:'볼 관 · 살필 찰',m:'사물을 주의 깊게 자세히 살펴봄',e:'개미가 먹이를 나르는 모습을 {관찰}했다.',c:'think'},
  {w:'비교',h:'比較',k:'견줄 비 · 견줄 교',m:'둘 이상을 견주어 같은 점과 다른 점을 살핌',e:'사과와 배의 크기를 {비교}해 보았다.',c:'think'},
@@ -229,30 +228,7 @@ var W=[
  {w:'실랑이',h:'',k:'',m:'서로 자기가 옳다며 옥신각신하는 일',e:'동생과 리모컨을 두고 {실랑이}를 벌였다.',c:'kor'},
  {w:'엄두',h:'',k:'',m:'무엇을 감히 해 보려는 마음',e:'숙제가 너무 많아서 {엄두}가 나지 않았다.',c:'kor'},
  {w:'곰곰이',h:'',k:'',m:'여러모로 깊이 생각하는 모양',e:'문제를 {곰곰이} 생각해 보았다.',c:'kor'},
- {w:'차근차근',h:'',k:'',m:'말이나 행동을 순서에 따라 찬찬히 하는 모양',e:'어려운 문제도 {차근차근} 풀면 된다.',c:'kor'},
- // ---- 도전 단어 (12-07 추가: 5학년 교과 개념어·조금 어려운 말) ----
- {w:'분석',h:'分析',k:'나눌 분 · 쪼갤 석',m:'복잡한 것을 여러 부분으로 나누어 자세히 따져 봄',e:'틀린 문제를 {분석}해 보니 계산 실수가 많았다.',c:'up'},
- {w:'추론',h:'推論',k:'밀 추 · 논할 론',m:'알고 있는 사실을 바탕으로 모르는 것을 미루어 생각함',e:'발자국을 보고 범인이 누구인지 {추론}했다.',c:'up'},
- {w:'타당',h:'妥當',k:'온당할 타 · 마땅 당',m:'이치에 맞아 옳음',e:'친구의 의견이 {타당}해서 모두 찬성했다.',c:'up'},
- {w:'적용',h:'適用',k:'맞을 적 · 쓸 용',m:'배운 원리나 규칙을 실제 일에 맞추어 씀',e:'새로 배운 공식을 문제에 {적용}했다.',c:'up'},
- {w:'해석',h:'解釋',k:'풀 해 · 풀 석',m:'말이나 글의 뜻을 풀어서 이해하거나 설명함',e:'이 시의 마지막 줄은 여러 가지로 {해석}할 수 있다.',c:'up'},
- {w:'영향',h:'影響',k:'그림자 영 · 울릴 향',m:'어떤 것이 다른 것에 미쳐서 변화를 일으키는 일',e:'날씨는 우리 기분에도 {영향}을 준다.',c:'up'},
- {w:'효율',h:'效率',k:'본받을 효 · 비율 률',m:'들인 힘이나 시간에 비해 얻은 결과의 정도',e:'계획을 세워 공부하니 {효율}이 높아졌다.',c:'up'},
- {w:'비유',h:'比喩',k:'견줄 비 · 깨우칠 유',m:'어떤 것을 비슷한 다른 것에 빗대어 나타냄',e:'"내 동생은 귀여운 강아지"는 {비유}를 쓴 표현이다.',c:'up'},
- {w:'함축',h:'含蓄',k:'머금을 함 · 모을 축',m:'말이나 글이 겉으로 드러나지 않은 뜻을 속에 담고 있음',e:'짧은 속담에도 많은 뜻이 {함축}되어 있다.',c:'up'},
- {w:'합리적',h:'合理的',k:'합할 합 · 다스릴 리 · 과녁 적',m:'이치에 맞고 논리적인 것',e:'용돈을 {합리적}으로 쓰려면 먼저 계획을 세운다.',c:'up'},
- {w:'평균',h:'平均',k:'평평할 평 · 고를 균',m:'자료의 값을 모두 더해 자료의 수로 나눈 값',e:'세 번 본 시험 점수의 {평균}을 구했다.',c:'up'},
- {w:'합동',h:'合同',k:'합할 합 · 한가지 동',m:'모양과 크기가 같아 포개면 완전히 겹치는 것',e:'두 삼각형을 포개 보니 완전히 겹쳐서 {합동}이었다.',c:'up'},
- {w:'대칭',h:'對稱',k:'대할 대 · 일컬을 칭',m:'한 선이나 점을 사이에 두고 양쪽이 똑같이 마주 보는 것',e:'나비의 날개는 좌우가 {대칭}이다.',c:'up'},
- {w:'가설',h:'假說',k:'거짓 가 · 말씀 설',m:'실험으로 확인하기 전에 임시로 세워 보는 설명',e:'"햇빛이 많으면 식물이 잘 자란다"는 {가설}을 세웠다.',c:'up'},
- {w:'변인',h:'變因',k:'변할 변 · 인할 인',m:'실험 결과에 영향을 줄 수 있는 조건',e:'물의 양만 다르게 하고 다른 {변인}은 똑같이 했다.',c:'up'},
- {w:'응결',h:'凝結',k:'엉길 응 · 맺을 결',m:'수증기가 차가워져 물방울로 맺히는 현상',e:'차가운 컵 겉에 물방울이 생기는 것은 {응결} 때문이다.',c:'up'},
- {w:'생태계',h:'生態系',k:'날 생 · 모습 태 · 이을 계',m:'어떤 곳에 사는 생물과 그 주변 환경이 서로 영향을 주고받는 전체',e:'연못 {생태계}에는 물고기, 수초, 개구리가 함께 산다.',c:'up'},
- {w:'자원',h:'資源',k:'재물 자 · 근원 원',m:'사람이 생활하거나 물건을 만드는 데 쓰이는 재료',e:'석유와 물은 소중한 {자원}이다.',c:'up'},
- {w:'영토',h:'領土',k:'거느릴 령 · 흙 토',m:'한 나라의 힘이 미치는 땅',e:'독도는 우리나라 {영토}이다.',c:'up'},
- {w:'선거',h:'選擧',k:'가릴 선 · 들 거',m:'투표로 대표를 뽑는 일',e:'우리 반 회장 {선거}에서 공약을 발표했다.',c:'up'},
- {w:'갈피',h:'',k:'',m:'일이 되어 가는 방향이나 실마리',e:'무엇부터 해야 할지 {갈피}를 못 잡았다.',c:'up'},
- {w:'가늠',h:'',k:'',m:'어떤 것을 기준에 맞추어 헤아려 봄',e:'강물이 얼마나 깊은지 {가늠}이 안 된다.',c:'up'}
+ {w:'차근차근',h:'',k:'',m:'말이나 행동을 순서에 따라 찬찬히 하는 모양',e:'어려운 문제도 {차근차근} 풀면 된다.',c:'kor'}
 ];
 
 // ---------- 저장 ----------
@@ -308,10 +284,7 @@ function pick(cat){
   var fresh=pool.filter(function(x){return !S.w[x.w]||S.w[x.w].seen===0;});
   if(!cat){ // 처음엔 생각·공부 → 수학 → 순서대로 (쉬운 것부터)
     var order=['think','math','kor','soc','sci'];
-    var fUp=shuffle(fresh.filter(function(x){return x.c==='up';}));
-    var fOther=fresh.filter(function(x){return x.c!=='up';});
-    fOther.sort(function(a,b){return order.indexOf(a.c)-order.indexOf(b.c);});
-    fresh=fUp.slice(0,3).concat(fOther.slice(0,2),fOther.slice(2),fUp.slice(3)); // 새 단어 5개 중 3개는 도전 단어
+    fresh.sort(function(a,b){return order.indexOf(a.c)-order.indexOf(b.c);});
   } else fresh=shuffle(fresh);
   var learning=shuffle(pool.filter(function(x){var s=S.w[x.w];return s&&s.seen>0&&s.r<2&&!(s.wrong>0);}));
   var rest=shuffle(pool.filter(function(x){return known(x.w);}));
@@ -329,19 +302,16 @@ function start(list){
 }
 function ask(){
   var x=Q.list[Q.i], s=st(x.w);
-  // 난이도↑(12-07): 처음 보는 단어도 '뜻→단어'가 나올 수 있고, 한 번 본 단어는 '뜻 고르기'(가장 쉬움) 대신
-  // 뜻→단어·빈칸, 이미 아는 단어는 직접 써 보기(초성 힌트)까지.
-  var types;
-  if(s.seen===0)types=['mean','word'];
-  else if(s.r>=2)types=['word','type','type'].concat(fillable(x)?['fill']:[]);
-  else types=['word'].concat(fillable(x)?['fill','fill']:['mean']);
+  var types=['mean'];
+  if(s.seen>0){types.push('word');if(fillable(x))types.push('fill');}
   var t=types[Math.floor(Math.random()*types.length)];
   Q.t=t;Q.x=x;Q.done=false;
   $('qcount').textContent=(Q.i+1)+' / '+Q.list.length;
   $('qbar').style.width=Math.round(Q.i/Q.list.length*100)+'%';
-  $('fb').innerHTML=''; // 12-07: 한자 힌트 제거 — 한자 풀이는 답을 고른 뒤 해설에서만
-  // 헷갈리는 보기: 같은 분류 + 글자 수가 같은 단어 우선
-  var same=shuffle(W.filter(function(y){return y.w!==x.w&&y.c===x.c;})).sort(function(a,b){return Math.abs(a.w.length-x.w.length)-Math.abs(b.w.length-x.w.length);});
+  $('hint').hidden=true;$('fb').innerHTML='';
+  $('hintBtn').hidden=!x.h;
+  $('hint').textContent=x.h?(x.h+' — '+x.k):'';
+  var same=shuffle(W.filter(function(y){return y.w!==x.w&&y.c===x.c;}));
   var other=shuffle(W.filter(function(y){return y.w!==x.w&&y.c!==x.c;}));
   var distract=same.concat(other).slice(0,3);
   var opts=shuffle([x].concat(distract));
@@ -352,9 +322,6 @@ function ask(){
   }else if(t==='word'){
     $('qtype').textContent='이 뜻을 가진 단어는?';main.className='qmain sm';main.textContent=x.m;$('qsub').textContent='';
     renderOpts(opts,function(y){return y.w;});
-  }else if(t==='type'){
-    $('qtype').textContent='✍️ 직접 써 보기';main.className='qmain sm';main.textContent=x.m;$('qsub').textContent='';
-    renderType(x);
   }else{
     $('qtype').textContent='빈칸에 들어갈 단어는?';main.className='qmain sm';
     main.innerHTML=esc(x.e).replace(/\{(.+?)\}/,'<span class="blank">&nbsp;</span>');$('qsub').textContent='';
@@ -368,15 +335,6 @@ function renderOpts(opts,label){
     b.onclick=function(){answer(y,b);};b._w=y.w;box.appendChild(b);
   });
 }
-var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-function chosung(w){return w.split('').map(function(c){var n=c.charCodeAt(0)-0xAC00;return (n>=0&&n<11172)?CHO[Math.floor(n/588)]:c;}).join(' ');}
-function renderType(x){
-  var box=$('opts');box.innerHTML='<div class="cho">'+x.w.length+'글자</div>'+
-    '<div class="tin"><input id="tinp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 단어를 써요"><button id="tok">확인</button></div>';
-  var go=function(){var v=$('tinp').value.replace(/\s/g,'');if(!v)return;answer({w:v===x.w?x.w:'__'},null);};
-  $('tok').onclick=go;$('tinp').onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)go();};
-  setTimeout(function(){try{$('tinp').focus();}catch(e){}},50);
-}
 function answer(y,btn){
   if(Q.done)return;Q.done=true;
   var x=Q.x,s=st(x.w),ok=(y.w===x.w);
@@ -388,15 +346,12 @@ function answer(y,btn){
   if(S.days.indexOf(td)<0)S.days.push(td);
   if(S.days.length>400)S.days=S.days.slice(-400);
   save();
-  [].forEach.call($('opts').querySelectorAll('button,input'),function(b){b.disabled=true;if(b._w===x.w)b.classList.add('ok');});
-  if(!ok&&btn)btn.classList.add('no');
+  [].forEach.call($('opts').children,function(b){b.disabled=true;if(b._w===x.w)b.classList.add('ok');});
+  if(!ok)btn.classList.add('no');
   var praise=['정답! 👏','맞았어! 대단해 ⭐','완벽해! 🎉','좋아, 바로 그거야! 💯'];
   var fb='<div class="fb '+(ok?'ok':'no')+'"><div class="h">'+(ok?praise[Math.floor(Math.random()*praise.length)]:'아쉽다! 이번에 외우자 💪')+'</div>'+
     '<div class="w">'+esc(x.w)+(x.h?' <span class="hj">'+esc(x.h)+' · '+esc(x.k)+'</span>':'')+'</div>'+
-    '<div class="m">'+esc(x.m)+'</div><div class="ex">예) '+exHtml(x)+'</div>'+
-    (function(){if(ok)return '';var g=W.filter(function(z){return z.w===y.w;})[0];
-      return g?'<div class="ex" style="margin-top:8px">❌ 고른 답 <b>'+esc(g.w)+'</b>'+(g.h?' ('+esc(g.h)+')':'')+' 은(는) “'+esc(g.m)+'”이라는 뜻이야.</div>':'';})()+
-    '</div>'+
+    '<div class="m">'+esc(x.m)+'</div><div class="ex">예) '+exHtml(x)+'</div></div>'+
     '<button class="big-btn next" id="nextBtn">'+(Q.i+1<Q.list.length?'다음 문제 →':'결과 보기')+'</button>';
   $('fb').innerHTML=fb;
   $('nextBtn').onclick=next;
@@ -438,7 +393,7 @@ $('goList').onclick=function(){show('list');renderList();};
 $('listBack').onclick=function(){show('home');renderHome();};
 $('quit').onclick=function(){show('home');renderHome();};
 $('rHome').onclick=function(){show('home');renderHome();};
-
+$('hintBtn').onclick=function(){$('hint').hidden=false;};
 renderHome();
 })();
 </script>

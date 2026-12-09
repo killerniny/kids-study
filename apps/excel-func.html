@@ -8,18 +8,18 @@
 <script>window.kidsResult=function(t){try{if(window.parent!==window)parent.postMessage({type:"kids:result",text:String(t)},"*")}catch(e){}}</script>
 <style>
 /* VOICE: 시험 앞둔 중1 형 — 담백, 게임처럼 도장 모으기
-   IDEA: 엑셀 시트 그 자체 — 열 문자·행 번호가 있는 미니 표와 수식 입력줄(fx)
-   PICTURE: 미니 시트 + fx 입력줄이 화면의 주인공
-   COLOUR and TYPE: 엑셀 초록 #107c41 주색, 공부방 파랑 보조, 수식은 고정폭 글꼴
-   LAYOUT: 모바일 한 칼럼, 표는 가로 스크롤 */
-:root{--bg:#eef3ef;--card:#fff;--ink:#14231a;--soft:#5d6f63;--line:#d9e3dc;--xl:#107c41;--xl-soft:#e2f2e8;--blue:#2f6bff;--red:#c8352b;--red-soft:#fbe6e2;--gold:#d79b00;--shadow:0 6px 20px rgba(20,60,35,.10);color-scheme:light}
+   IDEA: 학교에서 배운 그대로 — 엑셀의 fx → 함수 마법사 → 함수 인수 창을 그대로 재현
+   PICTURE: 미니 시트 + 수식 입력줄 + 윈도우 대화상자
+   COLOUR and TYPE: 엑셀 초록 #107c41, 대화상자는 윈도우 회색, 수식은 고정폭
+   LAYOUT: 한 칼럼, 대화상자는 시트 아래에 붙어서 셀을 클릭해 범위를 넣을 수 있게 */
+:root{--bg:#eef3ef;--card:#fff;--ink:#14231a;--soft:#5d6f63;--line:#d9e3dc;--xl:#107c41;--xl-soft:#e2f2e8;--blue:#2f6bff;--red:#c8352b;--red-soft:#fbe6e2;--shadow:0 6px 20px rgba(20,60,35,.10);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1712;--card:#17231b;--ink:#e8f2eb;--soft:#9db3a4;--line:#2a3a2f;--xl:#3fbf78;--xl-soft:#173525;--blue:#6a9bff;--red:#f0685c;--red-soft:#3a201d;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0f1712;--card:#17231b;--ink:#e8f2eb;--soft:#9db3a4;--line:#2a3a2f;--xl:#3fbf78;--xl-soft:#173525;--blue:#6a9bff;--red:#f0685c;--red-soft:#3a201d;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
 h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.6px;line-height:1.15}
 .sub{color:var(--soft);font-size:14px;margin:4px 0 0}
 .hero{background:var(--xl);color:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
@@ -36,35 +36,79 @@ h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.6px;line-height:1.15
 .chip.ok{border-color:var(--xl);background:var(--xl-soft);color:var(--xl)}
 .chip.ok::after{content:" 🟢"}
 .card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.how{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.how span{background:var(--xl-soft);color:var(--xl);border-radius:8px;padding:3px 8px}
 .fname{font:900 24px ui-monospace,Consolas,monospace;color:var(--xl)}
-.form{font:700 15px ui-monospace,Consolas,monospace;background:var(--xl-soft);border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
 .tip{background:#fff6dc;color:#5c4300;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tip{background:#3a2f10;color:#f3dc9a}}
 :root[data-theme=dark] .tip{background:#3a2f10;color:#f3dc9a}
-.sheet{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;font-size:13px;white-space:nowrap;width:100%}
+/* 시트 */
+.sheet{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.sheet.sticky{position:sticky;top:0;z-index:3;box-shadow:var(--shadow)}
+table{border-collapse:collapse;font-size:13px;white-space:nowrap;width:100%;user-select:none}
 th,td{border:1px solid var(--line);padding:4px 7px}
 th{background:var(--xl-soft);color:var(--soft);font-weight:800;text-align:center}
+td[data-r]{cursor:cell}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 td.hd{font-weight:800;background:#f4f7f5;text-align:center}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) td.hd{background:#1d2b22}}
 :root[data-theme=dark] td.hd{background:#1d2b22}
 td.hi{outline:2px solid var(--blue);outline-offset:-2px}
+td.sel{background:rgba(47,107,255,.18)!important}
+td.ans{background:#fff3b0;color:#14231a;font-weight:800}
 .q{font-size:17px;font-weight:800;margin:12px 0 4px}
 .cell{display:inline-block;font:800 13px ui-monospace,Consolas,monospace;background:var(--blue);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
-.fx{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:4px 6px 4px 10px;background:var(--card);margin-top:10px}
-.fx b{font:italic 900 16px Georgia,serif;color:var(--soft)}
-.fx input{flex:1;border:0;background:none;color:var(--ink);font:700 16px ui-monospace,Consolas,monospace;min-height:44px;outline:none}
+/* 수식 입력줄 */
+.fbar{display:flex;align-items:stretch;border:1px solid #b9c4bd;background:var(--card);margin-top:10px;border-radius:4px;overflow:hidden}
+.fbar .nm{width:56px;flex:none;border-right:1px solid #b9c4bd;font:700 14px ui-monospace,Consolas,monospace;display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.fbar .fxb{flex:none;width:48px;font:italic 900 17px Georgia,serif;color:var(--xl);border-right:1px solid #b9c4bd;background:var(--xl-soft)}
+.fbar .fxb:hover{background:#cdebd8}
+.fbar input{flex:1;border:0;background:none;color:var(--ink);font:700 15px ui-monospace,Consolas,monospace;min-height:44px;padding:0 10px;outline:none}
+.hint{font-size:13px;color:var(--soft);margin-top:4px}
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{min-height:46px;padding:0 18px;border-radius:12px;font-weight:900;background:var(--xl);color:#fff}
 .btn.ghost{background:var(--xl-soft);color:var(--xl)}
+.btn:disabled{opacity:.5;cursor:default}
 .fb{margin-top:12px;border-radius:12px;padding:12px;font-size:15px}
 .fb.good{background:var(--xl-soft)}.fb.bad{background:var(--red-soft)}
 .fb code{font:700 15px ui-monospace,Consolas,monospace;word-break:break-all}
 .timer{font:900 18px ui-monospace,Consolas,monospace;color:var(--xl)}
 .result{text-align:center;font-size:40px;font-weight:900;color:var(--xl);margin:6px 0}
-.list{margin:8px 0 0;padding-left:20px}.list li{margin:6px 0}
 .note{color:var(--soft);font-size:13px;margin-top:18px}
+/* 윈도우 대화상자 (어두운 모드에서도 윈도우처럼 밝게) */
+.dlg{margin-top:10px;background:#f3f3f3;color:#1b1b1b;border:1px solid #9a9a9a;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.25);font:14px/1.45 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color-scheme:light;overflow:hidden}
+.dlg .tb{display:flex;align-items:center;justify-content:space-between;background:#e4f2ea;padding:8px 6px 8px 14px;font-size:14px}
+.dlg .tb button{width:34px;height:28px;font-size:16px;border-radius:4px}.dlg .tb button:hover{background:#d0d0d0}
+.dlg .bd{padding:12px 14px}
+.dlg label.l{display:block;margin:2px 0 4px}
+.dlg u{text-decoration:underline}
+.srow{display:flex;gap:8px}
+.srow input{flex:1;height:34px;border:1px solid #8a8a8a;background:#fff;color:#1b1b1b;padding:0 8px;font:inherit}
+.wbtn{height:32px;min-width:84px;padding:0 12px;background:#fdfdfd;border:1px solid #adadad;border-radius:4px;color:#1b1b1b}
+.wbtn:hover{background:#e5f1fb;border-color:#0078d4}
+.wbtn.pri{border:2px solid #0078d4}
+.crow{display:flex;align-items:center;gap:8px;margin:10px 0}
+.crow select{flex:1;height:32px;border:1px solid #8a8a8a;background:#fff;color:#1b1b1b;font:inherit}
+.flist{height:150px;overflow-y:auto;border:1px solid #8a8a8a;background:#fff;font:14px 'Segoe UI',Consolas,sans-serif}
+.flist div{padding:1px 6px;cursor:default}
+.flist div.on{background:#0078d4;color:#fff}
+.fsig{font-weight:700;margin-top:8px;font-family:'Segoe UI',Consolas,sans-serif;word-break:break-all}
+.fdesc{min-height:40px}
+.dfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dcdcdc;margin-top:12px;padding-top:10px}
+.dfoot a{color:#0063b1;font-size:13px}
+.argbox{border:1px solid #cfcfcf;background:#f7f7f7;padding:10px 12px;border-radius:2px}
+.argbox legend,.argbox .fnt{font-size:13px;margin-bottom:6px}
+.arow{display:grid;grid-template-columns:118px minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;margin:5px 0}
+.arow .an{text-align:right;font-family:'Segoe UI',Consolas,sans-serif;overflow:hidden;text-overflow:ellipsis}
+.arow .an.req{font-weight:700}
+.arow input{height:30px;border:1px solid #8a8a8a;background:#fff;color:#1b1b1b;padding:0 6px;font:14px Consolas,monospace}
+.arow input:focus{outline:2px solid #0078d4;outline-offset:-1px}
+.arow .ar{height:30px;border:1px solid #8a8a8a;background:#fff;font-size:13px;border-radius:2px;color:#333}
+.arow .av{color:#555;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Consolas,monospace}
+.adesc{margin-top:10px;font-size:13px}
+.adesc b{font-family:'Segoe UI',Consolas,sans-serif}
+.static .arow input{background:#fff}
+@media (max-width:520px){.arow{grid-template-columns:96px minmax(0,1fr)}.arow .ar,.arow .av{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -72,18 +116,18 @@ td.hi{outline:2px solid var(--blue);outline-offset:-2px}
 <div class="wrap">
   <div class="hero">
     <h1>📗 엑셀 함수 도장깨기</h1>
-    <p class="sub">ITQ 엑셀 제1작업에 나오는 함수 · 2번 연속 맞히면 도장 🟢</p>
+    <p class="sub">학교에서 배운 대로 fx → 함수 마법사 → 함수 인수 · 2번 연속 맞히면 도장 🟢</p>
     <div class="prog"><span id="pN">0 / 0</span><div class="bar"><i id="pBar" style="width:0"></i></div></div>
   </div>
   <div class="modes" role="group" aria-label="모드">
-    <button class="mode" data-mode="cards" aria-pressed="true">📇 함수 카드<small>형식·예시</small></button>
-    <button class="mode" data-mode="practice" aria-pressed="false">⌨️ 직접 써보기<small>10문제씩</small></button>
+    <button class="mode" data-mode="cards" aria-pressed="true">📇 함수 카드<small>인수 칸 보기</small></button>
+    <button class="mode" data-mode="practice" aria-pressed="false">🧙 마법사 연습<small>10문제씩</small></button>
     <button class="mode" data-mode="exam" aria-pressed="false">⏱️ 실전 6문제<small>시간 재기</small></button>
   </div>
   <section id="vCards"></section>
   <section id="vPractice" hidden></section>
   <section id="vExam" hidden></section>
-  <p class="note">※ 이 앱은 함수 문법 연습용이에요. 조건부 서식·차트·필터는 실제 엑셀에서 연습하세요.</p>
+  <p class="note">※ 함수 문법 연습용이에요. 조건부 서식·차트·필터는 실제 엑셀에서 연습하세요.</p>
 </div>
 <script>
 {
@@ -98,38 +142,90 @@ const ROWS=[
  ['B-405','스마트밴드','웨어러블','2024-09-15',45000,128,3.9],
  ['C-206','충전케이블','액세서리','2025-05-28',12000,415,4.4]
 ];
+const CELL={};HEAD.forEach((h,i)=>CELL[COLS[i]+4]=h);ROWS.forEach((r,ri)=>r.forEach((v,i)=>CELL[COLS[i]+(ri+5)]=v));CELL.G13='상품명';CELL.H13='스마트밴드';
+
+/* ---------- 함수 마법사 목록: [범주, 설명, 인수[[이름,설명,선택]], 늘어나는 인수 이름] ---------- */
+const W={
+ IF:['논리','논리 검사를 수행하여 TRUE나 FALSE에 해당하는 값을 반환합니다.',[['Logical_test','TRUE나 FALSE로 판정될 값이나 식입니다.'],['Value_if_true','Logical_test가 TRUE일 때 돌려주는 값입니다.'],['Value_if_false','Logical_test가 FALSE일 때 돌려주는 값입니다.']]],
+ AND:['논리','인수가 모두 TRUE이면 TRUE를 반환합니다.',[['Logical1','검사할 조건입니다. 255개까지 지정할 수 있습니다.']],'Logical'],
+ OR:['논리','하나 이상의 인수가 TRUE이면 TRUE를 반환합니다.',[['Logical1','검사할 조건입니다. 255개까지 지정할 수 있습니다.']],'Logical'],
+ NOT:['논리','TRUE는 FALSE로, FALSE는 TRUE로 바꿉니다.',[['Logical','TRUE나 FALSE로 판정될 값이나 식입니다.']]],
+ 'RANK.EQ':['통계','수 목록 내에서 지정한 수의 크기 순위를 구합니다.',[['Number','순위를 구하려는 수입니다.'],['Ref','수 목록의 배열 또는 참조입니다.'],['Order','순위를 정할 방법입니다. 0이나 생략=내림차순(큰 값이 1위), 0이 아닌 값=오름차순.',1]]],
+ LARGE:['통계','데이터 집합에서 k번째로 큰 값을 구합니다.',[['Array','k번째로 큰 값을 찾을 배열 또는 범위입니다.'],['K','몇 번째로 큰 값인지 나타내는 수입니다.']]],
+ SMALL:['통계','데이터 집합에서 k번째로 작은 값을 구합니다.',[['Array','k번째로 작은 값을 찾을 배열 또는 범위입니다.'],['K','몇 번째로 작은 값인지 나타내는 수입니다.']]],
+ MAX:['통계','최대값을 구합니다.',[['Number1','최대값을 구하려는 수입니다. 255개까지 지정할 수 있습니다.']],'Number'],
+ MIN:['통계','최소값을 구합니다.',[['Number1','최소값을 구하려는 수입니다. 255개까지 지정할 수 있습니다.']],'Number'],
+ MEDIAN:['통계','주어진 수들의 중간값을 구합니다.',[['Number1','중간값을 구하려는 수입니다.']],'Number'],
+ AVERAGE:['통계','인수들의 평균을 구합니다. 인수는 숫자나 이름, 배열, 숫자가 들어 있는 참조 등이 될 수 있습니다.',[['Number1','평균을 구하고자 하는 값들로서 255개까지 지정할 수 있습니다.']],'Number'],
+ COUNT:['통계','범위에서 숫자가 포함된 셀의 개수를 구합니다.',[['Value1','개수를 셀 값입니다.']],'Value'],
+ COUNTA:['통계','범위에서 비어 있지 않은 셀의 개수를 구합니다.',[['Value1','개수를 셀 값입니다.']],'Value'],
+ COUNTIF:['통계','지정한 범위 내에서 조건에 맞는 셀의 개수를 구합니다.',[['Range','조건에 맞는 셀의 개수를 구하려는 셀 범위입니다.'],['Criteria','숫자, 식, 텍스트 형태의 조건입니다. 예: 32, ">32", "음향"']]],
+ AVERAGEIF:['통계','주어진 조건에 맞는 셀의 평균을 구합니다.',[['Range','조건을 적용할 셀 범위입니다.'],['Criteria','평균을 구할 셀을 정하는 조건입니다.'],['Average_range','평균을 구할 실제 셀입니다. 생략하면 Range를 사용합니다.',1]]],
+ SUM:['수학/삼각','인수들의 합을 구합니다.',[['Number1','합계를 구하려는 값들입니다. 255개까지 지정할 수 있습니다.']],'Number'],
+ SUMIF:['수학/삼각','주어진 조건에 의해 지정된 셀들의 합을 구합니다.',[['Range','조건에 맞는지를 검사할 셀 범위입니다.'],['Criteria','더할 셀의 조건을 지정하는 수, 식 또는 텍스트입니다.'],['Sum_range','합을 구할 실제 셀입니다. 생략하면 Range를 사용합니다.',1]]],
+ SUMPRODUCT:['수학/삼각','배열 또는 범위의 대응되는 값끼리 곱해서 그 합을 구합니다.',[['Array1','곱하고 더할 첫 번째 배열입니다.'],['Array2','두 번째 배열입니다.',1]],'Array',2],
+ ROUND:['수학/삼각','수를 지정한 자릿수로 반올림합니다.',[['Number','반올림할 수입니다.'],['Num_digits','소수점 아래 자릿수입니다. 음수면 소수점 왼쪽(정수 부분)에서 반올림합니다.']]],
+ ROUNDUP:['수학/삼각','0에서 멀어지도록 수를 올림합니다.',[['Number','올림할 수입니다.'],['Num_digits','올림할 자릿수입니다. 음수면 소수점 왼쪽에서 올림합니다.']]],
+ ROUNDDOWN:['수학/삼각','0에 가까워지도록 수를 내림합니다.',[['Number','내림할 수입니다.'],['Num_digits','내림할 자릿수입니다.']]],
+ INT:['수학/삼각','소수점 아래를 버리고 가장 가까운 정수로 내림합니다.',[['Number','정수로 내림할 실수입니다.']]],
+ MOD:['수학/삼각','나눗셈의 나머지를 구합니다.',[['Number','나머지를 구하려는 수입니다.'],['Divisor','나누는 수입니다.']]],
+ SIN:['수학/삼각','각도의 사인 값을 구합니다.',[['Number','사인 값을 구할 각도(라디안)입니다.']]],
+ DSUM:['데이터베이스','지정한 조건에 맞는 데이터베이스의 필드 값들의 합을 구합니다.',[['Database','데이터베이스나 목록으로 지정할 셀 범위입니다. 제목 행을 포함합니다.'],['Field','열 이름(제목 셀)이나 몇 번째 열인지 나타내는 숫자입니다.'],['Criteria','찾을 조건이 있는 셀 범위입니다. 열 제목과 조건 셀을 함께 지정합니다.']]],
+ DAVERAGE:['데이터베이스','지정한 조건에 맞는 데이터베이스의 필드 값들의 평균을 구합니다.',[['Database','데이터베이스나 목록으로 지정할 셀 범위입니다. 제목 행을 포함합니다.'],['Field','열 이름(제목 셀)이나 몇 번째 열인지 나타내는 숫자입니다.'],['Criteria','찾을 조건이 있는 셀 범위입니다.']]],
+ DMAX:['데이터베이스','지정한 조건에 맞는 데이터베이스의 필드 값 중 최대값을 구합니다.',[['Database','데이터베이스나 목록으로 지정할 셀 범위입니다.'],['Field','열 이름이나 몇 번째 열인지 나타내는 숫자입니다.'],['Criteria','찾을 조건이 있는 셀 범위입니다.']]],
+ DMIN:['데이터베이스','지정한 조건에 맞는 데이터베이스의 필드 값 중 최소값을 구합니다.',[['Database','데이터베이스나 목록으로 지정할 셀 범위입니다.'],['Field','열 이름이나 몇 번째 열인지 나타내는 숫자입니다.'],['Criteria','찾을 조건이 있는 셀 범위입니다.']]],
+ DCOUNT:['데이터베이스','조건에 맞는 데이터베이스의 필드에서 숫자가 들어 있는 셀의 개수를 구합니다.',[['Database','데이터베이스나 목록으로 지정할 셀 범위입니다.'],['Field','열 이름이나 몇 번째 열인지 나타내는 숫자입니다.'],['Criteria','찾을 조건이 있는 셀 범위입니다.']]],
+ VLOOKUP:['찾기/참조 영역','배열의 첫 열에서 값을 검색하여, 지정한 열의 같은 행에서 데이터를 돌려줍니다.',[['Lookup_value','표의 첫 열에서 찾으려는 값입니다.'],['Table_array','데이터를 검색하고 추출하려는 표입니다.'],['Col_index_num','값을 추출할 Table_array의 열 번호입니다. 첫 열이 1입니다.'],['Range_lookup','정확히 일치하는 것을 찾으려면 FALSE(0), 비슷하게 일치하는 것을 찾으려면 TRUE(1)나 생략합니다.',1]]],
+ HLOOKUP:['찾기/참조 영역','배열의 첫 행에서 값을 검색하여, 지정한 행의 같은 열에서 데이터를 돌려줍니다.',[['Lookup_value','표의 첫 행에서 찾으려는 값입니다.'],['Table_array','데이터를 검색하고 추출하려는 표입니다.'],['Row_index_num','값을 추출할 행 번호입니다.'],['Range_lookup','정확히 일치=FALSE(0)',1]]],
+ INDEX:['찾기/참조 영역','표나 범위 내에서 값이나 참조 영역을 구합니다.',[['Array','배열 또는 셀 범위입니다.'],['Row_num','값을 돌려줄 행 번호입니다.'],['Column_num','값을 돌려줄 열 번호입니다.',1]]],
+ MATCH:['찾기/참조 영역','배열에서 지정된 순서상의 지정된 값에 일치하는 항목의 상대 위치 값을 찾습니다.',[['Lookup_value','배열에서 찾으려는 값입니다.'],['Lookup_array','찾을 셀 범위입니다.'],['Match_type','정확히 일치하는 값을 찾으려면 0입니다.',1]]],
+ CHOOSE:['찾기/참조 영역','인수 목록 중에서 하나를 고릅니다.',[['Index_num','몇 번째 값을 고를지 나타내는 1~254 사이의 수입니다.'],['Value1','고를 값들입니다.']],'Value'],
+ HYPERLINK:['찾기/참조 영역','하드 드라이브나 인터넷에 있는 문서로 이동하는 바로 가기를 만듭니다.',[['Link_location','열려는 문서의 경로입니다.'],['Friendly_name','셀에 표시할 텍스트입니다.',1]]],
+ LEFT:['텍스트','텍스트 문자열의 시작 지점부터 지정한 수만큼의 문자를 반환합니다.',[['Text','추출하려는 문자가 들어 있는 문자열입니다.'],['Num_chars','왼쪽에서부터 추출할 문자 수입니다.',1]]],
+ RIGHT:['텍스트','텍스트 문자열의 끝 지점부터 지정한 수만큼의 문자를 반환합니다.',[['Text','추출하려는 문자가 들어 있는 문자열입니다.'],['Num_chars','오른쪽에서부터 추출할 문자 수입니다.',1]]],
+ MID:['텍스트','문자열의 지정 위치에서부터 지정한 개수의 문자를 돌려줍니다.',[['Text','문자를 추출할 문자열입니다.'],['Start_num','추출할 첫 문자의 위치입니다. 첫 문자가 1입니다.'],['Num_chars','추출할 문자 수입니다.']]],
+ REPT:['텍스트','텍스트를 지정한 횟수만큼 반복합니다.',[['Text','반복할 텍스트입니다.'],['Number_times','반복할 횟수입니다.']]],
+ YEAR:['날짜/시간','날짜의 연도를 구합니다.',[['Serial_number','날짜입니다.']]],
+ MONTH:['날짜/시간','날짜의 월(1~12)을 구합니다.',[['Serial_number','날짜입니다.']]],
+ DAY:['날짜/시간','날짜의 일(1~31)을 구합니다.',[['Serial_number','날짜입니다.']]],
+ WEEKDAY:['날짜/시간','날짜에 해당하는 요일을 1부터 7까지의 수로 구합니다.',[['Serial_number','날짜입니다.'],['Return_type','1이나 생략=일요일(1)~토요일(7), 2=월요일(1)~일요일(7)',1]]]
+};
+const CATS=['최근에 사용한 함수','모두','날짜/시간','수학/삼각','통계','찾기/참조 영역','데이터베이스','텍스트','논리'];
+let recent=['SUM','AVERAGE','IF','HYPERLINK','COUNT','MAX','SIN'];
+function sig(n){const w=W[n],a=w[2].map(x=>x[0].toLowerCase());if(w[3])a.push('...');return n+'('+a.join(',')+')';}
+
 /* ---------- 함수 카드 ---------- */
 const FN=[
- {g:'논리',n:'IF',f:'=IF(조건, 참일 때, 거짓일 때)',d:'조건이 맞으면 앞의 값, 아니면 뒤의 값을 보여줘요.',t:'글자는 "큰따옴표"로 감싸요. 빈칸은 "" (따옴표 두 개).'},
- {g:'논리',n:'AND',f:'=AND(조건1, 조건2)',d:'조건이 모두 맞아야 TRUE. 보통 IF 안에 넣어 써요.',t:'=IF(AND(H5>=4,G5>=100),"추천","")'},
- {g:'논리',n:'OR',f:'=OR(조건1, 조건2)',d:'조건 중 하나만 맞아도 TRUE.',t:'D8="음향" 처럼 글자 비교도 따옴표!'},
- {g:'순위·통계',n:'RANK.EQ',f:'=RANK.EQ(내 값, 전체 범위, [0])',d:'전체 범위에서 내 값이 몇 등인지. 0 또는 생략=큰 값이 1등, 1=작은 값이 1등.',t:'범위는 $로 고정! $G$5:$G$10 — 아래로 복사해도 범위가 안 움직여요. "위"를 붙이려면 &"위"'},
- {g:'순위·통계',n:'LARGE',f:'=LARGE(범위, k)',d:'k번째로 큰 값.',t:'두 번째로 큰 값 → k=2'},
- {g:'순위·통계',n:'SMALL',f:'=SMALL(범위, k)',d:'k번째로 작은 값.',t:'LARGE와 헷갈리지 않기: SMALL=작은 쪽부터'},
- {g:'순위·통계',n:'MAX',f:'=MAX(범위)',d:'가장 큰 값. MIN은 가장 작은 값.',t:'=MIN(H5:H10) 도 같은 모양'},
- {g:'순위·통계',n:'MEDIAN',f:'=MEDIAN(범위)',d:'크기 순으로 세웠을 때 가운데 값(중앙값). 개수가 짝수면 가운데 두 값의 평균.',t:'평균(AVERAGE)과 다를 수 있어요'},
- {g:'순위·통계',n:'COUNTIF',f:'=COUNTIF(범위, 조건)',d:'조건에 맞는 칸의 개수.',t:'비교 조건은 따옴표 안에: ">=200". 뒤에 "개" 붙이기: &"개"'},
- {g:'순위·통계',n:'SUMIF',f:'=SUMIF(조건 범위, 조건, 더할 범위)',d:'조건에 맞는 줄만 골라 더해요.',t:'순서: 어디서 찾고 → 무엇을 → 무엇을 더할지'},
- {g:'순위·통계',n:'AVERAGEIF',f:'=AVERAGEIF(조건 범위, 조건, 평균 낼 범위)',d:'조건에 맞는 줄만 골라 평균.',t:'SUMIF와 인수 순서가 같아요'},
- {g:'순위·통계',n:'SUMPRODUCT',f:'=SUMPRODUCT(범위1, 범위2)',d:'같은 줄끼리 곱한 뒤 모두 더해요. (가격×판매량의 합 = 총매출)',t:'두 범위의 칸 수가 같아야 해요'},
- {g:'데이터베이스',n:'DSUM',f:'=DSUM(표 전체, 열, 조건 범위)',d:'표에서 조건에 맞는 줄의 특정 열을 더해요. DAVERAGE=평균, DMAX=최대.',t:'표 전체는 제목 줄(4행)부터! 열은 제목 칸(G4) 또는 번호(6). 조건 범위는 제목+값 (D4:D5)'},
- {g:'데이터베이스',n:'DAVERAGE',f:'=DAVERAGE(표 전체, 열, 조건 범위)',d:'조건에 맞는 줄의 특정 열 평균.',t:'열 번호는 표의 첫 열(B)이 1번: B1 C2 D3 E4 F5 G6 H7'},
- {g:'데이터베이스',n:'DMAX',f:'=DMAX(표 전체, 열, 조건 범위)',d:'조건에 맞는 줄 중 가장 큰 값.',t:'DMIN은 가장 작은 값'},
- {g:'찾기',n:'VLOOKUP',f:'=VLOOKUP(찾을 값, 표 범위, 열 번호, 0)',d:'표의 첫 열에서 찾을 값을 찾아, 같은 줄의 열 번호 칸 값을 가져와요.',t:'찾을 값은 표 범위의 맨 왼쪽 열에 있어야 해요. 마지막 0(=FALSE)은 "정확히 같은 것"'},
- {g:'찾기',n:'INDEX',f:'=INDEX(가져올 범위, 몇 번째)',d:'범위에서 몇 번째 값을 꺼내요. MATCH와 짝꿍.',t:'=INDEX(G5:G10, MATCH(H13, C5:C10, 0))'},
- {g:'찾기',n:'MATCH',f:'=MATCH(찾을 값, 찾을 범위, 0)',d:'찾을 값이 범위에서 몇 번째에 있는지.',t:'마지막 0 잊지 않기 (정확히 일치)'},
- {g:'찾기',n:'CHOOSE',f:'=CHOOSE(번호, 1일 때, 2일 때, …)',d:'번호에 맞는 값을 골라요.',t:'MID·WEEKDAY와 자주 같이 나와요'},
- {g:'글자',n:'LEFT',f:'=LEFT(글자, 개수)',d:'왼쪽에서 개수만큼. RIGHT는 오른쪽에서.',t:'=LEFT(B8,1) → "C"'},
- {g:'글자',n:'RIGHT',f:'=RIGHT(글자, 개수)',d:'오른쪽에서 개수만큼.',t:'결과는 글자예요: "05"'},
- {g:'글자',n:'MID',f:'=MID(글자, 시작 위치, 개수)',d:'가운데에서 시작 위치부터 개수만큼.',t:'A-101 → 1번째 A, 2번째 -, 3번째 1'},
- {g:'글자',n:'REPT',f:'=REPT("★", 횟수)',d:'글자를 횟수만큼 반복.',t:'횟수가 소수면 INT로 정수로: REPT("★",INT(H5))'},
- {g:'글자',n:'&',f:'=값 & "글자"',d:'결과 뒤에 글자를 붙여요.',t:'=YEAR(E5)&"년" → 2025년'},
- {g:'날짜',n:'YEAR',f:'=YEAR(날짜)',d:'연도만. MONTH=월, DAY=일.',t:'=MONTH(E6)&"월"'},
- {g:'날짜',n:'WEEKDAY',f:'=WEEKDAY(날짜, 2)',d:'요일 번호. 2를 넣으면 월=1 … 일=7, 생략하면 일=1 … 토=7.',t:'요일 이름은 CHOOSE와 함께'},
- {g:'수학',n:'ROUND',f:'=ROUND(수, 자릿수)',d:'반올림. 자릿수 0=정수, 1=소수 첫째, -1=십의 자리, -3=천의 자리.',t:'ROUNDUP=올림, ROUNDDOWN=내림 (모양 같음)'},
- {g:'수학',n:'ROUNDUP',f:'=ROUNDUP(수, 자릿수)',d:'무조건 올림.',t:'97,900 → 천의 자리 올림 → 98,000'},
- {g:'수학',n:'INT',f:'=INT(수)',d:'소수점 아래를 버리고 정수만.',t:'152÷12=12.66… → 12'},
- {g:'수학',n:'MOD',f:'=MOD(수, 나눌 수)',d:'나눈 나머지.',t:'=MOD(152,12) → 8'}
+ {g:'논리',n:'IF',t:'글자는 "따옴표"로 감싸요. 인수 칸에 그냥 인기 라고 써도 엑셀이 "인기"로 바꿔줘요. 빈칸은 "" (따옴표 두 개).'},
+ {g:'논리',n:'AND',t:'보통 IF의 Logical_test 칸 안에 AND(조건1,조건2) 라고 직접 써요.'},
+ {g:'논리',n:'OR',t:'IF의 Logical_test 칸에 OR(D8="음향",D8="웨어러블") 처럼.'},
+ {g:'통계',n:'RANK.EQ',t:'Ref 칸에서 범위를 잡고 F4 키! → $G$5:$G$10 (아래로 복사해도 안 움직여요). "위"를 붙이려면 확인 후 수식 입력줄 끝에 &"위"'},
+ {g:'통계',n:'LARGE',t:'두 번째로 큰 값 → K 칸에 2'},
+ {g:'통계',n:'SMALL',t:'SMALL=작은 쪽부터. K 칸에 몇 번째인지'},
+ {g:'통계',n:'MAX',t:'MIN도 같은 모양(Number1 칸에 범위)'},
+ {g:'통계',n:'MEDIAN',t:'평균(AVERAGE)과 다를 수 있어요'},
+ {g:'통계',n:'COUNTIF',t:'Criteria 칸에 >=200 이라고 쓰면 엑셀이 ">=200"으로 바꿔줘요. "개"는 확인 후 수식 입력줄 끝에 &"개"'},
+ {g:'수학/삼각',n:'SUMIF',t:'Range(어디서 찾고) → Criteria(무엇을) → Sum_range(무엇을 더할지)'},
+ {g:'통계',n:'AVERAGEIF',t:'SUMIF와 칸 순서가 같아요'},
+ {g:'수학/삼각',n:'SUMPRODUCT',t:'두 범위의 칸 수가 같아야 해요'},
+ {g:'데이터베이스',n:'DSUM',t:'Database는 제목 줄(4행)부터! Field는 제목 셀(G4)을 클릭하거나 번호(6). Criteria는 제목+값 두 칸 (D4:D5)'},
+ {g:'데이터베이스',n:'DAVERAGE',t:'Field 번호는 표의 첫 열(B)이 1번: B1 C2 D3 E4 F5 G6 H7'},
+ {g:'데이터베이스',n:'DMAX',t:'DMIN은 가장 작은 값'},
+ {g:'찾기/참조 영역',n:'VLOOKUP',t:'Table_array의 맨 왼쪽 열에 찾을 값이 있어야 해요. Range_lookup 칸에 0 (정확히 일치)'},
+ {g:'찾기/참조 영역',n:'INDEX',t:'Row_num 칸에 MATCH(H13,C5:C10,0) 를 직접 써요'},
+ {g:'찾기/참조 영역',n:'MATCH',t:'Match_type 칸에 0 잊지 않기'},
+ {g:'찾기/참조 영역',n:'CHOOSE',t:'Index_num 칸에 MID(…)나 WEEKDAY(…)를 직접 써요. Value 칸은 쓰는 만큼 늘어나요'},
+ {g:'텍스트',n:'LEFT',t:'=LEFT(B8,1) → "C"'},
+ {g:'텍스트',n:'RIGHT',t:'결과는 글자예요: "05"'},
+ {g:'텍스트',n:'MID',t:'A-101 → 1번째 A, 2번째 -, 3번째 1'},
+ {g:'텍스트',n:'REPT',t:'Number_times 칸에 INT(H5)처럼 정수로'},
+ {g:'텍스트',n:'&',t:'함수 마법사로 넣은 뒤 수식 입력줄 맨 끝을 클릭해서 &"년" 처럼 덧붙여요.'},
+ {g:'날짜/시간',n:'YEAR',t:'MONTH=월, DAY=일. 모두 Serial_number 칸 하나'},
+ {g:'날짜/시간',n:'WEEKDAY',t:'Return_type 칸에 2 → 월요일이 1'},
+ {g:'수학/삼각',n:'ROUND',t:'Num_digits: 0=정수, 1=소수 첫째, -1=십의 자리, -3=천의 자리'},
+ {g:'수학/삼각',n:'ROUNDUP',t:'97,900 → 천의 자리 올림(-3) → 98,000'},
+ {g:'수학/삼각',n:'INT',t:'152÷12=12.66… → 12'},
+ {g:'수학/삼각',n:'MOD',t:'=MOD(152,12) → 8'}
 ];
 /* ---------- 문제 (정답은 위 표 기준으로 계산) ---------- */
 const QS=[
@@ -166,7 +262,7 @@ const QS=[
  {id:31,fn:['MOD'],c:'I5',hi:'G5',q:'판매량을 12개씩 박스에 담고 남는 개수',a:['=MOD(G5,12)'],r:'8'}
 ];
 
-/* ---------- 채점 ---------- */
+/* ---------- 수식 다루기 ---------- */
 function norm(s){
   s=String(s||'').trim().replace(/[“”＂]/g,'"').replace(/[‘’]/g,"'").replace(/，/g,',').replace(/＝/g,'=');
   if(s&&s[0]!=='=')s='='+s;
@@ -181,11 +277,65 @@ function check(q,input){
   const okLoose=q.a.some(a=>noD(norm(a))===noD(u));
   if(q.abs){
     if(okLoose&&/\$?[A-Z]+\$\d+:\$?[A-Z]+\$\d+/.test(u))return {ok:true};
-    if(okLoose)return {ok:false,why:'거의 맞았어요! 순위 범위에 $가 빠졌어요. 아래로 복사하면 범위가 밀려요 → $G$5:$G$10'};
+    if(okLoose)return {ok:false,why:'거의 맞았어요! 순위 범위에 $가 빠졌어요. Ref 칸에서 범위를 잡고 F4 → $G$5:$G$10'};
   }else if(okExact||okLoose)return {ok:true};
-  if(!u.startsWith('=')||(u.match(/\(/g)||[]).length!==(u.match(/\)/g)||[]).length)return {ok:false,why:'괄호 ( ) 개수가 맞지 않아요.'};
+  if((u.match(/\(/g)||[]).length!==(u.match(/\)/g)||[]).length)return {ok:false,why:'괄호 ( ) 개수가 맞지 않아요.'};
   if((u.match(/"/g)||[]).length%2)return {ok:false,why:'따옴표 " 가 짝이 안 맞아요.'};
-  return {ok:false,why:''};
+  return {ok:false,why:argHint(q,u)};
+}
+/* 바깥 함수 하나를 인수로 나누기: =FN(a,b)뒤 → {fn,args,tail} */
+function splitCall(u){
+  const m=/^=([A-Z][A-Z0-9.]*)\(/.exec(u);if(!m)return null;
+  let d=0,q=false,cur='',args=[],i=m[0].length;
+  for(;i<u.length;i++){const ch=u[i];
+    if(ch==='"'){q=!q;cur+=ch;continue;} if(q){cur+=ch;continue;}
+    if(ch==='('){d++;cur+=ch;continue;}
+    if(ch===')'){if(d===0)break;d--;cur+=ch;continue;}
+    if(ch===','&&d===0){args.push(cur);cur='';continue;} cur+=ch;}
+  args.push(cur);return {fn:m[1],args,tail:u.slice(i+1)};
+}
+function argHint(q,u){
+  const me=splitCall(u);if(!me)return '';
+  const cands=q.a.map(a=>splitCall(norm(a))).filter(Boolean);
+  const same=cands.filter(c=>c.fn===me.fn);
+  if(!same.length)return '함수 선택이 달라요. 이 문제는 '+cands[0].fn+' 함수로 시작해요.';
+  let best=same[0],bs=-1;same.forEach(c=>{let s=0;c.args.forEach((a,i)=>{if(noD(a)===noD(me.args[i]||''))s++;});if(s>bs){bs=s;best=c;}});
+  for(let i=0;i<Math.max(best.args.length,me.args.length);i++){
+    const want=best.args[i]||'',got=me.args[i]||'';
+    if(noD(want)!==noD(got)){const nm=W[me.fn]?(namesFor(me.fn,i+1)[i]||['인수'+(i+1)])[0]:'인수'+(i+1);
+      return '<b>'+esc(nm)+'</b> 칸이 달라요: 내가 쓴 <code>'+esc(got||'(빈칸)')+'</code> → 정답 <code>'+esc(want||'(빈칸)')+'</code>';}
+  }
+  if(best.tail!==me.tail)return '함수는 맞았어요! 수식 입력줄 끝에 <code>'+esc(best.tail||'(아무것도 안 붙임)')+'</code> 를 '+(best.tail?'덧붙여야 해요.':'빼야 해요.');
+  return '';
+}
+/* 엑셀처럼 인수 칸의 글자를 자동으로 "따옴표" 처리 */
+const TOK=/\s*("(?:[^"]|"")*"|[A-Z][A-Z0-9.]*\(|\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?|\d+(?:\.\d+)?%?|TRUE|FALSE|<=|>=|<>|[-+*/&=<>^(),:])\s*/iy;
+function isExpr(s){
+  let i=0,first=null;TOK.lastIndex=0;
+  while(i<s.length){TOK.lastIndex=i;const m=TOK.exec(s);if(!m)return false;if(first===null)first=m[1];i=TOK.lastIndex;}
+  return !(first&&/^[*/&=<>^),:]|^<=|^>=|^<>/.test(first));
+}
+function autoQuote(v){const t=v.trim();if(!t||isExpr(t))return v;return '"'+t.replace(/"/g,'""')+'"';}
+function preview(v){
+  const t=v.trim();if(!t)return '';
+  let m=/^\$?([A-H])\$?(\d+)$/i.exec(t);if(m){const x=CELL[m[1].toUpperCase()+m[2]];return x===undefined?'0':(typeof x==='number'?String(x):'"'+x+'"');}
+  m=/^\$?([A-H])\$?(\d+):\$?([A-H])\$?(\d+)$/i.exec(t);
+  if(m){const c1=m[1].toUpperCase().charCodeAt(0),c2=m[3].toUpperCase().charCodeAt(0),r1=+m[2],r2=+m[4],v=[];
+    for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){const x=CELL[String.fromCharCode(c)+r];v.push(x===undefined?'0':typeof x==='number'?x:'"'+x+'"');}
+    return '{'+v.join(';')+'}';}
+  if(/^-?\d+(\.\d+)?$/.test(t)||/^"(?:[^"]|"")*"$/.test(t)||/^(TRUE|FALSE)$/i.test(t))return t.toUpperCase()==='TRUE'||t.toUpperCase()==='FALSE'?t.toUpperCase():t;
+  return '';
+}
+/* F4: 커서 앞 참조의 $ 바꾸기 (A1 → $A$1 → A$1 → $A1 → A1) */
+function cycleRef(inp){
+  const v=inp.value,pos=inp.selectionStart||v.length,re=/\$?([A-Z]{1,3})\$?(\d+)(?::\$?([A-Z]{1,3})\$?(\d+))?/gi;let m,hit=null;
+  while((m=re.exec(v))){if(m.index<=pos)hit=m;}
+  if(!hit)return;
+  const one=hit[0].split(':')[0],st=(/^\$[A-Z]+\$/i.test(one)?1:/^[A-Z]+\$/i.test(one)?2:/^\$[A-Z]+\d/i.test(one)?3:0);
+  const nx=(st+1)%4,fmt=(c,r)=>[c+r,'$'+c+'$'+r,c+'$'+r,'$'+c+r][nx];
+  const rep=fmt(hit[1].toUpperCase(),hit[2])+(hit[3]?':'+fmt(hit[3].toUpperCase(),hit[4]):'');
+  inp.value=v.slice(0,hit.index)+rep+v.slice(hit.index+hit[0].length);
+  const np=hit.index+rep.length;inp.setSelectionRange(np,np);inp.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
 /* ---------- 진도 (도장) ---------- */
@@ -193,99 +343,188 @@ const KEY='seungchan-excel-func-v1';
 let st={fn:{},wrong:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.fn)st=o;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
-const FN_OF_Q=QS.reduce((m,q)=>{q.fn.forEach(f=>{(m[f]=m[f]||[]).push(q.id);});return m;},{});
 function stamped(n){return (st.fn[n]||0)>=2;}
 function mark(q,ok){
   q.fn.forEach(f=>{st.fn[f]=ok?Math.min(9,(st.fn[f]||0)+1):(stamped(f)?2:0);});
   st.wrong=st.wrong.filter(id=>id!==q.id); if(!ok)st.wrong.push(q.id);
   save(); progress();
 }
-const TARGET=FN.filter(f=>FN_OF_Q[f.n]);
-function progress(){const n=TARGET.filter(f=>stamped(f.n)).length;document.getElementById('pN').textContent='도장 '+n+' / '+TARGET.length;document.getElementById('pBar').style.width=Math.round(n/TARGET.length*100)+'%';}
+const TARGET=FN.filter(f=>QS.some(q=>q.fn.includes(f.n)));
+function progress(){const n=TARGET.filter(f=>stamped(f.n)).length;$('pN').textContent='도장 '+n+' / '+TARGET.length;$('pBar').style.width=Math.round(n/TARGET.length*100)+'%';}
 
 /* ---------- 그리기 도우미 ---------- */
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmt(v){return typeof v==='number'?(Number.isInteger(v)?v.toLocaleString('ko-KR'):String(v)):v;}
-function sheet(hi){
-  const hc=hi?hi.replace(/\d+/,''):'',hr=hi?+hi.replace(/\D+/,''):0;
-  let h='<div class="sheet"><table><tr><th></th>'+COLS.map(c=>'<th>'+c+'</th>').join('')+'<th>I</th></tr>';
-  h+='<tr><th>4</th>'+HEAD.map((t,i)=>'<td class="hd'+(hc===COLS[i]&&hr===4?' hi':'')+'">'+esc(t)+'</td>').join('')+'<td class="hd">비고</td></tr>';
-  ROWS.forEach((r,ri)=>{const rn=ri+5;h+='<tr><th>'+rn+'</th>'+r.map((v,i)=>'<td class="'+(typeof v==='number'?'num':'')+(hc===COLS[i]&&hr===rn?' hi':'')+'">'+esc(fmt(v))+'</td>').join('')+'<td></td></tr>';});
-  h+='<tr><th>13</th><td colspan="5"></td><td class="hd">상품명</td><td class="'+(hi==='H13'?'hi':'')+'">스마트밴드</td><td></td></tr></table></div>';
+function sheet(hi,ans,cls){
+  const td=(ref,v,c)=>'<td data-r="'+ref+'" class="'+(c||'')+(ref===hi?' hi':'')+'">'+esc(v)+'</td>';
+  const fill=ref=>ans&&ans.c===ref?'<td data-r="'+ref+'" class="ans">'+esc(ans.r)+'</td>':'<td data-r="'+ref+'"></td>';
+  let h='<div class="sheet'+(cls?' '+cls:'')+'"><table><tr><th></th>'+COLS.map(c=>'<th>'+c+'</th>').join('')+'<th>I</th></tr>';
+  h+='<tr><th>4</th>'+HEAD.map((t,i)=>td(COLS[i]+4,t,'hd')).join('')+'<td class="hd">비고</td></tr>';
+  ROWS.forEach((r,ri)=>{const rn=ri+5;h+='<tr><th>'+rn+'</th>'+r.map((v,i)=>td(COLS[i]+rn,fmt(v),typeof v==='number'?'num':'')).join('')+fill('I'+rn)+'</tr>';});
+  h+='<tr><th>12</th><td colspan="5"></td><td class="hd">결과</td>'+fill('H12')+'<td></td></tr>';
+  h+='<tr><th>13</th><td colspan="5"></td>'+td('G13','상품명','hd')+td('H13','스마트밴드','')+'<td></td></tr>';
+  h+='<tr><th>14</th><td colspan="5"></td><td class="hd">결과</td>'+fill('H14')+'<td></td></tr></table></div>';
   return h;
 }
-function feedback(q,res){
+function okBox(q,res){
   return res.ok?'<div class="fb good">⭕ 정답! 결과: <b>'+esc(q.r)+'</b></div>'
-   :'<div class="fb bad">❌ '+(res.why?esc(res.why)+'<br>':'')+'정답 예시: <code>'+esc(q.a[0])+'</code><br>결과: <b>'+esc(q.r)+'</b></div>';
+   :'<div class="fb bad">❌ '+(res.why?res.why+'<br>':'')+'정답 예시: <code>'+esc(q.a[0])+'</code><br>결과: <b>'+esc(q.r)+'</b></div>';
 }
+/* 수식 입력줄 + 마법사 자리 */
+function fbarHTML(key,c){return '<div class="fbar"><span class="nm">'+c+'</span><button class="fxb" data-fx="'+key+'" title="함수 삽입 (Shift+F3)" aria-label="함수 삽입">fx</button><input data-fbar="'+key+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="수식 입력줄"></div><div data-wiz="'+key+'"></div>';}
+
+/* ---------- 함수 마법사 대화상자 ---------- */
+let WZ=null; /* {key, step:'pick'|'args', cat, sel, q, fn, vals[], lastArg} */
+function openWizard(key){
+  const bar=document.querySelector('[data-fbar="'+key+'"]');if(bar.readOnly)return;
+  closeWizard();WZ={key,step:'pick',cat:'최근에 사용한 함수',sel:recent[0],q:''};drawWizard();
+  bar.value='=';
+}
+function closeWizard(){if(!WZ)return;const box=document.querySelector('[data-wiz="'+WZ.key+'"]');if(box)box.innerHTML='';WZ=null;clearSel();}
+function listFor(){
+  if(WZ.q){const t=WZ.q.trim().toUpperCase();return Object.keys(W).filter(n=>n.includes(t)||W[n][1].includes(WZ.q.trim())).sort();}
+  if(WZ.cat==='최근에 사용한 함수')return recent;
+  if(WZ.cat==='모두')return Object.keys(W).sort();
+  return Object.keys(W).filter(n=>W[n][0]===WZ.cat).sort();
+}
+function drawWizard(){
+  const box=document.querySelector('[data-wiz="'+WZ.key+'"]');if(!box)return;
+  if(WZ.step==='pick'){
+    const L=listFor();if(!L.includes(WZ.sel))WZ.sel=L[0]||'';
+    box.innerHTML='<div class="dlg" role="dialog" aria-label="함수 마법사"><div class="tb"><span>함수 마법사</span><span><button aria-label="닫기" data-wx>✕</button></span></div><div class="bd">'+
+     '<label class="l" for="wq">함수 검색(<u>S</u>):</label><div class="srow"><input id="wq" placeholder="수행하려는 작업에 대한 간단한 설명을 입력한 다음 [검색]을 클릭하십시오." value="'+esc(WZ.q)+'"><button class="wbtn" data-wsearch>검색(<u>G</u>)</button></div>'+
+     '<div class="crow"><label for="wc">범주 선택(<u>C</u>):</label><select id="wc">'+(WZ.q?'<option>권장</option>':'')+CATS.map(c=>'<option'+(!WZ.q&&c===WZ.cat?' selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+     '<label class="l">함수 선택(<u>N</u>):</label><div class="flist" role="listbox" tabindex="0" id="wl">'+L.map(n=>'<div role="option" data-wf="'+n+'" class="'+(n===WZ.sel?'on':'')+'" aria-selected="'+(n===WZ.sel)+'">'+n+'</div>').join('')+'</div>'+
+     '<div class="fsig">'+(WZ.sel?esc(sig(WZ.sel)):'')+'</div><div class="fdesc">'+(WZ.sel?esc(W[WZ.sel][1]):'')+'</div>'+
+     '<div class="dfoot"><a href="#" onclick="return false">도움말</a><span class="btns" style="margin:0"><button class="wbtn pri" data-wok>확인</button><button class="wbtn" data-wx>취소</button></span></div></div></div>';
+    const on=box.querySelector('.flist .on');if(on)on.scrollIntoView({block:'nearest'});
+  }else{
+    const w=W[WZ.fn],names=argNames();
+    box.innerHTML='<div class="dlg" role="dialog" aria-label="함수 인수"><div class="tb"><span>함수 인수</span><span><button aria-label="닫기" data-wx>✕</button></span></div><div class="bd">'+
+     '<div class="argbox"><div class="fnt">'+esc(WZ.fn)+'</div>'+names.map((a,i)=>'<div class="arow"><span class="an'+(a[2]?'':' req')+'">'+esc(a[0])+'</span><input data-ai="'+i+'" value="'+esc(WZ.vals[i]||'')+'" autocomplete="off" spellcheck="false" aria-label="'+esc(a[0])+'"><span class="ar" aria-hidden="true">⬆</span><span class="av" data-av="'+i+'">'+avText(WZ.vals[i]||'',a)+'</span></div>').join('')+'</div>'+
+     '<div class="adesc">'+esc(w[1])+'</div><div class="adesc" id="adesc"></div>'+
+     '<div class="adesc">수식 결과= <span style="color:#555">(확인하면 셀에 들어가요)</span></div>'+
+     '<div class="dfoot"><a href="#" onclick="return false">도움말(<u>H</u>)</a><span class="btns" style="margin:0"><button class="wbtn pri" data-aok>확인</button><button class="wbtn" data-wx>취소</button></span></div></div></div>'+
+     '<div class="hint">💡 표의 셀을 클릭하거나 끌어서 범위를 넣을 수 있어요. 범위를 고정하려면 F4 키.</div>';
+    const i=Math.min(WZ.lastArg||0,names.length-1),inp=box.querySelector('[data-ai="'+i+'"]');if(inp){inp.focus({preventScroll:true});descFor(i);}
+  }
+}
+function avText(v,a){const p=preview(v);return p?'= '+esc(p):(v.trim()?'':'<span style="color:#888">= '+(a[2]?'':'')+argKind(a[0])+'</span>');}
+function argKind(n){return /^(Logical)/.test(n)?'논리':/^(Number|K|Num_|Col_|Row_|Index_num|Start_num|Divisor|Order|Return_type|Match_type)/.test(n)?'숫자':/^(Ref|Range|Array|Table_array|Database|Criteria|Sum_range|Average_range|Lookup_array)/.test(n)?'참조':'모두';}
+function namesFor(fn,count){/* 늘어나는 인수는 마지막 이름 번호 다음부터 (Logical2, Value2, Array3 …) */
+  const w=W[fn],base=w[2].slice();if(!w[3])return base;
+  let n=+(base[base.length-1][0].match(/\d+$/)||[0])[0];
+  while(base.length<count){n++;base.push([w[3]+n,'',1]);}return base;
+}
+function argNames(){const last=WZ.vals.reduce((m,v,i)=>v&&v.trim()?i:m,-1);return namesFor(WZ.fn,Math.min(last+2,40));}
+function descFor(i){const a=argNames()[i];const el=$('adesc');if(el&&a)el.innerHTML='<b>'+esc(a[0])+'</b>: '+esc(a[1]||W[WZ.fn][2][W[WZ.fn][2].length-1][1]);}
+function buildFormula(){
+  const names=argNames(),v=names.map((a,i)=>(WZ.vals[i]||'').trim());
+  while(v.length&&!v[v.length-1])v.pop();
+  return '='+WZ.fn+'('+v.join(',')+')';
+}
+function acceptArgs(){
+  const box=document.querySelector('[data-wiz="'+WZ.key+'"]');
+  box.querySelectorAll('[data-ai]').forEach(inp=>{WZ.vals[+inp.dataset.ai]=autoQuote(inp.value);});
+  const f=buildFormula(),bar=document.querySelector('[data-fbar="'+WZ.key+'"]');
+  recent=[WZ.fn].concat(recent.filter(n=>n!==WZ.fn)).slice(0,10);
+  bar.value=f;const k=WZ.key;closeWizard();bar.focus();bar.setSelectionRange(f.length,f.length);
+  const hint=document.querySelector('[data-fhint="'+k+'"]');if(hint)hint.textContent='👉 뒤에 &"위" 같은 글자를 붙여야 하면 수식 입력줄 끝에 이어서 쓰고, 다 됐으면 채점!';
+}
+/* 셀 클릭·끌기로 참조 넣기 */
+let drag=null,lastArgInp=null;
+function clearSel(){document.querySelectorAll('td.sel').forEach(t=>t.classList.remove('sel'));}
+function refOf(a,b){if(a===b)return a;const ca=a.match(/[A-Z]+/)[0],cb=b.match(/[A-Z]+/)[0],ra=+a.match(/\d+/)[0],rb=+b.match(/\d+/)[0];
+  const c1=ca<cb?ca:cb,c2=ca<cb?cb:ca;return c1+Math.min(ra,rb)+':'+c2+Math.max(ra,rb);}
+function paintSel(tbl,ref){clearSel();const p=ref.split(':'),a=p[0],b=p[1]||p[0];const c1=a.match(/[A-Z]+/)[0],c2=b.match(/[A-Z]+/)[0],r1=+a.match(/\d+/)[0],r2=+b.match(/\d+/)[0];
+  tbl.querySelectorAll('td[data-r]').forEach(t=>{const c=t.dataset.r.match(/[A-Z]+/)[0],r=+t.dataset.r.match(/\d+/)[0];if(c>=c1&&c<=c2&&r>=r1&&r<=r2)t.classList.add('sel');});}
+function putRef(ref){
+  const box=WZ&&document.querySelector('[data-wiz="'+WZ.key+'"]');if(!box)return false;
+  let inp=document.activeElement&&document.activeElement.matches&&document.activeElement.matches('[data-ai]')?document.activeElement:(lastArgInp&&box.contains(lastArgInp)?lastArgInp:box.querySelector('[data-ai="'+(WZ.lastArg||0)+'"]'));if(!inp)return false;
+  const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;
+  inp.value=inp.value.slice(0,s)+ref+inp.value.slice(e);const np=s+ref.length;
+  inp.dataset.ins=s+','+np;inp.focus({preventScroll:true});inp.setSelectionRange(np,np);inp.dispatchEvent(new Event('input',{bubbles:true}));return true;
+}
+document.addEventListener('pointerdown',e=>{const ai=e.target.closest&&e.target.closest('[data-ai]');if(ai&&WZ){lastArgInp=ai;WZ.lastArg=+ai.dataset.ai;}});
+document.addEventListener('pointerdown',e=>{const td=e.target.closest('td[data-r]');if(!td||!WZ||WZ.step!=='args')return;e.preventDefault();drag={a:td.dataset.r,b:td.dataset.r,tbl:td.closest('table')};paintSel(drag.tbl,td.dataset.r);});
+document.addEventListener('pointerover',e=>{if(!drag)return;const td=e.target.closest('td[data-r]');if(!td||td.closest('table')!==drag.tbl)return;drag.b=td.dataset.r;paintSel(drag.tbl,refOf(drag.a,drag.b));});
+document.addEventListener('pointerup',()=>{if(!drag)return;const ref=refOf(drag.a,drag.b);drag=null;putRef(ref);setTimeout(clearSel,600);});
 
 /* ---------- 함수 카드 ---------- */
 let openFn=null;
+function staticArgs(q,fnName){
+  const call=splitCall(norm(q.a[0]));if(!call||!W[call.fn])return '';
+  const w=W[call.fn],names=namesFor(call.fn,call.args.length);
+  return '<div class="dlg static"><div class="tb"><span>함수 인수</span><span><button tabindex="-1" aria-hidden="true">✕</button></span></div><div class="bd"><div class="argbox"><div class="fnt">'+esc(call.fn)+'</div>'+
+   names.map((a,i)=>'<div class="arow"><span class="an'+(a[2]?'':' req')+'">'+esc(a[0])+'</span><input readonly tabindex="-1" value="'+esc(origArg(q.a[0],i))+'"><span class="ar" aria-hidden="true">⬆</span><span class="av">'+esc(preview(origArg(q.a[0],i))?'= '+preview(origArg(q.a[0],i)):'')+'</span></div>').join('')+
+   '</div><div class="adesc">'+esc(w[1])+'</div></div></div>'+(call.tail?'<div class="hint">확인 후 수식 입력줄 끝에 <b>'+esc(q.a[0].slice(q.a[0].lastIndexOf(')')+1))+'</b> 덧붙이기</div>':'');
+}
+function origArg(a,i){/* 대소문자·띄어쓰기 원본 유지하며 인수 꺼내기 */const c=splitCall(a.replace(/^=([a-z.]+)/i,(m,f)=>'='+f.toUpperCase()));return c&&c.args[i]!==undefined?c.args[i]:'';}
 function renderCards(){
   const groups=[...new Set(TARGET.map(f=>f.g))];
-  let h=groups.map(g=>'<div class="glabel">'+esc(g)+'</div><div class="chips">'+TARGET.filter(f=>f.g===g).map(f=>'<button class="chip'+(stamped(f.n)?' ok':'')+'" data-fn="'+esc(f.n)+'">'+esc(f.n)+'</button>').join('')+'</div>').join('');
+  let h='<div class="card"><div class="q" style="margin-top:0">학교에서 배운 순서</div><div class="how"><span>셀 선택</span>→<span>fx (Shift+F3)</span>→<span>범주·함수 선택</span>→<span>확인</span>→<span>인수 칸 채우기</span>→<span>확인</span></div><div class="hint">함수를 누르면 함수 인수 창이 어떻게 채워지는지 보여줘요.</div><div class="btns"><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="../files/ITQ_엑셀함수_연습.xlsx" download>📥 엑셀 연습 파일 받기 (시험형 3세트·자동 채점)</a></div></div>';
+  h+=groups.map(g=>'<div class="glabel">'+esc(g)+'</div><div class="chips">'+TARGET.filter(f=>f.g===g).map(f=>'<button class="chip'+(stamped(f.n)?' ok':'')+'" data-fn="'+esc(f.n)+'">'+esc(f.n)+'</button>').join('')+'</div>').join('');
   if(openFn){
-    const f=FN.find(x=>x.n===openFn),q=QS.find(x=>x.fn.includes(openFn));
-    h='<div class="card" id="fnCard"><div class="fname">'+esc(f.n)+(stamped(f.n)?' 🟢':'')+'</div><div class="form">'+esc(f.f)+'</div><div>'+esc(f.d)+'</div><div class="tip">💡 '+esc(f.t)+'</div>'+
-      (q?'<div class="q"><span class="cell">'+q.c+'</span>예시: '+esc(q.q)+'</div>'+sheet(q.hi)+'<div class="fb good"><code>'+esc(q.a[0])+'</code> → <b>'+esc(q.r)+'</b></div>':'')+
+    const f=FN.find(x=>x.n===openFn),q=QS.find(x=>splitCall(norm(x.a[0])).fn===openFn)||QS.find(x=>x.fn.includes(openFn)),w=W[openFn];
+    h='<div class="card" id="fnCard"><div class="fname">'+esc(f.n)+(stamped(f.n)?' 🟢':'')+'</div>'+(w?'<div class="sub" style="font-family:Consolas,monospace">범주: '+esc(w[0])+' · '+esc(sig(openFn))+'</div><div>'+esc(w[1])+'</div>':'<div>결과 뒤에 글자를 붙이는 기호예요.</div>')+'<div class="tip">💡 '+esc(f.t)+'</div>'+
+      (q?'<div class="q"><span class="cell">'+q.c+'</span>예시: '+esc(q.q)+'</div>'+sheet(q.hi,{c:q.c,r:q.r})+staticArgs(q)+'<div class="fb good">수식 입력줄: <code>'+esc(q.a[0])+'</code> → <b>'+esc(q.r)+'</b></div>':'')+
       '<div class="btns"><button class="btn" data-try="'+esc(f.n)+'">이 함수 문제 풀기</button><button class="btn ghost" data-close>목록으로</button></div></div>'+h;
   }
   $('vCards').innerHTML=h;
   if(openFn)$('fnCard').scrollIntoView({block:'start'});
 }
 
-/* ---------- 직접 써보기 ---------- */
+/* ---------- 마법사 연습 ---------- */
 let P=null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startPractice(only){
   let pool;
   if(only)pool=shuffle(QS.filter(q=>q.fn.includes(only)));
   else{const wrong=QS.filter(q=>st.wrong.includes(q.id)),todo=QS.filter(q=>!q.fn.every(stamped)&&!st.wrong.includes(q.id)),rest=QS.filter(q=>q.fn.every(stamped)&&!st.wrong.includes(q.id));pool=shuffle(wrong).concat(shuffle(todo),shuffle(rest)).slice(0,10);}
-  P={list:pool,i:0,ok:0,done:false,only};
+  P={list:pool,i:0,ok:0,done:false,only};closeWizard();
   renderPractice();
 }
 function renderPractice(){
-  if(!P){$('vPractice').innerHTML='<div class="card"><div class="q">⌨️ 직접 써보기</div><p>표를 보고 수식을 직접 쳐요. 틀린 문제·아직 도장 없는 함수부터 나와요.</p><div class="btns"><button class="btn" data-start>10문제 시작</button>'+(st.wrong.length?'<button class="btn ghost" data-start-wrong>틀린 것만 ('+st.wrong.length+')</button>':'')+'</div></div>';return;}
+  if(!P){$('vPractice').innerHTML='<div class="card"><div class="q">🧙 마법사 연습</div><p>표를 보고 <b>fx</b> 버튼 → 함수 마법사 → 함수 인수 창으로 수식을 넣어요. 학교에서 배운 그대로! (수식 입력줄에 직접 쳐도 돼요)</p><div class="btns"><button class="btn" data-start>10문제 시작</button>'+(st.wrong.length?'<button class="btn ghost" data-start-wrong>틀린 것만 ('+st.wrong.length+')</button>':'')+'</div></div>';return;}
   if(P.i>=P.list.length){
     $('vPractice').innerHTML='<div class="card" style="text-align:center"><div class="result">'+P.ok+' / '+P.list.length+'</div><p>'+(P.ok===P.list.length?'완벽해요! 🏆':'틀린 문제는 "틀린 것만"으로 다시!')+'</p><div class="btns" style="justify-content:center"><button class="btn" data-start>다시 10문제</button>'+(st.wrong.length?'<button class="btn ghost" data-start-wrong>틀린 것만 ('+st.wrong.length+')</button>':'')+'</div></div>';
     if(!P.logged){P.logged=true;kidsResult('엑셀 함수 연습 '+P.ok+'/'+P.list.length+(P.only?' ('+P.only+')':''));}
     return;
   }
   const q=P.list[P.i];
-  $('vPractice').innerHTML='<div class="card"><div class="sub">'+(P.i+1)+' / '+P.list.length+' · '+q.fn.map(esc).join(' + ')+'</div><div class="q"><span class="cell">'+q.c+'</span>'+esc(q.q)+'</div>'+sheet(q.hi)+
-    '<form id="pf"><div class="fx"><b>fx</b><input id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="=수식 입력" aria-label="수식"></div><div class="btns"><button class="btn" id="pgo">채점</button></div></form><div id="pfb"></div></div>';
-  $('pin').focus({preventScroll:true});
+  $('vPractice').innerHTML='<div class="card"><div class="sub">'+(P.i+1)+' / '+P.list.length+'</div><div class="q"><span class="cell">'+q.c+'</span>'+esc(q.q)+'</div><div id="psheet">'+sheet(q.hi)+'</div>'+fbarHTML('p',q.c)+
+    '<div class="hint" data-fhint="p">👉 fx 버튼을 눌러 함수 마법사를 열어요.</div><div class="btns"><button class="btn" id="pgo">채점</button></div><div id="pfb"></div></div>';
 }
 function gradePractice(){
   const q=P.list[P.i];
-  if(P.done){P.i++;P.done=false;renderPractice();return;}
-  const res=check(q,$('pin').value);
-  if(!res.ok&&res.why==='수식을 입력해 주세요.'){$('pfb').innerHTML='<div class="fb bad">'+res.why+'</div>';return;}
-  if(res.ok)P.ok++;
+  if(P.done){P.i++;P.done=false;renderPractice();window.scrollTo({top:$('vPractice').offsetTop-10});return;}
+  const bar=document.querySelector('[data-fbar="p"]'),res=check(q,bar.value);
+  if(!res.ok&&res.why==='수식을 입력해 주세요.'){$('pfb').innerHTML='<div class="fb bad">fx 버튼으로 함수를 넣어 주세요.</div>';return;}
+  closeWizard();if(res.ok)P.ok++;
   mark(q,res.ok);P.done=true;
-  $('pin').readOnly=true;$('pfb').innerHTML=feedback(q,res);$('pgo').textContent=P.i+1<P.list.length?'다음 문제 →':'결과 보기';
+  bar.readOnly=true;$('psheet').innerHTML=sheet(q.hi,res.ok?{c:q.c,r:q.r}:null);$('pfb').innerHTML=okBox(q,res);$('pgo').textContent=P.i+1<P.list.length?'다음 문제 →':'결과 보기';
 }
 
 /* ---------- 실전 6문제 ---------- */
 let E=null,tick=null;
 function startExam(){
-  const byGroup={};QS.forEach(q=>{const g=(FN.find(f=>f.n===q.fn[0])||{}).g;(byGroup[g]=byGroup[g]||[]).push(q);});
-  const gs=shuffle(Object.keys(byGroup));let pick=gs.map(g=>shuffle(byGroup[g])[0]);
+  const g=q=>(FN.find(f=>f.n===q.fn[0])||{}).g,byGroup={};QS.forEach(q=>{(byGroup[g(q)]=byGroup[g(q)]||[]).push(q);});
+  let pick=shuffle(Object.keys(byGroup)).map(k=>shuffle(byGroup[k])[0]);
   pick=pick.concat(shuffle(QS.filter(q=>!pick.includes(q)))).slice(0,6);
-  E={list:pick,t0:Date.now(),done:false};renderExam();
+  closeWizard();E={list:pick,t0:Date.now(),done:false};renderExam();
   clearInterval(tick);tick=setInterval(()=>{const el=$('etime');if(el&&E&&!E.done)el.textContent=mmss(Date.now()-E.t0);},1000);
 }
 function mmss(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function renderExam(){
-  if(!E){$('vExam').innerHTML='<div class="card"><div class="q">⏱️ 실전 6문제</div><p>시험의 제1작업처럼 서로 다른 함수 6문제를 한 번에 풀어요. 다 쓰고 한 번에 채점!</p><div class="btns"><button class="btn" data-exam>시작</button></div></div>';return;}
-  $('vExam').innerHTML='<div class="card"><div class="q" style="display:flex;justify-content:space-between"><span>실전 6문제</span><span class="timer" id="etime">'+mmss(Date.now()-E.t0)+'</span></div>'+sheet('')+
-    E.list.map((q,i)=>'<div class="q">('+(i+1)+') <span class="cell">'+q.c+'</span>'+esc(q.q)+'</div><div class="fx"><b>fx</b><input data-ei="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="=수식 입력" aria-label="('+(i+1)+') 수식"></div><div id="efb'+i+'"></div>').join('')+
+  if(!E){$('vExam').innerHTML='<div class="card"><div class="q">⏱️ 실전 6문제</div><p>시험의 제1작업처럼 서로 다른 함수 6문제를 한 번에 풀어요. 표는 위에 붙어 있어서 셀을 클릭해 범위를 넣을 수 있어요. 다 넣고 한 번에 채점!</p><div class="btns"><button class="btn" data-exam>시작</button></div></div>';return;}
+  $('vExam').innerHTML='<div class="card"><div class="q" style="display:flex;justify-content:space-between"><span>실전 6문제</span><span class="timer" id="etime">'+mmss(Date.now()-E.t0)+'</span></div>'+sheet('',null,'sticky')+
+    E.list.map((q,i)=>'<div class="q">('+(i+1)+') <span class="cell">'+q.c+'</span>'+esc(q.q)+'</div>'+fbarHTML('e'+i,q.c)+'<div id="efb'+i+'"></div>').join('')+
     '<div class="btns"><button class="btn" data-esubmit>채점하기</button></div><div id="eres"></div></div>';
 }
 function gradeExam(){
-  if(!E||E.done)return;E.done=true;let ok=0;
-  E.list.forEach((q,i)=>{const inp=document.querySelector('[data-ei="'+i+'"]');const res=check(q,inp.value);inp.readOnly=true;if(res.ok)ok++;mark(q,res.ok);$('efb'+i).innerHTML=feedback(q,res);});
+  if(!E||E.done)return;closeWizard();E.done=true;let ok=0;
+  E.list.forEach((q,i)=>{const inp=document.querySelector('[data-fbar="e'+i+'"]');const res=check(q,inp.value);inp.readOnly=true;if(res.ok)ok++;mark(q,res.ok);$('efb'+i).innerHTML=okBox(q,res);});
   const t=mmss(Date.now()-E.t0);
   $('eres').innerHTML='<div class="result">'+ok+' / 6</div><p style="text-align:center">걸린 시간 '+t+'</p><div class="btns" style="justify-content:center"><button class="btn" data-exam>새 6문제</button></div>';
   document.querySelector('[data-esubmit]').disabled=true;
@@ -294,22 +533,52 @@ function gradeExam(){
 
 /* ---------- 모드 전환·이벤트 ---------- */
 function setMode(m){
+  closeWizard();
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
   $('vCards').hidden=m!=='cards';$('vPractice').hidden=m!=='practice';$('vExam').hidden=m!=='exam';
   if(m==='cards')renderCards();if(m==='practice'&&(!P||P.i>=P.list.length))renderPractice();if(m==='exam'&&!E)renderExam();
 }
+function pickFn(n){WZ.sel=n;drawWizard();}
+function goArgs(){if(!WZ.sel)return;WZ.fn=WZ.sel;WZ.step='args';WZ.vals=[];WZ.lastArg=0;drawWizard();}
 document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-wf]');if(f){pickFn(f.dataset.wf);return;}
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.mode)setMode(t.dataset.mode);
+  else if(t.dataset.fx){openWizard(t.dataset.fx);}
+  else if(t.hasAttribute('data-wx')){const k=WZ&&WZ.key;closeWizard();const bar=k&&document.querySelector('[data-fbar="'+k+'"]');if(bar&&bar.value==='=')bar.value='';}
+  else if(t.hasAttribute('data-wsearch')){WZ.q=$('wq').value;drawWizard();}
+  else if(t.hasAttribute('data-wok')){goArgs();}
+  else if(t.hasAttribute('data-aok')){acceptArgs();}
   else if(t.dataset.fn){openFn=t.dataset.fn;renderCards();}
   else if(t.hasAttribute('data-close')){openFn=null;renderCards();window.scrollTo({top:0});}
   else if(t.dataset.try){setMode('practice');startPractice(t.dataset.try);}
   else if(t.hasAttribute('data-start')){startPractice();}
-  else if(t.hasAttribute('data-start-wrong')){P={list:shuffle(QS.filter(q=>st.wrong.includes(q.id))).slice(0,10),i:0,ok:0,done:false};renderPractice();}
+  else if(t.hasAttribute('data-start-wrong')){P={list:shuffle(QS.filter(q=>st.wrong.includes(q.id))).slice(0,10),i:0,ok:0,done:false};closeWizard();renderPractice();}
   else if(t.hasAttribute('data-exam')){startExam();}
   else if(t.hasAttribute('data-esubmit')){gradeExam();}
+  else if(t.id==='pgo'){gradePractice();}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();gradePractice();}});
+document.addEventListener('dblclick',e=>{const f=e.target.closest('[data-wf]');if(f){pickFn(f.dataset.wf);goArgs();}});
+document.addEventListener('change',e=>{if(e.target.id==='wc'&&WZ){WZ.q='';WZ.cat=e.target.value;drawWizard();}});
+document.addEventListener('focusin',e=>{const a=e.target.closest('[data-ai]');if(a&&WZ){lastArgInp=a;WZ.lastArg=+a.dataset.ai;descFor(+a.dataset.ai);}});
+document.addEventListener('focusout',e=>{const a=e.target.closest('[data-ai]');if(a&&WZ&&!drag){const nv=autoQuote(a.value);if(nv!==a.value){a.value=nv;a.dispatchEvent(new Event('input',{bubbles:true}));}}});
+document.addEventListener('input',e=>{const a=e.target.closest('[data-ai]');if(!a||!WZ)return;const i=+a.dataset.ai;WZ.vals[i]=a.value;
+  const names=argNames(),box=document.querySelector('[data-wiz="'+WZ.key+'"]'),rows=box.querySelectorAll('.arow').length;
+  const av=box.querySelector('[data-av="'+i+'"]');if(av)av.innerHTML=avText(a.value,names[i]);
+  if(names.length!==rows){const pos=a.selectionStart;WZ.lastArg=i;drawWizard();const n=box.querySelector('[data-ai="'+i+'"]');n.focus({preventScroll:true});n.setSelectionRange(pos,pos);}
+  const bar=document.querySelector('[data-fbar="'+WZ.key+'"]');if(bar)bar.value=buildFormula();});
+document.addEventListener('keydown',e=>{
+  const a=e.target.closest('[data-ai]');
+  if(a&&e.key==='F4'){e.preventDefault();cycleRef(a);return;}
+  if(a&&e.key==='Enter'){e.preventDefault();acceptArgs();return;}
+  if(e.target.id==='wq'&&e.key==='Enter'){e.preventDefault();WZ.q=e.target.value;drawWizard();return;}
+  if(e.target.id==='wl'&&WZ&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const L=listFor(),i=L.indexOf(WZ.sel);pickFn(L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))]);$('wl').focus();return;}
+  if(e.target.id==='wl'&&e.key==='Enter'){e.preventDefault();goArgs();return;}
+  if(e.key==='Escape'&&WZ){closeWizard();return;}
+  const bar=e.target.closest('[data-fbar]');
+  if(bar&&e.key==='F3'&&e.shiftKey){e.preventDefault();openWizard(bar.dataset.fbar);return;}
+  if(bar&&e.key==='Enter'){e.preventDefault();if(bar.dataset.fbar==='p')gradePractice();}
+});
 progress();renderCards();
 }
 </script>

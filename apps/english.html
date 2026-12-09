@@ -188,43 +188,43 @@ const SC_WORDS=[
   {u:17,n:33,w:"make a point of ~ing",k:"~을 습관으로 하다"},{u:17,n:34,w:"as it were",k:"즉, 다시 말하면"},
   {u:17,n:35,w:"in relation to",k:"~에 관하여"},
 ];
-// 승현 — AVOCADO(새 책·초록) Day 04
-const SH_DAY04=[
-  {n:1,w:"cafeteria",pos:"n.",k:"카페테리아(셀프 서비스식 식당)"},
-  {n:2,w:"playground",pos:"n.",k:"운동장"},
-  {n:3,w:"hardworking",pos:"adj.",k:"근면한, 부지런히 일하는"},
-  {n:4,w:"organized",pos:"adj.",k:"체계적인, 정리된, 계획된"},
-  {n:5,w:"socialize",pos:"v.",k:"(사람들과) 사귀다, 어울리다"},
-  {n:6,w:"auditorium",pos:"n.",k:"강당"},
-  {n:7,w:"locker",pos:"n.",k:"개인 물품 보관함, 사물함"},
-  {n:8,w:"alternative",pos:"adj.",k:"대체 가능한, 대안이 되는"},
-  {n:9,w:"require",pos:"v.",k:"필요하다, 요구하다"},
-  {n:10,w:"cater to",pos:"",k:"~의 구미에 맞추다"},
-  {n:11,w:"employee",pos:"n.",k:"피고용자, 직원"},
-  {n:12,w:"quality",pos:"n.",k:"질, 우수함, 고급"},
-  {n:13,w:"confirm",pos:"v.",k:"확인하다"},
-  {n:14,w:"exhaust",pos:"v.",k:"다 써버리다, 소진시키다"},
-  {n:15,w:"evolve",pos:"v.",k:"발전시키다, 진화시키다"},
-  {n:16,w:"outfit",pos:"n.",k:"옷, 복장"},
-  {n:17,w:"routine",pos:"adj.",k:"일상적인, 보통의"},
-  {n:18,w:"bold",pos:"adj.",k:"대담한"},
-  {n:19,w:"painful",pos:"adj.",k:"고통스러운, 괴로운"},
-  {n:20,w:"lifetime",pos:"n.",k:"일생, 생애"},
+// 승현 — 새 책(초록) Day 02
+const SH_DAY02=[
+  {n:1,w:"email",pos:"v.",k:"전자 우편을 보내다, 이메일로 보내다"},
+  {n:2,w:"message",pos:"n.",k:"메시지"},
+  {n:3,w:"schedule",pos:"n.",k:"일정, 스케줄"},
+  {n:4,w:"homework",pos:"n.",k:"숙제, 과제"},
+  {n:5,w:"download",pos:"v.",k:"다운로드하다, 내려받다"},
+  {n:6,w:"compose",pos:"v.",k:"쓰다, 작성하다"},
+  {n:7,w:"send",pos:"v.",k:"보내다"},
+  {n:8,w:"attach",pos:"v.",k:"첨부하다"},
+  {n:9,w:"motivated",pos:"adj.",k:"자극받은, 의욕을 가진"},
+  {n:10,w:"independent",pos:"adj.",k:"자립적인, 자립심이 강한"},
+  {n:11,w:"describe",pos:"v.",k:"묘사하다"},
+  {n:12,w:"experimental",pos:"adj.",k:"실험적인, 실험의"},
+  {n:13,w:"criminal",pos:"n.",k:"범죄자, 범인"},
+  {n:14,w:"evidence",pos:"n.",k:"증거"},
+  {n:15,w:"experience",pos:"v.",k:"겪다, 경험하다"},
+  {n:16,w:"including",pos:"prep.",k:"~을 포함하여"},
+  {n:17,w:"language",pos:"n.",k:"언어"},
+  {n:18,w:"roughly",pos:"adv.",k:"대략, 거의"},
+  {n:19,w:"situation",pos:"n.",k:"상황"},
+  {n:20,w:"decision",pos:"n.",k:"결정"},
 ];
 const SH_IRREG=[
-  {base:"deal",k:"다루다, 거래하다",past:["dealt"],pp:["dealt"]},
-  {base:"dig",k:"땅을 파다",past:["dug"],pp:["dug"]},
-  {base:"do",k:"하다",past:["did"],pp:["done"]},
-  {base:"draw",k:"그리다, 끌다",past:["drew"],pp:["drawn"]},
-  {base:"drink",k:"마시다",past:["drank"],pp:["drunk"]},
+  {base:"be (am, is / are)",k:"~이다",past:["was","were","was / were"],pp:["been"]},
+  {base:"bear",k:"낳다, 참다",past:["bore"],pp:["born","borne"]},
+  {base:"bid",k:"값을 매기다",past:["bid"],pp:["bid"]},
+  {base:"bind",k:"묶다",past:["bound"],pp:["bound"]},
+  {base:"bite",k:"씹다",past:["bit"],pp:["bitten"]},
 ];
 const SH_SENT=[
-  {w:"cafeteria",k:"우리는 학교 카페테리아에서 먹는다.",en:"We eat in the school's cafeteria."},
-  {w:"playground",k:"어린이들이 운동장에서 논다.",en:"The kids play in the playground."},
-  {w:"hardworking",k:"너는 부지런해야 한다.",en:"You have to be hardworking."},
+  {w:"email",k:"너는 선생님께 이메일을 보낼 수 있도록 컴퓨터가 필요하다.",en:"You need a computer so you can email the teacher."},
+  {w:"message",k:"좋아, 내가 해냈어! 메시지도 써야겠다.",en:"Ok, I did it! I should write a message, too."},
+  {w:"schedule",k:"네가 스스로의 일정을 짠다.",en:"You make your own schedule."},
 ];
 
-const SH_TOTAL=SH_DAY04.length*2+SH_IRREG.length+SH_SENT.length;
+const SH_TOTAL=SH_DAY02.length*2+SH_IRREG.length+SH_SENT.length;
 
 /* ================= 채점 공통 ================= */
 function engNorm(s){return (s||"").toLowerCase().replace(/[^a-z]/g,"");}
@@ -278,7 +278,7 @@ function renderHome(){
       </button>
       <button class="pick-card sh" data-go="sh">
         <span class="pick-name">승현</span>
-        <span class="pick-desc">새 책(초록) · Day 04 · 총 ${SH_TOTAL}문제<br>영어쓰기·한글쓰기·불규칙동사·문장완성</span>
+        <span class="pick-desc">새 책(초록) · Day 02 · 총 ${SH_TOTAL}문제<br>영어쓰기·한글쓰기·불규칙동사·문장완성</span>
         <span class="pick-cta">시험 보기 →</span>
       </button>
     </div>
@@ -389,13 +389,13 @@ function renderSC(){
 /* ================= 승현 시험 ================= */
 function renderSH(){
   document.body.className="kid-sh";
-  let order="seq",graded=false,only=null,curTotal=SH_TOTAL;
+  let order="seq",graded=false;
   app.innerHTML=`
     <div class="topbar"><button class="back" data-back>← 시험 선택</button></div>
     <header>
-      <p class="eyebrow">승현 · 새 책(초록) Day 04<span class="retryTag"></span></p>
+      <p class="eyebrow">승현 · 새 책(초록) Day 02</p>
       <h1>승현이 영어 단어시험</h1>
-      <p class="sub">Day 04 단어 · 총 <b>${SH_TOTAL}문제</b>. <b>한글 뜻은 비슷하면 정답</b>, 영어는 철자까지 정확히!</p>
+      <p class="sub">Day 02 단어 · 총 <b>${SH_TOTAL}문제</b>. <b>한글 뜻은 비슷하면 정답</b>, 영어는 철자까지 정확히!</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="순서">
           <button data-order="seq" aria-pressed="true">순서대로</button>
@@ -404,9 +404,9 @@ function renderSH(){
       </div>
     </header>
     <section class="score" aria-live="polite">
-      <div class="score-top"><span class="score-big sN">0</span><span class="score-of sOf">/ ${SH_TOTAL}</span><span class="score-pct sPct">0%</span></div>
+      <div class="score-top"><span class="score-big sN">0</span><span class="score-of">/ ${SH_TOTAL}</span><span class="score-pct sPct">0%</span></div>
       <p class="score-msg sMsg"></p><div class="score-breakdown sBreak"></div>
-      <div class="score-actions"><button class="btn2 primary rAll">처음부터 다시 풀기</button><button class="btn2 rWrong">틀린 것만 다시 풀기</button></div>
+      <div class="score-actions"><button class="btn2 primary rAll">다시 풀기</button></div>
     </section>
     <div id="test"></div>
     <p class="footnote">틀린 문제는 빨간 카드에 정답이 보여요. 한 번 더 써보면서 외우자!<br>비서실장 Jessica 제작</p>
@@ -418,19 +418,13 @@ function renderSH(){
   const q=s=>app.querySelector(s);
   function secHead(num,title,sub){const h=document.createElement("div");h.className="sec-head";h.innerHTML=`<div class="sec-num">${num}</div><div class="sec-title">${title}<span>${sub}</span></div>`;return h;}
 
-  function build(filter){
-    only=filter||null;graded=false;app.querySelector(".score").classList.remove("show");
+  function build(){
+    graded=false;app.querySelector(".score").classList.remove("show");
     q(".sBtn").textContent="제출하기";q(".sBtn").disabled=false;testEl.innerHTML="";
-    const keep=(sec,key)=>!only||only[sec].has(key);
-    const aBase=SH_DAY04.filter(it=>keep("A",it.w)),bBase=SH_DAY04.filter(it=>keep("B",it.w));
-    const cIdx=SH_IRREG.map((_,i)=>i).filter(i=>keep("C",i)),dIdx=SH_SENT.map((_,i)=>i).filter(i=>keep("D",i));
-    const aWords=order==="shuffle"?shuffle(aBase):aBase;
-    const bWords=order==="shuffle"?shuffle(bBase):bBase;
-    curTotal=aBase.length+bBase.length+cIdx.length+dIdx.length;
-    q(".retryTag").textContent=only?` · 틀린 것만 다시 (${curTotal}문제)`:"";
-    q(".sOf").textContent="/ "+curTotal;
+    const aWords=order==="shuffle"?shuffle(SH_DAY02):SH_DAY02;
+    const bWords=order==="shuffle"?shuffle(SH_DAY02):SH_DAY02;
 
-    if(aWords.length)testEl.appendChild(secHead("A","한글 뜻 보고 영어 쓰기",aWords.length+"문제"));
+    testEl.appendChild(secHead("A","한글 뜻 보고 영어 쓰기","20문제"));
     const aList=document.createElement("div");aList.className="list";
     aWords.forEach((it,i)=>{const c=document.createElement("div");c.className="card";c.dataset.sec="A";c.dataset.w=it.w;c.dataset.alt=(it.alt||[]).join("|");
       c.innerHTML=`<div class="num">${i+1}</div><div class="q">${it.k}</div>
@@ -438,17 +432,17 @@ function renderSH(){
         <div class="verdict"><span class="mark"></span><span class="ansline"></span></div>`;aList.appendChild(c);});
     testEl.appendChild(aList);
 
-    if(bWords.length)testEl.appendChild(secHead("B","영어 보고 한글 뜻 쓰기",bWords.length+"문제"));
+    testEl.appendChild(secHead("B","영어 보고 한글 뜻 쓰기","20문제"));
     const bList=document.createElement("div");bList.className="list";
-    bWords.forEach((it,i)=>{const c=document.createElement("div");c.className="card";c.dataset.sec="B";c.dataset.k=it.k;c.dataset.w=it.w;
+    bWords.forEach((it,i)=>{const c=document.createElement("div");c.className="card";c.dataset.sec="B";c.dataset.k=it.k;
       c.innerHTML=`<div class="num">${i+1}</div><div class="q"><span class="en">${it.w}</span>${it.pos?`<span class="pos">${it.pos}</span>`:""}</div>
         <input class="ans" type="text" autocomplete="off" placeholder="한글 뜻 쓰기">
         <div class="verdict"><span class="mark"></span><span class="ansline"></span></div>`;bList.appendChild(c);});
     testEl.appendChild(bList);
 
-    if(cIdx.length){testEl.appendChild(secHead("C","불규칙동사 · 과거 / 과거분사",cIdx.length+"문제 (둘 다 맞아야 정답)"));
+    if(SH_IRREG.length){testEl.appendChild(secHead("C","불규칙동사 · 과거 / 과거분사","5문제 (둘 다 맞아야 정답)"));
     const cList=document.createElement("div");cList.className="list";
-    SH_IRREG.forEach((it,i)=>{if(!cIdx.includes(i))return;const c=document.createElement("div");c.className="card irr";c.dataset.sec="C";c.dataset.idx=i;
+    SH_IRREG.forEach((it,i)=>{const c=document.createElement("div");c.className="card irr";c.dataset.sec="C";c.dataset.idx=i;
       c.innerHTML=`<div class="num">${i+1}</div><div class="q"><span class="en">${it.base}</span><span class="pos">${it.k}</span></div>
         <div class="irr-inputs">
           <div class="irr-field"><label>과거형</label><input class="past" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="과거"></div>
@@ -456,11 +450,11 @@ function renderSH(){
         </div><div class="verdict"><span class="mark"></span><span class="ansline"></span></div>`;cList.appendChild(c);});
     testEl.appendChild(cList);}
 
-    if(dIdx.length)testEl.appendChild(secHead(SH_IRREG.length?"D":"C","문장 완성 · 단어를 순서대로",dIdx.length+"문제"));
+    testEl.appendChild(secHead(SH_IRREG.length?"D":"C","문장 완성 · 단어를 순서대로","3문제"));
     const dList=document.createElement("div");dList.className="list";
-    SH_SENT.forEach((it,i)=>{if(!dIdx.includes(i))return;
+    SH_SENT.forEach((it,i)=>{
       const tokens=it.en.split(/\s+/).map(t=>t.replace(/[^A-Za-z']/g,""));
-      const c=document.createElement("div");c.className="card sent";c.dataset.sec="D";c.dataset.idx=i;
+      const c=document.createElement("div");c.className="card sent";c.dataset.sec="D";
       c.dataset.answer=tokens.map(t=>t.toLowerCase()).join(" ");c.dataset.en=it.en;
       const pool=shuffle(tokens);
       c.innerHTML=`<div class="sent-head"><div class="num">${i+1}</div><div class="sent-kr">${it.k}</div></div>
@@ -502,35 +496,28 @@ function renderSH(){
     testEl.querySelectorAll('.card[data-sec="A"],.card[data-sec="B"]').forEach(c=>{if(c.querySelector("input.ans").value.trim())done++;});
     testEl.querySelectorAll(".card.irr").forEach(c=>{if(c.querySelector(".past").value.trim()&&c.querySelector(".pp").value.trim())done++;});
     testEl.querySelectorAll(".card.sent").forEach(c=>{if(c.querySelector(".sent-answer").children.length)done++;});
-    q(".pLabel").textContent=`${done} / ${curTotal} 작성`;q(".pFill").style.width=(curTotal?done/curTotal*100:0)+"%";
+    q(".pLabel").textContent=`${done} / ${SH_TOTAL} 작성`;q(".pFill").style.width=(done/SH_TOTAL*100)+"%";
   }
   function grade(){
-    const cnt=s=>testEl.querySelectorAll(`.card[data-sec="${s}"]`).length;
-    const per={A:{c:0,t:cnt("A")},B:{c:0,t:cnt("B")},C:{c:0,t:cnt("C")},D:{c:0,t:cnt("D")}};
+    const per={A:{c:0,t:20},B:{c:0,t:20},C:{c:0,t:SH_IRREG.length},D:{c:0,t:3}};
     testEl.querySelectorAll('.card[data-sec="A"]').forEach(c=>{const inp=c.querySelector("input.ans");inp.readOnly=true;const ok=engNorm(inp.value)!==""&&[c.dataset.w,...c.dataset.alt.split("|")].map(engNorm).includes(engNorm(inp.value));markCard(c,ok,c.dataset.w);if(ok)per.A.c++;});
     testEl.querySelectorAll('.card[data-sec="B"]').forEach(c=>{const inp=c.querySelector("input.ans");inp.readOnly=true;const ok=korCorrect(inp.value,c.dataset.k);markCard(c,ok,c.dataset.k);if(ok)per.B.c++;});
     testEl.querySelectorAll(".card.irr").forEach(c=>{const it=SH_IRREG[Number(c.dataset.idx)];const p=c.querySelector(".past"),pp=c.querySelector(".pp");p.readOnly=true;pp.readOnly=true;
       const ok=it.past.map(engNorm).includes(engNorm(p.value))&&(!it.pp.length||it.pp.map(engNorm).includes(engNorm(pp.value)));markCard(c,ok,`${it.past.join("/")} - ${it.pp.join("/")||"–"}`);if(ok)per.C.c++;});
     testEl.querySelectorAll(".card.sent").forEach(c=>{const words=[...c.querySelector(".sent-answer").querySelectorAll(".chip")].map(b=>b.dataset.word.toLowerCase()).join(" ");const ok=words===c.dataset.answer;markCard(c,ok,c.dataset.en);if(ok)per.D.c++;});
     graded=true;
-    const total=per.A.c+per.B.c+per.C.c+per.D.c,pct=Math.round(total/curTotal*100);
+    const total=per.A.c+per.B.c+per.C.c+per.D.c,pct=Math.round(total/SH_TOTAL*100);
     q(".sN").textContent=total;q(".sPct").textContent=pct+"%";q(".sMsg").textContent=scoreMsg(pct);
-    if(window.kidsResult)kidsResult('영어 단어(Day 04)'+(only?' 틀린 것만':'')+' '+total+'/'+curTotal+' ('+pct+'%)');
+    if(window.kidsResult)kidsResult('영어 단어(Day 02) '+total+'/'+SH_TOTAL+' ('+pct+'%)');
     const names={A:"영어쓰기",B:"한글쓰기",C:"불규칙",D:"문장완성"};
     q(".sBreak").innerHTML=["A","B","C","D"].filter(s=>per[s].t>0).map(s=>`<span class="chip-b">${names[s]} <b>${per[s].c}/${per[s].t}</b></span>`).join("");
-    const wrong={A:new Set(),B:new Set(),C:new Set(),D:new Set()};let nWrong=0;
-    testEl.querySelectorAll(".card.wrong").forEach(c=>{const s=c.dataset.sec;nWrong++;
-      if(s==="A")wrong.A.add(c.dataset.w);else if(s==="B")wrong.B.add(c.dataset.w);else wrong[s].add(Number(c.dataset.idx));});
-    lastWrong=wrong;const rw=q(".rWrong");rw.disabled=nWrong===0;rw.textContent=nWrong?`틀린 것만 다시 풀기 (${nWrong})`:"틀린 문제 없음 🎉";
     app.querySelector(".score").classList.add("show");
     q(".sBtn").textContent="채점 완료";q(".sBtn").disabled=true;
     window.scrollTo({top:0,behavior:"smooth"});
   }
-  app.querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",()=>{app.querySelectorAll("[data-order]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");order=b.dataset.order;build(only);}));
+  app.querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",()=>{app.querySelectorAll("[data-order]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");order=b.dataset.order;build();}));
   q(".sBtn").addEventListener("click",()=>{if(!graded)grade();});
-  let lastWrong=null;
-  q(".rAll").addEventListener("click",()=>build());
-  q(".rWrong").addEventListener("click",()=>{if(lastWrong)build(lastWrong);});
+  q(".rAll").addEventListener("click",build);
   q("[data-back]").addEventListener("click",()=>go(""));
   build();
 }
