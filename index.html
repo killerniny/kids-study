@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 공부방</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="config.js?v=20261209112517"></script>
-<script src="sync.js?v=20261209112517"></script>
+<script src="config.js?v=20261209203613"></script>
+<script src="sync.js?v=20261209203613"></script>
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="hubicon-180.png">
@@ -195,7 +195,7 @@ const KIDS={
          meta:[['학습','카드·플래시'],['실전','모의고사']],btn:'한자 공부하러 가기 →'},
         {go:'vocab',c:'blue',name:'📚 어휘 미션',sub:'교과 단어 79개 · 하루 10문제',big:'매일',lbl:'10문제!',
          meta:[['문제','뜻·단어·빈칸'],['힌트','한자 훈음']],btn:'오늘의 단어 풀러 가기 →'},
-        {go:'sh-english',c:'purple',name:'🔤 영어 단어시험',sub:'새 책(초록) Day 02 · 48문제',big:'매일',lbl:'단어!',
+        {go:'sh-english',c:'purple',name:'🔤 영어 단어시험',sub:'새 책(초록) Day 04 · 48문제',big:'매일',lbl:'단어!',
          meta:[['문제','영어·한글 쓰기'],['더하기','불규칙·문장']],btn:'영어 단어 풀러 가기 →'}]},
       {label:'✅ 지난 시험',done:true,items:[
         {go:'past-hanja-exam',name:'✍️ 한자 5급',sub:'대한검정회 제113회',dday:'2026-11-28',lbl:'11/28 (토)',btn:'도우미 보기 →'}]}
@@ -225,7 +225,7 @@ function frame(id){
   if(!frames[id]){
     const f=document.createElement('iframe');
     const fp=APPS[id].file.split('#');
-    f.className='frame';f.src=fp[0]+'?v=20261209112517'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
+    f.className='frame';f.src=fp[0]+'?v=20261209203613'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
     f.addEventListener('load',()=>themeTo(f));
     stage.appendChild(f);frames[id]=f;
   }
