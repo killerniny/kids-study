@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 공부방</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="config.js?v=20261209203613"></script>
-<script src="sync.js?v=20261209203613"></script>
+<script src="config.js?v=20261209224020"></script>
+<script src="sync.js?v=20261209224020"></script>
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="hubicon-180.png">
@@ -97,6 +97,27 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .khead h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.8px;line-height:1.15}
 .swap{flex:none;height:40px;padding:0 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:14px}
 .ksub{font-size:14px;color:var(--ink-soft);margin:0}
+/* 오늘 할 일 */
+.todo{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 16px 12px;margin-top:16px;border:2px solid var(--blue)}
+.todo .th{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.todo h2{font-size:19px;font-weight:900;margin:0;letter-spacing:-.5px}
+.todo .tdate{font-size:13px;color:var(--ink-soft);font-weight:700;margin-top:1px}
+.todo .tcount{flex:none;font-size:15px;font-weight:900;color:var(--blue);background:var(--blue-soft);border-radius:12px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.todo .tbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.todo .tbar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s}
+.todo ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.titem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:56px;background:var(--card)}
+.titem .box{flex:none;width:28px;height:28px;border-radius:9px;border:2.5px solid var(--ink-soft);display:grid;place-items:center;color:#fff;font-size:17px;font-weight:900}
+.titem .tt{font-size:16px;font-weight:800;line-height:1.3;word-break:keep-all}
+.titem .tm{font-size:12px;color:var(--ink-soft);font-weight:700;margin-top:1px;font-variant-numeric:tabular-nums}
+.titem.done{border-color:var(--green);background:var(--green-soft)}
+.titem.done .box{background:var(--green);border-color:var(--green)}
+.titem.done .tt{text-decoration:line-through;color:var(--ink-soft)}
+.titem:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.todo .tmsg{text-align:center;font-size:14px;font-weight:800;color:var(--green);min-height:20px;margin-top:10px}
+.todo .tempty{font-size:14px;color:var(--ink-soft);text-align:center;padding:10px 4px 4px}
+.todo .tempty button{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.todo .tsync{font-size:11px;color:var(--ink-soft);text-align:right;margin-top:6px}
 #pick[hidden],#home[hidden],#parent[hidden],.tabs[hidden]{display:none}
 .plink{margin-top:26px;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
 #parent{position:absolute;inset:0;overflow-y:auto}
@@ -144,7 +165,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     <div id="home" hidden>
       <div class="wrap">
         <div class="khead"><h1 id="khTitle"></h1><button class="swap" data-go="pick">사람 바꾸기</button></div>
-        <p class="ksub">오늘도 화이팅! 카드를 누르면 바로 열려요</p>
+        <p class="ksub">오늘도 화이팅! 할 일을 끝내면 눌러서 체크해요</p>
+        <section class="todo" id="todo" aria-live="polite"></section>
         <div id="board"></div>
         <div class="footer">엄마·아빠가 만든 우리집 공부방 ⭐</div>
       </div>
@@ -225,7 +247,7 @@ function frame(id){
   if(!frames[id]){
     const f=document.createElement('iframe');
     const fp=APPS[id].file.split('#');
-    f.className='frame';f.src=fp[0]+'?v=20261209203613'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
+    f.className='frame';f.src=fp[0]+'?v=20261209224020'+(fp[1]?'#'+fp[1]:'');f.title=APPS[id].title;f.hidden=true;
     f.addEventListener('load',()=>themeTo(f));
     stage.appendChild(f);frames[id]=f;
   }
@@ -281,6 +303,67 @@ function loadParent(){
 }
 document.getElementById('pRefresh').addEventListener('click',loadParent);
 
+/* ---------- 오늘 할 일 (주간 생활계획표 → 아이별 체크리스트, 체크는 구글 시트 todo-<아이>) ---------- */
+const TODO_WHO={seungchan:'first',seunghyun:'second'};
+const todoEl=document.getElementById('todo');
+let todoKid='',todoItems=[],todoDone={},todoDate='',todoTimer=null;
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function tmin(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+/* 공부 관련만: 과목·교재·진도 표현이 있으면 공부. '학원'(가는 일정)은 제외. 맨 앞에 #공부 를 쓰면 무조건 포함 */
+const STUDY_RE=/공부|숙제|학습|문제집|복습|예습|수학|영어|국어|과학|사회|한자|어휘|단어|독서|책|독해|쎈|빠작|오투|문해력|뉴런|식쓰기|백점백승|백전백승|계산|연산|받아쓰기|일기|엑셀|ITQ|모의고사|기출|p\.?\s?\d|\d+\s?쪽|단원|day\s?\d/i;
+function isStudy(t){t=String(t||'');if(/#공부/.test(t))return true;if(/학원/.test(t))return false;return STUDY_RE.test(t);}
+function plannerItems(data,kid){
+  const dow=new Date().getDay(),who=TODO_WHO[kid];
+  const pick=(arr,w)=>(arr||[]).filter(e=>Number(e.day)===dow&&isStudy(e.text)).map(e=>({key:w+':'+e.id+':'+e.text,text:String(e.text).replace(/#공부\s*/g,''),start:+e.start,end:+e.end,common:w==='common'}));
+  return pick(data[who],who).concat(pick(data.common,'common')).sort((a,b)=>a.start-b.start||a.end-b.end);
+}
+function renderTodo(syncMsg){
+  if(!todoKid)return;
+  const d=new Date(),n=todoItems.length,c=todoItems.filter(it=>todoDone[it.key]).length;
+  let h='<div class="th"><div><h2>✅ 오늘 할 일</h2><div class="tdate">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WK[d.getDay()]+') · 주간 생활계획표</div></div>'+(n?'<span class="tcount">'+c+' / '+n+'</span>':'')+'</div>';
+  if(!n){h+='<div class="tempty">오늘 계획표에 적힌 공부가 없어요.<br><button data-go="planner">🗓️ 계획표 보러 가기</button></div>';}
+  else{
+    h+='<div class="tbar"><i style="width:'+Math.round(c/n*100)+'%"></i></div><ul>'+todoItems.map((it,i)=>
+      '<li><button class="titem'+(todoDone[it.key]?' done':'')+'" data-ti="'+i+'" aria-pressed="'+!!todoDone[it.key]+'"><span class="box">'+(todoDone[it.key]?'✓':'')+'</span><span><div class="tt">'+esc(it.text)+'</div><div class="tm">'+tmin(it.start)+' ~ '+tmin(it.end)+(it.common?' · 같이':'')+'</div></span></button></li>').join('')+'</ul>'+
+      '<div class="tmsg">'+(c===n?'🎉 오늘 할 일 끝! 정말 잘했어!':c?'좋아, '+(n-c)+'개 남았어! 💪':'')+'</div>';
+  }
+  if(syncMsg)h+='<div class="tsync">'+esc(syncMsg)+'</div>';
+  todoEl.innerHTML=h;
+}
+function loadTodo(kid){
+  todoKid=kid;todoDate=todayKey();
+  const local=lsGet('weeklyPlanner.v3');
+  todoItems=plannerItems((local&&local.data)||{},kid);
+  const ld=lsGet('kidsTodo.'+kid);todoDone=(ld&&ld.date===todoDate&&ld.done)||{};
+  renderTodo(SY.enabled?'불러오는 중…':'');
+  if(!SY.enabled)return;
+  Promise.all([SY.get('planner').catch(()=>null),SY.get('todo-'+kid).catch(()=>null)]).then(([pl,td])=>{
+    if(kid!==todoKid)return;
+    if(pl&&pl.data)todoItems=plannerItems(pl.data,kid);
+    if(td&&td.date===todoDate&&td.done){todoDone=Object.assign({},td.done,todoDone);}
+    lsSet('kidsTodo.'+kid,{date:todoDate,done:todoDone});
+    renderTodo(pl?'☁️ 모든 기기와 같음':'⚠️ 인터넷 연결 안 됨 · 이 기기 기준');
+  });
+}
+function saveTodo(){
+  const kid=todoKid,val={date:todoDate,done:todoDone,updatedAt:Date.now()};
+  lsSet('kidsTodo.'+kid,val);
+  if(!SY.enabled)return;
+  clearTimeout(todoTimer);
+  todoTimer=setTimeout(()=>{SY.put('todo-'+kid,val).then(()=>renderTodo('☁️ 저장됨')).catch(()=>renderTodo('⚠️ 인터넷 저장 실패 · 이 기기에만 저장됨'));},500);
+}
+todoEl.addEventListener('click',e=>{
+  const b=e.target.closest('.titem');if(!b)return;
+  if(todayKey()!==todoDate){loadTodo(todoKid);return;}
+  const it=todoItems[+b.dataset.ti];if(!it)return;
+  if(todoDone[it.key])delete todoDone[it.key];else{todoDone[it.key]=Date.now();SY.log({kid:KNAME[todoKid],app:'오늘 할 일',kind:'결과',text:'✅ '+it.text});}
+  renderTodo();saveTodo();
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todoKid&&!home.hidden)loadTodo(todoKid);});
+
+
 function render(){
   let id=(location.hash||'').slice(1);
   if(!APPS[id]&&!KIDS[id]&&id!=='parent')id='pick';
@@ -300,6 +383,7 @@ function render(){
     tabs.style.gridTemplateColumns='repeat('+KIDS[kid].tabs.length+',minmax(0,1fr))';
     tabs.innerHTML=KIDS[kid].tabs.map(t=>'<button class="tab" data-go="'+t[0]+'" data-tab="'+t[0]+'"><span class="ic">'+t[1]+'</span>'+esc(t[2])+'</button>').join('');
   }
+  if(KIDS[id])loadTodo(kid);
   if(a){
     if(a.seg)lastSeg[a.group]=id;
     frame(id).hidden=false;

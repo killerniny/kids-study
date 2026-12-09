@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body><script src="../config.js?v=20261209203613"></script><script src="../sync.js?v=20261209203613"></script><style>.sync{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1efe8;color:#6b6656}.sync.ok{background:#e3f3ea;color:#1f7a4d}.sync.bad{background:#fbe6e2;color:#b3392f}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body><script src="../config.js?v=20261209224020"></script><script src="../sync.js?v=20261209224020"></script><style>.sync{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1efe8;color:#6b6656}.sync.ok{background:#e3f3ea;color:#1f7a4d}.sync.bad{background:#fbe6e2;color:#b3392f}</style>
 <style>
   :root {
     --bg: #f5f2ea; --panel: #fffdf8; --ink: #2c2a26; --ink-soft: #6f695f;
@@ -326,7 +326,7 @@
   // ---------- emoji ----------
   var EMOJI = [
     [/영어|english/i,"🔤"],[/수학|math/i,"➗"],[/국어|한글|받아쓰기/i,"✍️"],
-    [/독서|책|도서관/i,"📚"],[/숙제|공부|학습/i,"📝"],
+    [/독서|책|도서관/i,"📚"],[/쎈|빠작|오투|문해력|뉴런|식쓰기|백점백승|백전백승|문제집|단원|쪽/i,"📝"],[/숙제|공부|학습/i,"📝"],
     [/복싱|권투/i,"🥊"],[/피아노/i,"🎹"],[/바이올린|첼로|악기/i,"🎻"],
     [/농구/i,"🏀"],[/축구/i,"⚽"],[/야구/i,"⚾"],[/수영/i,"🏊"],
     [/태권도|태권|검도|유도/i,"🥋"],[/줄넘기/i,"🤸"],[/자전거/i,"🚴"],
@@ -338,6 +338,9 @@
     [/여행|나들이|외출/i,"🧳"],[/병원|치과|검진/i,"🏥"],[/교회|예배/i,"⛪"]
   ];
   function hasLeadingEmoji(s) { try { return /^\s*\p{Extended_Pictographic}/u.test(s); } catch (e) { return false; } }
+  // '#공부' 태그는 '오늘 할 일'에 넣으라는 표시일 뿐 — 계획표 화면·이미지에선 숨기고 📝로 표시 (편집창엔 그대로 남김)
+  function shown(t) { return String(t).replace(/#공부\s*/g, "").trim(); }
+  function emojiOf(t) { var em = emojiFor(shown(t)); return (em === "📌" && /#공부/.test(t)) ? "📝" : em; }
   function emojiFor(t) { if (hasLeadingEmoji(t)) return ""; for (var i=0;i<EMOJI.length;i++) if (EMOJI[i][0].test(t)) return EMOJI[i][1]; return "📌"; }
 
   // ---------- persistence ----------
@@ -483,10 +486,10 @@
         var w = 100 / e._laneCount;
         el.style.left = "calc(" + (e._lane*w) + "% + 2px)";
         el.style.width = "calc(" + w + "% - 4px)";
-        var emoji = emojiFor(e.text);
+        var emoji = emojiOf(e.text);
         el.innerHTML = '<button class="del" title="삭제" data-id="' + e.id + '" data-who="' + e.who + '">×</button>' +
           '<div class="ev-time">' + fmt(e.start) + "–" + fmt(e.end) + "</div>" +
-          '<div class="ev-text">' + (emoji?emoji+" ":"") + esc(e.text) + "</div>";
+          '<div class="ev-text">' + (emoji?emoji+" ":"") + esc(shown(e.text)) + "</div>";
         cols[d].appendChild(el);
       });
     }
@@ -796,7 +799,7 @@
         ctx.fillStyle = col; ctx.font = "700 10px " + FF;
         ctx.fillText(fmt(e.start) + "–" + fmt(e.end), bx + 8, by + 13);
         ctx.fillStyle = PAL.ink; ctx.font = "700 12px " + FF;
-        var emoji = emojiFor(e.text), label = (emoji ? emoji + " " : "") + e.text;
+        var emoji = emojiOf(e.text), label = (emoji ? emoji + " " : "") + shown(e.text);
         var maxW = bw - 14;
         if (ctx.measureText(label).width > maxW) { while (label.length > 1 && ctx.measureText(label + "…").width > maxW) label = label.slice(0, -1); label += "…"; }
         ctx.fillText(label, bx + 8, by + 28);
