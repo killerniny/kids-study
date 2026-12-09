@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>엑셀 함수 도장깨기</title>
+<script>window.kidsResult=function(t){try{if(window.parent!==window)parent.postMessage({type:"kids:result",text:String(t)},"*")}catch(e){}}</script>
+<style>
+/* VOICE: 시험 앞둔 중1 형 — 담백, 게임처럼 도장 모으기
+   IDEA: 엑셀 시트 그 자체 — 열 문자·행 번호가 있는 미니 표와 수식 입력줄(fx)
+   PICTURE: 미니 시트 + fx 입력줄이 화면의 주인공
+   COLOUR and TYPE: 엑셀 초록 #107c41 주색, 공부방 파랑 보조, 수식은 고정폭 글꼴
+   LAYOUT: 모바일 한 칼럼, 표는 가로 스크롤 */
+:root{--bg:#eef3ef;--card:#fff;--ink:#14231a;--soft:#5d6f63;--line:#d9e3dc;--xl:#107c41;--xl-soft:#e2f2e8;--blue:#2f6bff;--red:#c8352b;--red-soft:#fbe6e2;--gold:#d79b00;--shadow:0 6px 20px rgba(20,60,35,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1712;--card:#17231b;--ink:#e8f2eb;--soft:#9db3a4;--line:#2a3a2f;--xl:#3fbf78;--xl-soft:#173525;--blue:#6a9bff;--red:#f0685c;--red-soft:#3a201d;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1712;--card:#17231b;--ink:#e8f2eb;--soft:#9db3a4;--line:#2a3a2f;--xl:#3fbf78;--xl-soft:#173525;--blue:#6a9bff;--red:#f0685c;--red-soft:#3a201d;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.6px;line-height:1.15}
+.sub{color:var(--soft);font-size:14px;margin:4px 0 0}
+.hero{background:var(--xl);color:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.hero .sub{color:#dff3e7}
+.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:800}
+.bar{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:99px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.mode{background:var(--card);border-radius:16px;padding:14px 8px;box-shadow:var(--shadow);text-align:center;font-weight:900;font-size:15px;min-height:76px}
+.mode small{display:block;font-weight:700;color:var(--soft);font-size:12px;margin-top:2px}
+.mode[aria-pressed=true]{outline:3px solid var(--xl)}
+.glabel{font-size:13px;font-weight:800;color:var(--soft);margin:18px 2px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:800 14px ui-monospace,Consolas,monospace;min-height:44px}
+.chip.ok{border-color:var(--xl);background:var(--xl-soft);color:var(--xl)}
+.chip.ok::after{content:" 🟢"}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.fname{font:900 24px ui-monospace,Consolas,monospace;color:var(--xl)}
+.form{font:700 15px ui-monospace,Consolas,monospace;background:var(--xl-soft);border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.tip{background:#fff6dc;color:#5c4300;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tip{background:#3a2f10;color:#f3dc9a}}
+:root[data-theme=dark] .tip{background:#3a2f10;color:#f3dc9a}
+.sheet{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;white-space:nowrap;width:100%}
+th,td{border:1px solid var(--line);padding:4px 7px}
+th{background:var(--xl-soft);color:var(--soft);font-weight:800;text-align:center}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.hd{font-weight:800;background:#f4f7f5;text-align:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) td.hd{background:#1d2b22}}
+:root[data-theme=dark] td.hd{background:#1d2b22}
+td.hi{outline:2px solid var(--blue);outline-offset:-2px}
+.q{font-size:17px;font-weight:800;margin:12px 0 4px}
+.cell{display:inline-block;font:800 13px ui-monospace,Consolas,monospace;background:var(--blue);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+.fx{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:4px 6px 4px 10px;background:var(--card);margin-top:10px}
+.fx b{font:italic 900 16px Georgia,serif;color:var(--soft)}
+.fx input{flex:1;border:0;background:none;color:var(--ink);font:700 16px ui-monospace,Consolas,monospace;min-height:44px;outline:none}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;font-weight:900;background:var(--xl);color:#fff}
+.btn.ghost{background:var(--xl-soft);color:var(--xl)}
+.fb{margin-top:12px;border-radius:12px;padding:12px;font-size:15px}
+.fb.good{background:var(--xl-soft)}.fb.bad{background:var(--red-soft)}
+.fb code{font:700 15px ui-monospace,Consolas,monospace;word-break:break-all}
+.timer{font:900 18px ui-monospace,Consolas,monospace;color:var(--xl)}
+.result{text-align:center;font-size:40px;font-weight:900;color:var(--xl);margin:6px 0}
+.list{margin:8px 0 0;padding-left:20px}.list li{margin:6px 0}
+.note{color:var(--soft);font-size:13px;margin-top:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>📗 엑셀 함수 도장깨기</h1>
+    <p class="sub">ITQ 엑셀 제1작업에 나오는 함수 · 2번 연속 맞히면 도장 🟢</p>
+    <div class="prog"><span id="pN">0 / 0</span><div class="bar"><i id="pBar" style="width:0"></i></div></div>
+  </div>
+  <div class="modes" role="group" aria-label="모드">
+    <button class="mode" data-mode="cards" aria-pressed="true">📇 함수 카드<small>형식·예시</small></button>
+    <button class="mode" data-mode="practice" aria-pressed="false">⌨️ 직접 써보기<small>10문제씩</small></button>
+    <button class="mode" data-mode="exam" aria-pressed="false">⏱️ 실전 6문제<small>시간 재기</small></button>
+  </div>
+  <section id="vCards"></section>
+  <section id="vPractice" hidden></section>
+  <section id="vExam" hidden></section>
+  <p class="note">※ 이 앱은 함수 문법 연습용이에요. 조건부 서식·차트·필터는 실제 엑셀에서 연습하세요.</p>
+</div>
+<script>
+{
+/* ---------- 미니 시트 (B4:H10 표, G13:H13 찾기 칸) ---------- */
+const COLS=['B','C','D','E','F','G','H'];
+const HEAD=['코드','상품명','분류','출시일','가격','판매량','평점'];
+const ROWS=[
+ ['A-101','무선이어폰','음향','2025-03-12',89000,152,4.5],
+ ['B-202','스마트워치','웨어러블','2025-07-01',199000,87,4.2],
+ ['A-303','블루투스스피커','음향','2024-11-20',59000,210,4.7],
+ ['C-104','태블릿거치대','액세서리','2025-01-05',25000,340,4.1],
+ ['B-405','스마트밴드','웨어러블','2024-09-15',45000,128,3.9],
+ ['C-206','충전케이블','액세서리','2025-05-28',12000,415,4.4]
+];
+/* ---------- 함수 카드 ---------- */
+const FN=[
+ {g:'논리',n:'IF',f:'=IF(조건, 참일 때, 거짓일 때)',d:'조건이 맞으면 앞의 값, 아니면 뒤의 값을 보여줘요.',t:'글자는 "큰따옴표"로 감싸요. 빈칸은 "" (따옴표 두 개).'},
+ {g:'논리',n:'AND',f:'=AND(조건1, 조건2)',d:'조건이 모두 맞아야 TRUE. 보통 IF 안에 넣어 써요.',t:'=IF(AND(H5>=4,G5>=100),"추천","")'},
+ {g:'논리',n:'OR',f:'=OR(조건1, 조건2)',d:'조건 중 하나만 맞아도 TRUE.',t:'D8="음향" 처럼 글자 비교도 따옴표!'},
+ {g:'순위·통계',n:'RANK.EQ',f:'=RANK.EQ(내 값, 전체 범위, [0])',d:'전체 범위에서 내 값이 몇 등인지. 0 또는 생략=큰 값이 1등, 1=작은 값이 1등.',t:'범위는 $로 고정! $G$5:$G$10 — 아래로 복사해도 범위가 안 움직여요. "위"를 붙이려면 &"위"'},
+ {g:'순위·통계',n:'LARGE',f:'=LARGE(범위, k)',d:'k번째로 큰 값.',t:'두 번째로 큰 값 → k=2'},
+ {g:'순위·통계',n:'SMALL',f:'=SMALL(범위, k)',d:'k번째로 작은 값.',t:'LARGE와 헷갈리지 않기: SMALL=작은 쪽부터'},
+ {g:'순위·통계',n:'MAX',f:'=MAX(범위)',d:'가장 큰 값. MIN은 가장 작은 값.',t:'=MIN(H5:H10) 도 같은 모양'},
+ {g:'순위·통계',n:'MEDIAN',f:'=MEDIAN(범위)',d:'크기 순으로 세웠을 때 가운데 값(중앙값). 개수가 짝수면 가운데 두 값의 평균.',t:'평균(AVERAGE)과 다를 수 있어요'},
+ {g:'순위·통계',n:'COUNTIF',f:'=COUNTIF(범위, 조건)',d:'조건에 맞는 칸의 개수.',t:'비교 조건은 따옴표 안에: ">=200". 뒤에 "개" 붙이기: &"개"'},
+ {g:'순위·통계',n:'SUMIF',f:'=SUMIF(조건 범위, 조건, 더할 범위)',d:'조건에 맞는 줄만 골라 더해요.',t:'순서: 어디서 찾고 → 무엇을 → 무엇을 더할지'},
+ {g:'순위·통계',n:'AVERAGEIF',f:'=AVERAGEIF(조건 범위, 조건, 평균 낼 범위)',d:'조건에 맞는 줄만 골라 평균.',t:'SUMIF와 인수 순서가 같아요'},
+ {g:'순위·통계',n:'SUMPRODUCT',f:'=SUMPRODUCT(범위1, 범위2)',d:'같은 줄끼리 곱한 뒤 모두 더해요. (가격×판매량의 합 = 총매출)',t:'두 범위의 칸 수가 같아야 해요'},
+ {g:'데이터베이스',n:'DSUM',f:'=DSUM(표 전체, 열, 조건 범위)',d:'표에서 조건에 맞는 줄의 특정 열을 더해요. DAVERAGE=평균, DMAX=최대.',t:'표 전체는 제목 줄(4행)부터! 열은 제목 칸(G4) 또는 번호(6). 조건 범위는 제목+값 (D4:D5)'},
+ {g:'데이터베이스',n:'DAVERAGE',f:'=DAVERAGE(표 전체, 열, 조건 범위)',d:'조건에 맞는 줄의 특정 열 평균.',t:'열 번호는 표의 첫 열(B)이 1번: B1 C2 D3 E4 F5 G6 H7'},
+ {g:'데이터베이스',n:'DMAX',f:'=DMAX(표 전체, 열, 조건 범위)',d:'조건에 맞는 줄 중 가장 큰 값.',t:'DMIN은 가장 작은 값'},
+ {g:'찾기',n:'VLOOKUP',f:'=VLOOKUP(찾을 값, 표 범위, 열 번호, 0)',d:'표의 첫 열에서 찾을 값을 찾아, 같은 줄의 열 번호 칸 값을 가져와요.',t:'찾을 값은 표 범위의 맨 왼쪽 열에 있어야 해요. 마지막 0(=FALSE)은 "정확히 같은 것"'},
+ {g:'찾기',n:'INDEX',f:'=INDEX(가져올 범위, 몇 번째)',d:'범위에서 몇 번째 값을 꺼내요. MATCH와 짝꿍.',t:'=INDEX(G5:G10, MATCH(H13, C5:C10, 0))'},
+ {g:'찾기',n:'MATCH',f:'=MATCH(찾을 값, 찾을 범위, 0)',d:'찾을 값이 범위에서 몇 번째에 있는지.',t:'마지막 0 잊지 않기 (정확히 일치)'},
+ {g:'찾기',n:'CHOOSE',f:'=CHOOSE(번호, 1일 때, 2일 때, …)',d:'번호에 맞는 값을 골라요.',t:'MID·WEEKDAY와 자주 같이 나와요'},
+ {g:'글자',n:'LEFT',f:'=LEFT(글자, 개수)',d:'왼쪽에서 개수만큼. RIGHT는 오른쪽에서.',t:'=LEFT(B8,1) → "C"'},
+ {g:'글자',n:'RIGHT',f:'=RIGHT(글자, 개수)',d:'오른쪽에서 개수만큼.',t:'결과는 글자예요: "05"'},
+ {g:'글자',n:'MID',f:'=MID(글자, 시작 위치, 개수)',d:'가운데에서 시작 위치부터 개수만큼.',t:'A-101 → 1번째 A, 2번째 -, 3번째 1'},
+ {g:'글자',n:'REPT',f:'=REPT("★", 횟수)',d:'글자를 횟수만큼 반복.',t:'횟수가 소수면 INT로 정수로: REPT("★",INT(H5))'},
+ {g:'글자',n:'&',f:'=값 & "글자"',d:'결과 뒤에 글자를 붙여요.',t:'=YEAR(E5)&"년" → 2025년'},
+ {g:'날짜',n:'YEAR',f:'=YEAR(날짜)',d:'연도만. MONTH=월, DAY=일.',t:'=MONTH(E6)&"월"'},
+ {g:'날짜',n:'WEEKDAY',f:'=WEEKDAY(날짜, 2)',d:'요일 번호. 2를 넣으면 월=1 … 일=7, 생략하면 일=1 … 토=7.',t:'요일 이름은 CHOOSE와 함께'},
+ {g:'수학',n:'ROUND',f:'=ROUND(수, 자릿수)',d:'반올림. 자릿수 0=정수, 1=소수 첫째, -1=십의 자리, -3=천의 자리.',t:'ROUNDUP=올림, ROUNDDOWN=내림 (모양 같음)'},
+ {g:'수학',n:'ROUNDUP',f:'=ROUNDUP(수, 자릿수)',d:'무조건 올림.',t:'97,900 → 천의 자리 올림 → 98,000'},
+ {g:'수학',n:'INT',f:'=INT(수)',d:'소수점 아래를 버리고 정수만.',t:'152÷12=12.66… → 12'},
+ {g:'수학',n:'MOD',f:'=MOD(수, 나눌 수)',d:'나눈 나머지.',t:'=MOD(152,12) → 8'}
+];
+/* ---------- 문제 (정답은 위 표 기준으로 계산) ---------- */
+const QS=[
+ {id:1,fn:['IF'],c:'I7',hi:'G7',q:'판매량이 200 이상이면 "인기", 아니면 빈칸',a:['=IF(G7>=200,"인기","")'],r:'인기'},
+ {id:2,fn:['IF','AND'],c:'I5',hi:'H5',q:'평점이 4 이상이고 판매량이 100 이상이면 "추천", 아니면 빈칸',a:['=IF(AND(H5>=4,G5>=100),"추천","")','=IF(AND(G5>=100,H5>=4),"추천","")'],r:'추천'},
+ {id:3,fn:['IF','OR'],c:'I8',hi:'D8',q:'분류가 "음향" 또는 "웨어러블"이면 "전자", 아니면 "기타"',a:['=IF(OR(D8="음향",D8="웨어러블"),"전자","기타")','=IF(OR(D8="웨어러블",D8="음향"),"전자","기타")'],r:'기타'},
+ {id:4,fn:['RANK.EQ','&'],c:'I5',hi:'G5',q:'판매량이 큰 순서대로 순위를 구하고 "위"를 붙이시오 (아래로 복사할 수 있게)',a:['=RANK.EQ(G5,$G$5:$G$10)&"위"','=RANK.EQ(G5,$G$5:$G$10,0)&"위"'],abs:true,r:'4위'},
+ {id:5,fn:['RANK.EQ'],c:'I6',hi:'G6',q:'판매량이 큰 순서대로 순위 (범위는 $로 고정)',a:['=RANK.EQ(G6,$G$5:$G$10)','=RANK.EQ(G6,$G$5:$G$10,0)'],abs:true,r:'6'},
+ {id:6,fn:['LARGE'],c:'H12',hi:'G5',q:'판매량 중 두 번째로 큰 값',a:['=LARGE(G5:G10,2)'],r:'340'},
+ {id:7,fn:['SMALL'],c:'H12',hi:'F5',q:'가격 중 두 번째로 작은 값',a:['=SMALL(F5:F10,2)'],r:'25,000'},
+ {id:8,fn:['MAX'],c:'H12',hi:'F5',q:'가장 비싼 가격',a:['=MAX(F5:F10)'],r:'199,000'},
+ {id:9,fn:['MAX'],c:'H12',hi:'H5',q:'가장 낮은 평점 (MIN 함수)',a:['=MIN(H5:H10)'],r:'3.9'},
+ {id:10,fn:['MEDIAN'],c:'H12',hi:'G5',q:'판매량의 중앙값',a:['=MEDIAN(G5:G10)'],r:'181'},
+ {id:11,fn:['COUNTIF','&'],c:'H12',hi:'D5',q:'분류가 "음향"인 상품 수를 구하고 "개"를 붙이시오',a:['=COUNTIF(D5:D10,"음향")&"개"'],r:'2개'},
+ {id:12,fn:['COUNTIF'],c:'H12',hi:'G5',q:'판매량이 200 이상인 상품 수',a:['=COUNTIF(G5:G10,">=200")'],r:'3'},
+ {id:13,fn:['SUMIF'],c:'H12',hi:'D5',q:'분류가 "웨어러블"인 상품의 판매량 합계',a:['=SUMIF(D5:D10,"웨어러블",G5:G10)'],r:'215'},
+ {id:14,fn:['AVERAGEIF'],c:'H12',hi:'D5',q:'분류가 "액세서리"인 상품의 평균 가격',a:['=AVERAGEIF(D5:D10,"액세서리",F5:F10)'],r:'18,500'},
+ {id:15,fn:['SUMPRODUCT'],c:'H12',hi:'F5',q:'총 매출 (가격 × 판매량의 합)',a:['=SUMPRODUCT(F5:F10,G5:G10)','=SUMPRODUCT(G5:G10,F5:F10)'],r:'62,471,000'},
+ {id:16,fn:['DSUM'],c:'H12',hi:'D5',q:'분류가 "음향"인 상품의 판매량 합계 (DSUM, 조건 범위 D4:D5)',a:['=DSUM(B4:H10,G4,D4:D5)','=DSUM(B4:H10,6,D4:D5)'],r:'362'},
+ {id:17,fn:['DAVERAGE'],c:'H12',hi:'D5',q:'분류가 "음향"인 상품의 평균 평점 (DAVERAGE, 조건 범위 D4:D5)',a:['=DAVERAGE(B4:H10,H4,D4:D5)','=DAVERAGE(B4:H10,7,D4:D5)'],r:'4.6'},
+ {id:18,fn:['DMAX'],c:'H12',hi:'D5',q:'분류가 "음향"인 상품 중 가장 비싼 가격 (DMAX, 조건 범위 D4:D5)',a:['=DMAX(B4:H10,F4,D4:D5)','=DMAX(B4:H10,5,D4:D5)'],r:'89,000'},
+ {id:19,fn:['VLOOKUP'],c:'H14',hi:'H13',q:'H13에 적힌 상품명의 판매량 (VLOOKUP)',a:['=VLOOKUP(H13,C5:H10,5,0)','=VLOOKUP(H13,C5:H10,5,FALSE)','=VLOOKUP(H13,$C$5:$H$10,5,0)','=VLOOKUP(H13,$C$5:$H$10,5,FALSE)'],r:'128'},
+ {id:20,fn:['INDEX','MATCH'],c:'H14',hi:'H13',q:'H13에 적힌 상품명의 판매량 (INDEX와 MATCH)',a:['=INDEX(G5:G10,MATCH(H13,C5:C10,0))'],r:'128'},
+ {id:21,fn:['CHOOSE','MID'],c:'I6',hi:'B6',q:'코드의 세 번째 글자가 1이면 "1공장", 2이면 "2공장", 3이면 "3공장"',a:['=CHOOSE(MID(B6,3,1),"1공장","2공장","3공장")'],r:'2공장'},
+ {id:22,fn:['IF','LEFT'],c:'I8',hi:'B8',q:'코드의 첫 글자가 "C"이면 "액세서리팀", 아니면 "전자팀"',a:['=IF(LEFT(B8,1)="C","액세서리팀","전자팀")'],r:'액세서리팀'},
+ {id:23,fn:['RIGHT'],c:'I9',hi:'B9',q:'코드의 마지막 두 글자',a:['=RIGHT(B9,2)'],r:'05'},
+ {id:24,fn:['REPT'],c:'I5',hi:'H5',q:'평점의 정수 부분만큼 "★" 표시',a:['=REPT("★",INT(H5))'],r:'★★★★'},
+ {id:25,fn:['YEAR','&'],c:'I5',hi:'E5',q:'출시일의 연도를 구하고 "년"을 붙이시오',a:['=YEAR(E5)&"년"'],r:'2025년'},
+ {id:26,fn:['YEAR','&'],c:'I6',hi:'E6',q:'출시일의 월을 구하고 "월"을 붙이시오 (MONTH 함수)',a:['=MONTH(E6)&"월"'],r:'7월'},
+ {id:27,fn:['CHOOSE','WEEKDAY'],c:'I5',hi:'E5',q:'출시일의 요일을 "월요일"~"일요일"로 (CHOOSE, WEEKDAY)',a:['=CHOOSE(WEEKDAY(E5,2),"월요일","화요일","수요일","목요일","금요일","토요일","일요일")','=CHOOSE(WEEKDAY(E5),"일요일","월요일","화요일","수요일","목요일","금요일","토요일")','=CHOOSE(WEEKDAY(E5,1),"일요일","월요일","화요일","수요일","목요일","금요일","토요일")'],r:'수요일'},
+ {id:28,fn:['ROUND'],c:'H12',hi:'F5',q:'평균 가격을 천의 자리까지 반올림 (ROUND, AVERAGE)',a:['=ROUND(AVERAGE(F5:F10),-3)'],r:'72,000'},
+ {id:29,fn:['ROUNDUP'],c:'I5',hi:'F5',q:'가격에 1.1을 곱한 값을 천의 자리까지 올림',a:['=ROUNDUP(F5*1.1,-3)','=ROUNDUP(1.1*F5,-3)'],r:'98,000'},
+ {id:30,fn:['INT'],c:'I5',hi:'G5',q:'판매량을 12개씩 박스에 담을 때 박스 수 (나머지는 버림)',a:['=INT(G5/12)'],r:'12'},
+ {id:31,fn:['MOD'],c:'I5',hi:'G5',q:'판매량을 12개씩 박스에 담고 남는 개수',a:['=MOD(G5,12)'],r:'8'}
+];
+
+/* ---------- 채점 ---------- */
+function norm(s){
+  s=String(s||'').trim().replace(/[“”＂]/g,'"').replace(/[‘’]/g,"'").replace(/，/g,',').replace(/＝/g,'=');
+  if(s&&s[0]!=='=')s='='+s;
+  let out='',inQ=false;
+  for(const ch of s){ if(ch==='"'){inQ=!inQ;out+=ch;continue;} if(inQ){out+=ch;continue;} if(/\s/.test(ch))continue; out+=ch.toUpperCase(); }
+  return out;
+}
+const noD=s=>s.replace(/\$/g,'');
+function check(q,input){
+  const u=norm(input); if(u.length<2)return {ok:false,why:'수식을 입력해 주세요.'};
+  const okExact=q.a.some(a=>norm(a)===u);
+  const okLoose=q.a.some(a=>noD(norm(a))===noD(u));
+  if(q.abs){
+    if(okLoose&&/\$?[A-Z]+\$\d+:\$?[A-Z]+\$\d+/.test(u))return {ok:true};
+    if(okLoose)return {ok:false,why:'거의 맞았어요! 순위 범위에 $가 빠졌어요. 아래로 복사하면 범위가 밀려요 → $G$5:$G$10'};
+  }else if(okExact||okLoose)return {ok:true};
+  if(!u.startsWith('=')||(u.match(/\(/g)||[]).length!==(u.match(/\)/g)||[]).length)return {ok:false,why:'괄호 ( ) 개수가 맞지 않아요.'};
+  if((u.match(/"/g)||[]).length%2)return {ok:false,why:'따옴표 " 가 짝이 안 맞아요.'};
+  return {ok:false,why:''};
+}
+
+/* ---------- 진도 (도장) ---------- */
+const KEY='seungchan-excel-func-v1';
+let st={fn:{},wrong:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.fn)st=o;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+const FN_OF_Q=QS.reduce((m,q)=>{q.fn.forEach(f=>{(m[f]=m[f]||[]).push(q.id);});return m;},{});
+function stamped(n){return (st.fn[n]||0)>=2;}
+function mark(q,ok){
+  q.fn.forEach(f=>{st.fn[f]=ok?Math.min(9,(st.fn[f]||0)+1):(stamped(f)?2:0);});
+  st.wrong=st.wrong.filter(id=>id!==q.id); if(!ok)st.wrong.push(q.id);
+  save(); progress();
+}
+const TARGET=FN.filter(f=>FN_OF_Q[f.n]);
+function progress(){const n=TARGET.filter(f=>stamped(f.n)).length;document.getElementById('pN').textContent='도장 '+n+' / '+TARGET.length;document.getElementById('pBar').style.width=Math.round(n/TARGET.length*100)+'%';}
+
+/* ---------- 그리기 도우미 ---------- */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(v){return typeof v==='number'?(Number.isInteger(v)?v.toLocaleString('ko-KR'):String(v)):v;}
+function sheet(hi){
+  const hc=hi?hi.replace(/\d+/,''):'',hr=hi?+hi.replace(/\D+/,''):0;
+  let h='<div class="sheet"><table><tr><th></th>'+COLS.map(c=>'<th>'+c+'</th>').join('')+'<th>I</th></tr>';
+  h+='<tr><th>4</th>'+HEAD.map((t,i)=>'<td class="hd'+(hc===COLS[i]&&hr===4?' hi':'')+'">'+esc(t)+'</td>').join('')+'<td class="hd">비고</td></tr>';
+  ROWS.forEach((r,ri)=>{const rn=ri+5;h+='<tr><th>'+rn+'</th>'+r.map((v,i)=>'<td class="'+(typeof v==='number'?'num':'')+(hc===COLS[i]&&hr===rn?' hi':'')+'">'+esc(fmt(v))+'</td>').join('')+'<td></td></tr>';});
+  h+='<tr><th>13</th><td colspan="5"></td><td class="hd">상품명</td><td class="'+(hi==='H13'?'hi':'')+'">스마트밴드</td><td></td></tr></table></div>';
+  return h;
+}
+function feedback(q,res){
+  return res.ok?'<div class="fb good">⭕ 정답! 결과: <b>'+esc(q.r)+'</b></div>'
+   :'<div class="fb bad">❌ '+(res.why?esc(res.why)+'<br>':'')+'정답 예시: <code>'+esc(q.a[0])+'</code><br>결과: <b>'+esc(q.r)+'</b></div>';
+}
+
+/* ---------- 함수 카드 ---------- */
+let openFn=null;
+function renderCards(){
+  const groups=[...new Set(TARGET.map(f=>f.g))];
+  let h=groups.map(g=>'<div class="glabel">'+esc(g)+'</div><div class="chips">'+TARGET.filter(f=>f.g===g).map(f=>'<button class="chip'+(stamped(f.n)?' ok':'')+'" data-fn="'+esc(f.n)+'">'+esc(f.n)+'</button>').join('')+'</div>').join('');
+  if(openFn){
+    const f=FN.find(x=>x.n===openFn),q=QS.find(x=>x.fn.includes(openFn));
+    h='<div class="card" id="fnCard"><div class="fname">'+esc(f.n)+(stamped(f.n)?' 🟢':'')+'</div><div class="form">'+esc(f.f)+'</div><div>'+esc(f.d)+'</div><div class="tip">💡 '+esc(f.t)+'</div>'+
+      (q?'<div class="q"><span class="cell">'+q.c+'</span>예시: '+esc(q.q)+'</div>'+sheet(q.hi)+'<div class="fb good"><code>'+esc(q.a[0])+'</code> → <b>'+esc(q.r)+'</b></div>':'')+
+      '<div class="btns"><button class="btn" data-try="'+esc(f.n)+'">이 함수 문제 풀기</button><button class="btn ghost" data-close>목록으로</button></div></div>'+h;
+  }
+  $('vCards').innerHTML=h;
+  if(openFn)$('fnCard').scrollIntoView({block:'start'});
+}
+
+/* ---------- 직접 써보기 ---------- */
+let P=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startPractice(only){
+  let pool;
+  if(only)pool=shuffle(QS.filter(q=>q.fn.includes(only)));
+  else{const wrong=QS.filter(q=>st.wrong.includes(q.id)),todo=QS.filter(q=>!q.fn.every(stamped)&&!st.wrong.includes(q.id)),rest=QS.filter(q=>q.fn.every(stamped)&&!st.wrong.includes(q.id));pool=shuffle(wrong).concat(shuffle(todo),shuffle(rest)).slice(0,10);}
+  P={list:pool,i:0,ok:0,done:false,only};
+  renderPractice();
+}
+function renderPractice(){
+  if(!P){$('vPractice').innerHTML='<div class="card"><div class="q">⌨️ 직접 써보기</div><p>표를 보고 수식을 직접 쳐요. 틀린 문제·아직 도장 없는 함수부터 나와요.</p><div class="btns"><button class="btn" data-start>10문제 시작</button>'+(st.wrong.length?'<button class="btn ghost" data-start-wrong>틀린 것만 ('+st.wrong.length+')</button>':'')+'</div></div>';return;}
+  if(P.i>=P.list.length){
+    $('vPractice').innerHTML='<div class="card" style="text-align:center"><div class="result">'+P.ok+' / '+P.list.length+'</div><p>'+(P.ok===P.list.length?'완벽해요! 🏆':'틀린 문제는 "틀린 것만"으로 다시!')+'</p><div class="btns" style="justify-content:center"><button class="btn" data-start>다시 10문제</button>'+(st.wrong.length?'<button class="btn ghost" data-start-wrong>틀린 것만 ('+st.wrong.length+')</button>':'')+'</div></div>';
+    if(!P.logged){P.logged=true;kidsResult('엑셀 함수 연습 '+P.ok+'/'+P.list.length+(P.only?' ('+P.only+')':''));}
+    return;
+  }
+  const q=P.list[P.i];
+  $('vPractice').innerHTML='<div class="card"><div class="sub">'+(P.i+1)+' / '+P.list.length+' · '+q.fn.map(esc).join(' + ')+'</div><div class="q"><span class="cell">'+q.c+'</span>'+esc(q.q)+'</div>'+sheet(q.hi)+
+    '<form id="pf"><div class="fx"><b>fx</b><input id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="=수식 입력" aria-label="수식"></div><div class="btns"><button class="btn" id="pgo">채점</button></div></form><div id="pfb"></div></div>';
+  $('pin').focus({preventScroll:true});
+}
+function gradePractice(){
+  const q=P.list[P.i];
+  if(P.done){P.i++;P.done=false;renderPractice();return;}
+  const res=check(q,$('pin').value);
+  if(!res.ok&&res.why==='수식을 입력해 주세요.'){$('pfb').innerHTML='<div class="fb bad">'+res.why+'</div>';return;}
+  if(res.ok)P.ok++;
+  mark(q,res.ok);P.done=true;
+  $('pin').readOnly=true;$('pfb').innerHTML=feedback(q,res);$('pgo').textContent=P.i+1<P.list.length?'다음 문제 →':'결과 보기';
+}
+
+/* ---------- 실전 6문제 ---------- */
+let E=null,tick=null;
+function startExam(){
+  const byGroup={};QS.forEach(q=>{const g=(FN.find(f=>f.n===q.fn[0])||{}).g;(byGroup[g]=byGroup[g]||[]).push(q);});
+  const gs=shuffle(Object.keys(byGroup));let pick=gs.map(g=>shuffle(byGroup[g])[0]);
+  pick=pick.concat(shuffle(QS.filter(q=>!pick.includes(q)))).slice(0,6);
+  E={list:pick,t0:Date.now(),done:false};renderExam();
+  clearInterval(tick);tick=setInterval(()=>{const el=$('etime');if(el&&E&&!E.done)el.textContent=mmss(Date.now()-E.t0);},1000);
+}
+function mmss(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function renderExam(){
+  if(!E){$('vExam').innerHTML='<div class="card"><div class="q">⏱️ 실전 6문제</div><p>시험의 제1작업처럼 서로 다른 함수 6문제를 한 번에 풀어요. 다 쓰고 한 번에 채점!</p><div class="btns"><button class="btn" data-exam>시작</button></div></div>';return;}
+  $('vExam').innerHTML='<div class="card"><div class="q" style="display:flex;justify-content:space-between"><span>실전 6문제</span><span class="timer" id="etime">'+mmss(Date.now()-E.t0)+'</span></div>'+sheet('')+
+    E.list.map((q,i)=>'<div class="q">('+(i+1)+') <span class="cell">'+q.c+'</span>'+esc(q.q)+'</div><div class="fx"><b>fx</b><input data-ei="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="=수식 입력" aria-label="('+(i+1)+') 수식"></div><div id="efb'+i+'"></div>').join('')+
+    '<div class="btns"><button class="btn" data-esubmit>채점하기</button></div><div id="eres"></div></div>';
+}
+function gradeExam(){
+  if(!E||E.done)return;E.done=true;let ok=0;
+  E.list.forEach((q,i)=>{const inp=document.querySelector('[data-ei="'+i+'"]');const res=check(q,inp.value);inp.readOnly=true;if(res.ok)ok++;mark(q,res.ok);$('efb'+i).innerHTML=feedback(q,res);});
+  const t=mmss(Date.now()-E.t0);
+  $('eres').innerHTML='<div class="result">'+ok+' / 6</div><p style="text-align:center">걸린 시간 '+t+'</p><div class="btns" style="justify-content:center"><button class="btn" data-exam>새 6문제</button></div>';
+  document.querySelector('[data-esubmit]').disabled=true;
+  kidsResult('엑셀 함수 실전 '+ok+'/6 ('+t+')');
+}
+
+/* ---------- 모드 전환·이벤트 ---------- */
+function setMode(m){
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+  $('vCards').hidden=m!=='cards';$('vPractice').hidden=m!=='practice';$('vExam').hidden=m!=='exam';
+  if(m==='cards')renderCards();if(m==='practice'&&(!P||P.i>=P.list.length))renderPractice();if(m==='exam'&&!E)renderExam();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.mode)setMode(t.dataset.mode);
+  else if(t.dataset.fn){openFn=t.dataset.fn;renderCards();}
+  else if(t.hasAttribute('data-close')){openFn=null;renderCards();window.scrollTo({top:0});}
+  else if(t.dataset.try){setMode('practice');startPractice(t.dataset.try);}
+  else if(t.hasAttribute('data-start')){startPractice();}
+  else if(t.hasAttribute('data-start-wrong')){P={list:shuffle(QS.filter(q=>st.wrong.includes(q.id))).slice(0,10),i:0,ok:0,done:false};renderPractice();}
+  else if(t.hasAttribute('data-exam')){startExam();}
+  else if(t.hasAttribute('data-esubmit')){gradeExam();}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();gradePractice();}});
+progress();renderCards();
+}
+</script>
+</body>
+</html>
