@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body><script src="../config.js?v=20261212091202"></script><script src="../sync.js?v=20261212091202"></script><style>.sync{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1efe8;color:#6b6656}.sync.ok{background:#e3f3ea;color:#1f7a4d}.sync.bad{background:#fbe6e2;color:#b3392f}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body><script src="../config.js?v=20261212092524"></script><script src="../sync.js?v=20261212092524"></script><style>.sync{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1efe8;color:#6b6656}.sync.ok{background:#e3f3ea;color:#1f7a4d}.sync.bad{background:#fbe6e2;color:#b3392f}</style>
 <style>
   :root {
     --bg: #f5f2ea; --panel: #fffdf8; --ink: #2c2a26; --ink-soft: #6f695f;
@@ -112,6 +112,16 @@
   .event:hover .del { display: block; }
   .event .del:hover { background: var(--danger); color: #fff; }
   .event.dragging { z-index: 40; cursor: grabbing; opacity: .92; box-shadow: 0 10px 26px rgba(0,0,0,.3); pointer-events: none; }
+  .event .rz { position: absolute; left: 0; right: 0; height: min(12px, 30%); cursor: ns-resize; }
+  .event .rz.top { top: 0; }
+  .event .rz.bottom { bottom: 0; }
+  .event .rz::after { content: ""; position: absolute; left: 50%; width: 22px; height: 3px; margin-left: -11px; border-radius: 3px; background: var(--evc); opacity: 0; }
+  .event .rz.top::after { top: 1px; }
+  .event .rz.bottom::after { bottom: 1px; }
+  .event:hover .rz::after, .event.resizing .rz::after { opacity: .75; }
+  .event .del { z-index: 2; }
+  .event.resizing { z-index: 40; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .board.resizing, .board.resizing * { cursor: ns-resize !important; }
   .event.copying { outline: 2px dashed var(--evc); outline-offset: 1px; }
   .event.copying::after { content: "복사"; position: absolute; top: 2px; right: 3px; font-size: 9px; font-weight: 800; color: #fff; background: var(--evc); padding: 1px 5px; border-radius: 6px; }
 
@@ -220,7 +230,7 @@
     <button class="ghost" id="backupBtn">💾 백업 · 공유</button>
     <button class="ghost" id="sampleBtn">예시 일정 불러오기</button>
     <button class="ghost" id="clearBtn">전체 지우기</button>
-    <span class="hint">💡 빈 칸 드래그 = 새 일정 (터치는 길게 누른 뒤 드래그) · 일정 클릭 = 수정 · 드래그 = 이동 · Ctrl+드래그 = 복사</span>
+    <span class="hint">💡 빈 칸 드래그 = 새 일정 (터치는 길게 누른 뒤 드래그) · 일정 클릭 = 수정 · 드래그 = 이동 · 위아래 끝 드래그 = 시간 늘리기 · Ctrl+드래그 = 복사</span>
     <span class="spacer"></span>
     <span class="count" id="count"></span>
   </div>
@@ -609,7 +619,8 @@
         var emoji = emojiOf(e.text);
         el.innerHTML = '<button class="del" title="삭제" data-id="' + e.id + '" data-who="' + e.who + '">×</button>' +
           '<div class="ev-time">' + fmt(e.start) + "–" + fmt(e.end) + "</div>" +
-          '<div class="ev-text">' + (emoji?emoji+" ":"") + esc(shown(e.text)) + "</div>";
+          '<div class="ev-text">' + (emoji?emoji+" ":"") + esc(shown(e.text)) + "</div>" +
+          '<div class="rz top" title="시작 시간 늘리기·줄이기"></div><div class="rz bottom" title="종료 시간 늘리기·줄이기"></div>';
         cols[d].appendChild(el);
       });
     }
@@ -659,9 +670,12 @@
     e.preventDefault();
     var r = el.getBoundingClientRect();
     drag = { el: el, ev: ev, who: who, offX: e.clientX - r.left, offY: e.clientY - r.top, w: r.width, h: r.height, moved: false, startX: e.clientX, startY: e.clientY };
+    var rz = e.target.closest(".rz");
+    if (rz) { drag.edge = rz.classList.contains("top") ? "top" : "bottom"; drag.s = ev.start; drag.e = ev.end; }
   });
   document.addEventListener("mousemove", function (e) {
     if (!drag) return;
+    if (drag.edge) { resizeTo(e.clientY); return; }
     if (!drag.moved) {
       if (Math.abs(e.clientX - drag.startX) < 4 && Math.abs(e.clientY - drag.startY) < 4) return;
       drag.moved = true;
@@ -675,10 +689,30 @@
     drag.el.style.top = (e.clientY - drag.offY) + "px";
     drag.el.classList.toggle("copying", !!(e.ctrlKey || e.metaKey));
   });
+  // 위·아래 끝을 잡고 끌면 그쪽 시간만 10분 단위로 바뀐다 (최소 10분)
+  function resizeTo(y) {
+    var dy = y - drag.startY, ev = drag.ev;
+    if (!drag.moved) {
+      if (Math.abs(dy) < 4) return;
+      drag.moved = true;
+      drag.el.classList.add("resizing"); board.parentNode.classList.add("resizing");
+    }
+    function snap10(m) { return Math.round((m + dy / PXPMIN) / 10) * 10; }
+    if (drag.edge === "top") drag.s = Math.max(DAY_START, Math.min(snap10(ev.start), ev.end - 10));
+    else drag.e = Math.min(DAY_END, Math.max(snap10(ev.end), ev.start + 10));
+    drag.el.style.top = ((drag.s - DAY_START) * PXPMIN) + "px";
+    drag.el.style.height = Math.max((drag.e - drag.s) * PXPMIN, 20) + "px";
+    drag.el.querySelector(".ev-time").textContent = fmt(drag.s) + "–" + fmt(drag.e);
+  }
   document.addEventListener("mouseup", function (e) {
     if (!drag) return;
     var d = drag; drag = null;
     if (!d.moved) { openEdit(d.who, d.ev); return; }
+    if (d.edge) {
+      board.parentNode.classList.remove("resizing");
+      if (d.s !== d.ev.start || d.e !== d.ev.end) { d.ev.start = d.s; d.ev.end = d.e; save(); }
+      render(); return;
+    }
     var copy = !!(e.ctrlKey || e.metaKey);
     var target = document.elementFromPoint(e.clientX, e.clientY);
     var col = target ? target.closest(".day-col") : null;
