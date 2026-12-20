@@ -188,43 +188,43 @@ const SC_WORDS=[
   {u:17,n:33,w:"make a point of ~ing",k:"~을 습관으로 하다"},{u:17,n:34,w:"as it were",k:"즉, 다시 말하면"},
   {u:17,n:35,w:"in relation to",k:"~에 관하여"},
 ];
-// 승현 — AVOCADO(새 책·초록) Day 06
-const SH_DAY06=[
-  {n:1,w:"highway",pos:"n.",k:"고속도로"},
-  {n:2,w:"record",pos:"n.",k:"음반, 레코드"},
-  {n:3,w:"tradition",pos:"n.",k:"전통"},
-  {n:4,w:"variety",pos:"n.",k:"다양성"},
-  {n:5,w:"combination",pos:"n.",k:"조합, 결합"},
-  {n:6,w:"conversation",pos:"n.",k:"대화, 회화"},
-  {n:7,w:"traveling",pos:"n.",k:"여행, 이동"},
-  {n:8,w:"video chatting",pos:"n.",k:"화상 채팅"},
-  {n:9,w:"spread",pos:"v.",k:"퍼뜨리다, 확산시키다"},
-  {n:10,w:"borrow",pos:"v.",k:"빌리다"},
-  {n:11,w:"sidewalk",pos:"n.",k:"인도, 보도"},
-  {n:12,w:"perform",pos:"v.",k:"공연하다"},
-  {n:13,w:"directly",pos:"adv.",k:"직접적으로"},
-  {n:14,w:"expert",pos:"n.",k:"전문가"},
-  {n:15,w:"mercy",pos:"n.",k:"자비"},
-  {n:16,w:"homeless",pos:"adj.",k:"집 없는"},
-  {n:17,w:"pill",pos:"n.",k:"알약"},
-  {n:18,w:"drill",pos:"n.",k:"(비상시를 대비한) 훈련"},
-  {n:19,w:"desktop",pos:"n.",k:"(탁상용) 컴퓨터"},
-  {n:20,w:"staircase",pos:"n.",k:"계단"},
+// 승현 — AVOCADO(새 책·초록) Day 07
+const SH_DAY07=[
+  {n:1,w:"invite",pos:"v.",k:"초대하다, 초청하다"},
+  {n:2,w:"different",pos:"adj.",k:"다른"},
+  {n:3,w:"explain",pos:"v.",k:"설명하다"},
+  {n:4,w:"polite",pos:"adj.",k:"예의 바른, 공손한"},
+  {n:5,w:"plate",pos:"n.",k:"접시, 그릇"},
+  {n:6,w:"culture",pos:"n.",k:"문화"},
+  {n:7,w:"move in",pos:"",k:"이사를 들다"},
+  {n:8,w:"become friends",pos:"",k:"친구가 되다"},
+  {n:9,w:"wait for",pos:"",k:"~를 기다리다"},
+  {n:10,w:"be satisfied with",pos:"",k:"~에 만족하다"},
+  {n:11,w:"volunteer",pos:"n.",k:"자원해서 하는 사람, 자발적으로 하는 사람, 자원봉사자"},
+  {n:12,w:"swell",pos:"v.",k:"부어오르다, 붓다"},
+  {n:13,w:"merchant",pos:"n.",k:"상인"},
+  {n:14,w:"attempt",pos:"v.",k:"(힘든 일을) 시도하다"},
+  {n:15,w:"chemical",pos:"adj.",k:"화학의, 화학적인"},
+  {n:16,w:"excite",pos:"v.",k:"(기대감으로) 흥분시키다, 들뜨게 만들다"},
+  {n:17,w:"monitor",pos:"v.",k:"(정보를 얻기 위해 전화·방송 등을) 모니터하다, 감시하다"},
+  {n:18,w:"lightly",pos:"adv.",k:"가볍게"},
+  {n:19,w:"burden",pos:"n.",k:"부담, 무거운 짐"},
+  {n:20,w:"capital",pos:"n.",k:"수도"},
 ];
 const SH_IRREG=[
-  {base:"fight",k:"싸우다",past:["fought"],pp:["fought"]},
-  {base:"find",k:"발견하다",past:["found"],pp:["found"]},
-  {base:"fly",k:"날다",past:["flew"],pp:["flown"]},
-  {base:"forget",k:"잊다",past:["forgot"],pp:["forgot","forgotten"]},
-  {base:"forgive",k:"용서하다",past:["forgave"],pp:["forgiven"]},
+  {base:"get",k:"얻다, 받다",past:["got"],pp:["got","gotten"]},
+  {base:"give",k:"주다",past:["gave"],pp:["given"]},
+  {base:"go",k:"가다",past:["went"],pp:["gone"]},
+  {base:"grow",k:"자라다, 기르다",past:["grew"],pp:["grown"]},
+  {base:"have",k:"가지고 있다",past:["had"],pp:["had"]},
 ];
 const SH_SENT=[
-  {w:"highway",k:"나는 최초 고속도로 사진들을 보았다!",en:"I saw pictures of the first highways!"},
-  {w:"record",k:"레코드는 사람들이 전세계의 음악을 들을 수 있게 했다.",en:"Records let people listen to music from around the world."},
-  {w:"tradition",k:"그들은 자신의 문화와 신념과 전통을 가져온다.",en:"They bring their own cultures, beliefs, and traditions."},
+  {w:"invite",k:"어느 날 그는 집에서의 저녁 식사에 나를 초대했다.",en:"One day, he invited me over for dinner at his house."},
+  {w:"different",k:"나는 Krishna의 집에서는 무언가 다를 수 있을 것이라고 알고 있었다.",en:"I knew some things might be different at Krishna's house."},
+  {w:"explain",k:"Krishna는 그의 집에서는 어머니께서 저녁식사에 부르실 때까지 기다려야 한다고 내게 설명해 주어야 했다.",en:"Krishna had to explain to me that in his house, we must wait for his mom to invite us to dinner."},
 ];
 
-const SH_TOTAL=SH_DAY06.length*2+SH_IRREG.length+SH_SENT.length;
+const SH_TOTAL=SH_DAY07.length*2+SH_IRREG.length+SH_SENT.length;
 
 /* ================= 채점 공통 ================= */
 function engNorm(s){return (s||"").toLowerCase().replace(/[^a-z]/g,"");}
@@ -278,7 +278,7 @@ function renderHome(){
       </button>
       <button class="pick-card sh" data-go="sh">
         <span class="pick-name">승현</span>
-        <span class="pick-desc">새 책(초록) · Day 06 · 총 ${SH_TOTAL}문제<br>영어쓰기·한글쓰기·불규칙동사·문장완성</span>
+        <span class="pick-desc">새 책(초록) · Day 07 · 총 ${SH_TOTAL}문제<br>영어쓰기·한글쓰기·불규칙동사·문장완성</span>
         <span class="pick-cta">시험 보기 →</span>
       </button>
     </div>
@@ -393,9 +393,9 @@ function renderSH(){
   app.innerHTML=`
     <div class="topbar"><button class="back" data-back>← 시험 선택</button></div>
     <header>
-      <p class="eyebrow">승현 · 새 책(초록) Day 06<span class="retryTag"></span></p>
+      <p class="eyebrow">승현 · 새 책(초록) Day 07<span class="retryTag"></span></p>
       <h1>승현이 영어 단어시험</h1>
-      <p class="sub">Day 06 단어 · 총 <b>${SH_TOTAL}문제</b>. <b>한글 뜻은 비슷하면 정답</b>, 영어는 철자까지 정확히!</p>
+      <p class="sub">Day 07 단어 · 총 <b>${SH_TOTAL}문제</b>. <b>한글 뜻은 비슷하면 정답</b>, 영어는 철자까지 정확히!</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="순서">
           <button data-order="seq" aria-pressed="true">순서대로</button>
@@ -422,7 +422,7 @@ function renderSH(){
     only=filter||null;graded=false;app.querySelector(".score").classList.remove("show");
     q(".sBtn").textContent="제출하기";q(".sBtn").disabled=false;testEl.innerHTML="";
     const keep=(sec,key)=>!only||only[sec].has(key);
-    const aBase=SH_DAY06.filter(it=>keep("A",it.w)),bBase=SH_DAY06.filter(it=>keep("B",it.w));
+    const aBase=SH_DAY07.filter(it=>keep("A",it.w)),bBase=SH_DAY07.filter(it=>keep("B",it.w));
     const cIdx=SH_IRREG.map((_,i)=>i).filter(i=>keep("C",i)),dIdx=SH_SENT.map((_,i)=>i).filter(i=>keep("D",i));
     const aWords=order==="shuffle"?shuffle(aBase):aBase;
     const bWords=order==="shuffle"?shuffle(bBase):bBase;
@@ -515,7 +515,7 @@ function renderSH(){
     graded=true;
     const total=per.A.c+per.B.c+per.C.c+per.D.c,pct=Math.round(total/curTotal*100);
     q(".sN").textContent=total;q(".sPct").textContent=pct+"%";q(".sMsg").textContent=scoreMsg(pct);
-    if(window.kidsResult)kidsResult('영어 단어(Day 06)'+(only?' 틀린 것만':'')+' '+total+'/'+curTotal+' ('+pct+'%)');
+    if(window.kidsResult)kidsResult('영어 단어(Day 07)'+(only?' 틀린 것만':'')+' '+total+'/'+curTotal+' ('+pct+'%)');
     const names={A:"영어쓰기",B:"한글쓰기",C:"불규칙",D:"문장완성"};
     q(".sBreak").innerHTML=["A","B","C","D"].filter(s=>per[s].t>0).map(s=>`<span class="chip-b">${names[s]} <b>${per[s].c}/${per[s].t}</b></span>`).join("");
     const wrong={A:new Set(),B:new Set(),C:new Set(),D:new Set()};let nWrong=0;
